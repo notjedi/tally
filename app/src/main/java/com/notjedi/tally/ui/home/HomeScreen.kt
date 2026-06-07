@@ -35,11 +35,15 @@ import com.notjedi.tally.design.components.TransactionRow
 @Composable
 fun HomeRoute(
     viewModel: HomeViewModel = hiltViewModel(),
+    onTxnClick: (Long) -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
         state = state,
-        onTxnClick = { viewModel.onEvent(HomeEvent.TxnClick(it)) },
+        onTxnClick = { id ->
+            viewModel.onEvent(HomeEvent.TxnClick(id))
+            onTxnClick(id)
+        },
         onAccountClick = { viewModel.onEvent(HomeEvent.AccountClick(it)) },
     )
 }
