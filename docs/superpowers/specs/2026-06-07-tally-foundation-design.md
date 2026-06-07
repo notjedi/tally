@@ -12,7 +12,8 @@ A personal money tracker for Android: expenses, budgets, savings/investment goal
 
 **Guiding principles**
 
-- **KISS** — no fancy abstractions; the simplest thing that works.
+- **KISS** — the simplest thing that works. "No fancy abstractions" targets over-engineered *architecture* (needless layers, patterns for their own sake) — **not** Kotlin language idioms.
+- **Idiomatic Kotlin** — lean fully into the language: `@JvmInline value class`es, sealed interfaces / `data` classes with exhaustive `when` (and `when` guards), extension functions over util classes, delegation (`by`, property delegates), coroutines + `Flow`, immutable data, operator overloads, scope functions used with taste. Prefer the language's zero-cost expressiveness to boilerplate.
 - **UNIX philosophy** — small composable units, well-defined interfaces, high interoperability. The whole app is built around one clean, well-tagged **transaction store**. Everything else is a *producer* (writes transactions) or a *consumer* (reads them).
 - **Interoperable** — the user can get any data out, easily.
 - **Test-driven** — tests first; correctness is a feature.
