@@ -3,6 +3,7 @@ package com.notjedi.tally.ui.home
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -36,6 +38,7 @@ import com.notjedi.tally.design.components.TransactionRow
 fun HomeRoute(
     viewModel: HomeViewModel = hiltViewModel(),
     onTxnClick: (Long) -> Unit = {},
+    onSeeAllTxns: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
@@ -45,6 +48,7 @@ fun HomeRoute(
             onTxnClick(id)
         },
         onAccountClick = { viewModel.onEvent(HomeEvent.AccountClick(it)) },
+        onSeeAllTxns = onSeeAllTxns,
     )
 }
 
@@ -57,6 +61,7 @@ fun HomeScreen(
     state: HomeUiState,
     onTxnClick: (Long) -> Unit = {},
     onAccountClick: (Long) -> Unit = {},
+    onSeeAllTxns: () -> Unit = {},
 ) {
     if (state.loading) {
         Surface(modifier = Modifier.fillMaxSize()) {
@@ -137,12 +142,23 @@ fun HomeScreen(
         if (state.recent.isNotEmpty()) {
             item {
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                Text(
-                    text = "Recent",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "Recent",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+                    )
+                    TextButton(onClick = onSeeAllTxns) {
+                        Text("See all")
+                    }
+                }
             }
             items(state.recent, key = { it.id }) { txn ->
                 TransactionRow(

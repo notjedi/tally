@@ -1,0 +1,161 @@
+package com.notjedi.tally.ui.txns
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notjedi.tally.core.model.TxnType
+import com.notjedi.tally.design.components.SegmentedSelector
+import com.notjedi.tally.design.components.TransactionRow
+
+/**
+ * Route composable — wires the Hilt ViewModel.
+ */
+@Composable
+fun TransactionsRoute(
+    onTxnClick: (Long) -> Unit,
+    onClose: () -> Unit,
+    viewModel: TransactionsViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    TransactionsScreen(
+        state = state,
+        onEvent = viewModel::onEvent,
+        onTxnClick = onTxnClick,
+        onClose = onClose,
+    )
+}
+
+/**
+ * Stateless Transactions list screen with search + type filter.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TransactionsScreen(
+    state: TransactionsUiState,
+    onEvent: (TransactionsEvent) -> Unit,
+    onTxnClick: (Long) -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = { Text("Transactions") },
+                navigationIcon = {
+                    IconButton(onClick = onClose) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                        )
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+        ) {
+            // Search
+            OutlinedTextField(
+                value = state.query,
+                onValueChange = { onEvent(TransactionsEvent.SetQuery(it)) },
+                placeholder = { Text("Search transactions…") },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+
+            // Type filter: All / Expense / Income / Transfer
+            val typeOptions = listOf("All", "Expense", "Income", "Transfer")
+            val selectedIdx = when (state.typeFilter) {
+                null -> 0
+                TxnType.EXPENSE -> 1
+                TxnType.INCOME -> 2
+                TxnType.TRANSFER -> 3
+            }
+            SegmentedSelector(
+                options = typeOptions,
+                selectedIndex = selectedIdx,
+                onSelect = { idx ->
+                    val filter = when (idx) {
+                        0 -> null
+                        1 -> TxnType.EXPENSE
+                        2 -> TxnType.INCOME
+                        3 -> TxnType.TRANSFER
+                        else -> null
+                    }
+                    onEvent(TransactionsEvent.SetTypeFilter(filter))
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+
+            // Content
+            if (state.items.isEmpty() && !state.loading) {
+                // Empty state
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        text = if (state.query.isNotBlank() || state.typeFilter != null) {
+                            "No transactions match your filter."
+                        } else {
+                            "No transactions yet. Tap + to add one."
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            } else {
+                LazyColumn(
+                    contentPadding = PaddingValues(bottom = 16.dp),
+                ) {
+                    items(state.items, key = { it.id }) { txn ->
+                        TransactionRow(
+                            merchant = txn.merchant,
+                            subtitle = txn.subtitle,
+                            amount = txn.amountText,
+                            leadingColor = Color(txn.leadingColor),
+                            amountColor = if (txn.negative) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.tertiary
+                            },
+                            onClick = { onTxnClick(txn.id) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
