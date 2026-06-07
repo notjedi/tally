@@ -1,0 +1,31 @@
+package com.notjedi.tally.nav
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Savings
+import com.notjedi.tally.design.components.NavItem
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object Home
+
+@Serializable
+data object Accounts
+
+@Serializable
+data object Budgets
+
+@Serializable
+data object More
+
+@Serializable
+data class EditTransaction(val id: Long = 0L)  // 0 = new
+
+val bottomNavItems = listOf(
+    NavItem("home", "Home", Icons.Default.Home),
+    NavItem("accounts", "Accounts", Icons.Default.AccountBalance),
+    NavItem("budgets", "Budgets", Icons.Default.Savings),
+    NavItem("more", "More", Icons.Default.Menu),
+)

@@ -1,0 +1,75 @@
+package com.notjedi.tally.nav
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.notjedi.tally.design.components.TallyScaffold
+import com.notjedi.tally.ui.home.HomeRoute
+
+@Composable
+fun TallyNavHost(navController: NavHostController = rememberNavController()) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val destination = backStackEntry?.destination
+
+    // Determine selected route for bottom bar highlighting
+    val selectedRoute = when {
+        destination?.hasRoute<Home>() == true -> "home"
+        destination?.hasRoute<Accounts>() == true -> "accounts"
+        destination?.hasRoute<Budgets>() == true -> "budgets"
+        destination?.hasRoute<More>() == true -> "more"
+        else -> "home"
+    }
+
+    TallyScaffold(
+        items = bottomNavItems,
+        selectedRoute = selectedRoute,
+        onSelect = { route ->
+            val dest = when (route) {
+                "home" -> Home
+                "accounts" -> Accounts
+                "budgets" -> Budgets
+                "more" -> More
+                else -> Home
+            }
+            navController.navigate(dest) {
+                launchSingleTop = true
+                popUpTo(Home) { saveState = true }
+                restoreState = true
+            }
+        },
+        onFab = { navController.navigate(EditTransaction()) },
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = Home,
+            modifier = Modifier.padding(padding),
+        ) {
+            composable<Home> { HomeRoute() }
+            composable<Accounts> { PlaceholderScreen("Accounts") }
+            composable<Budgets> { PlaceholderScreen("Budgets") }
+            composable<More> { PlaceholderScreen("More") }
+            composable<EditTransaction> { PlaceholderScreen("Edit transaction") }
+        }
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(name: String) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text = name)
+    }
+}
