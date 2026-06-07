@@ -22,6 +22,10 @@ android {
 
 kotlin { jvmToolchain(17) }
 
+roborazzi {
+    outputDir.set(file("src/test/screenshots"))
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
