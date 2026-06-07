@@ -6,7 +6,7 @@ import com.materialkolor.PaletteStyle
 
 sealed interface ThemeSpec {
     /** Generated from a single seed via MaterialKolor. */
-    data class Seed(val seedArgb: Int, val style: PaletteStyle = PaletteStyle.Expressive) : ThemeSpec
+    data class Seed(val seedArgb: Int, val style: PaletteStyle = PaletteStyle.Vibrant) : ThemeSpec
     /** Hand-authored light/dark schemes (e.g. Gruvbox, Catppuccin). */
     data class Explicit(val light: ColorScheme, val dark: ColorScheme) : ThemeSpec
 }
