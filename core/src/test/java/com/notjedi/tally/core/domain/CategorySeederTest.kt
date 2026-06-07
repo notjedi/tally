@@ -1,0 +1,72 @@
+package com.notjedi.tally.core.domain
+
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import app.cash.turbine.test
+import com.google.common.truth.Truth.assertThat
+import com.notjedi.tally.core.db.TallyDatabase
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class CategorySeederTest {
+    private lateinit var db: TallyDatabase
+    private lateinit var seeder: CategorySeeder
+
+    @Before fun setup() {
+        db = Room.inMemoryDatabaseBuilder(
+            ApplicationProvider.getApplicationContext(),
+            TallyDatabase::class.java,
+        ).allowMainThreadQueries().build()
+        seeder = CategorySeeder(db.categoryDao())
+    }
+
+    @After fun tearDown() = db.close()
+
+    @Test fun seedIfEmptyInsertsDefaultTaxonomy() = runTest {
+        seeder.seedIfEmpty()
+        val count = db.categoryDao().count()
+        assertThat(count).isGreaterThan(0)
+    }
+
+    @Test fun seedIfEmptyCreatesTopLevelCategories() = runTest {
+        seeder.seedIfEmpty()
+        db.categoryDao().observeTopLevel().test {
+            val topLevel = awaitItem()
+            assertThat(topLevel.size).isGreaterThan(0)
+            val names = topLevel.map { it.name }
+            assertThat(names).contains("Food")
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test fun foodCategoryHasChildren() = runTest {
+        seeder.seedIfEmpty()
+        db.categoryDao().observeTopLevel().test {
+            val topLevel = awaitItem()
+            val food = topLevel.first { it.name == "Food" }
+            cancelAndIgnoreRemainingEvents()
+            db.categoryDao().observeChildren(food.id).test {
+                val children = awaitItem()
+                assertThat(children.size).isGreaterThan(0)
+                val childNames = children.map { it.name }
+                assertThat(childNames).containsAtLeast("Groceries", "Dining")
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+    }
+
+    @Test fun seedIfEmptyIsIdempotent() = runTest {
+        seeder.seedIfEmpty()
+        val countAfterFirst = db.categoryDao().count()
+        seeder.seedIfEmpty()
+        val countAfterSecond = db.categoryDao().count()
+        assertThat(countAfterSecond).isEqualTo(countAfterFirst)
+    }
+}
