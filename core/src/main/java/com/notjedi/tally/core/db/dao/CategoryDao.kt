@@ -17,6 +17,12 @@ interface CategoryDao {
     @Query("SELECT * FROM category WHERE id = :id")
     suspend fun byId(id: Long): CategoryEntity?
 
+    @Query("UPDATE category SET archived = :archived WHERE id = :id")
+    suspend fun setArchived(id: Long, archived: Boolean)
+
+    @Query("SELECT COUNT(*) FROM category")
+    suspend fun count(): Int
+
     @Query("SELECT * FROM category WHERE archived = 0 ORDER BY sortOrder ASC, name ASC")
     fun observeAll(): Flow<List<CategoryEntity>>
 

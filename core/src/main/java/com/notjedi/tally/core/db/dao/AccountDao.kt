@@ -17,6 +17,12 @@ interface AccountDao {
     @Query("SELECT * FROM account WHERE id = :id")
     suspend fun byId(id: Long): AccountEntity?
 
+    @Query("SELECT * FROM account WHERE id = :id")
+    fun observe(id: Long): Flow<AccountEntity?>
+
+    @Query("UPDATE account SET archived = :archived WHERE id = :id")
+    suspend fun setArchived(id: Long, archived: Boolean)
+
     @Query("SELECT * FROM account WHERE archived = 0 ORDER BY name ASC")
     fun observeAll(): Flow<List<AccountEntity>>
 
