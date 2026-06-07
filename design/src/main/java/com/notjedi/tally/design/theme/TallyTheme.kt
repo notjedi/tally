@@ -7,6 +7,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import com.materialkolor.PaletteStyle
 
 /** Returns true if dark theme should be used based on the mode and system dark preference. */
 fun shouldUseDark(mode: ThemeMode, systemDark: Boolean): Boolean = when (mode) {
@@ -15,10 +16,18 @@ fun shouldUseDark(mode: ThemeMode, systemDark: Boolean): Boolean = when (mode) {
     ThemeMode.SYSTEM -> systemDark
 }
 
-/** Resolves the active [ThemeSpec] from [options]. Custom seed takes priority over preset. */
-fun specFor(options: ThemeOptions): ThemeSpec = when {
-    options.customSeedArgb != null -> ThemeSpec.Seed(options.customSeedArgb)
-    else -> (Presets.byId(options.presetId) ?: Presets.byId("grape")!!).spec
+/** Resolves the active [ThemeSpec] from [options]. Custom seed takes priority over preset.
+ *  The user's [ThemeOptions.paletteStyle] is applied to all Seed specs except Mono (Monochrome is locked). */
+fun specFor(options: ThemeOptions): ThemeSpec {
+    val base: ThemeSpec = when {
+        options.customSeedArgb != null -> ThemeSpec.Seed(options.customSeedArgb)
+        else -> (Presets.byId(options.presetId) ?: Presets.byId("grape")!!).spec
+    }
+    return if (base is ThemeSpec.Seed && base.style != PaletteStyle.Monochrome) {
+        base.copy(style = options.paletteStyle)
+    } else {
+        base
+    }
 }
 
 /**

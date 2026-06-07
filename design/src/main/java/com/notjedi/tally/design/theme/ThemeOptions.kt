@@ -1,6 +1,7 @@
 package com.notjedi.tally.design.theme
 
 import androidx.compose.runtime.Immutable
+import com.materialkolor.PaletteStyle
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
@@ -15,4 +16,5 @@ data class ThemeOptions(
     val presetId: String = "grape",   // default preset when dynamic is unavailable/off
     val useDynamic: Boolean = true,    // honor Material You on Android 12+
     val customSeedArgb: Int? = null,   // non-null selects a custom Seed spec
+    val paletteStyle: PaletteStyle = PaletteStyle.Vibrant, // ignored for Mono (locked to Monochrome)
 )
