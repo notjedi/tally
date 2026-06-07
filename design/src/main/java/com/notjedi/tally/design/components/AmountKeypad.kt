@@ -1,0 +1,113 @@
+package com.notjedi.tally.design.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+
+/**
+ * A stateless 3×4 numeric keypad for amount entry.
+ *
+ * Layout:
+ *   1  2  3
+ *   4  5  6
+ *   7  8  9
+ *   .  0  ⌫
+ *
+ * Each key emits its event without holding state.
+ */
+@Composable
+fun AmountKeypad(
+    onDigit: (Char) -> Unit,
+    onDecimal: () -> Unit,
+    onBackspace: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val rows = listOf(
+        listOf('1', '2', '3'),
+        listOf('4', '5', '6'),
+        listOf('7', '8', '9'),
+    )
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        rows.forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                row.forEach { digit ->
+                    KeyButton(
+                        modifier = Modifier.weight(1f),
+                        contentDescription = "digit $digit",
+                        onClick = { onDigit(digit) },
+                    ) {
+                        Text(
+                            text = digit.toString(),
+                            style = MaterialTheme.typography.headlineSmall,
+                        )
+                    }
+                }
+            }
+        }
+        // Bottom row: . 0 ⌫
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            KeyButton(
+                modifier = Modifier.weight(1f),
+                contentDescription = "decimal point",
+                onClick = onDecimal,
+            ) {
+                Text(text = ".", style = MaterialTheme.typography.headlineSmall)
+            }
+            KeyButton(
+                modifier = Modifier.weight(1f),
+                contentDescription = "digit 0",
+                onClick = { onDigit('0') },
+            ) {
+                Text(text = "0", style = MaterialTheme.typography.headlineSmall)
+            }
+            KeyButton(
+                modifier = Modifier.weight(1f),
+                contentDescription = "backspace",
+                onClick = onBackspace,
+            ) {
+                Text(text = "⌫", style = MaterialTheme.typography.headlineSmall)
+            }
+        }
+    }
+}
+
+@Composable
+private fun KeyButton(
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    FilledTonalButton(
+        onClick = onClick,
+        modifier = modifier
+            .height(64.dp)
+            .semantics { this.contentDescription = contentDescription },
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            content()
+        }
+    }
+}
