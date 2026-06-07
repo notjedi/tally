@@ -60,7 +60,7 @@ enum class PaletteStyleOption(val label: String, val style: PaletteStyle) {
  * - Preset swatches (color circles)
  * - AMOLED switch
  * - Contrast: Standard / Medium / High (SegmentedSelector)
- * - Palette style dropdown (Vibrant / Tonal Spot / Expressive)
+ * - Palette style: Vibrant / Tonal Spot / Expressive (SegmentedSelector)
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
