@@ -1,0 +1,50 @@
+package com.notjedi.tally.design.theme
+
+import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+
+/** Returns true if dark theme should be used based on the mode and system dark preference. */
+fun shouldUseDark(mode: ThemeMode, systemDark: Boolean): Boolean = when (mode) {
+    ThemeMode.LIGHT  -> false
+    ThemeMode.DARK   -> true
+    ThemeMode.SYSTEM -> systemDark
+}
+
+/** Resolves the active [ThemeSpec] from [options]. Custom seed takes priority over preset. */
+fun specFor(options: ThemeOptions): ThemeSpec = when {
+    options.customSeedArgb != null -> ThemeSpec.Seed(options.customSeedArgb)
+    else -> (Presets.byId(options.presetId) ?: Presets.byId("grape")!!).spec
+}
+
+/**
+ * Root Compose theme for tally.
+ *
+ * On API 31+ uses Material You dynamic color when [ThemeOptions.useDynamic] is true,
+ * otherwise falls back to the preset or custom seed scheme via [resolveColorScheme].
+ */
+@Composable
+fun TallyTheme(
+    options: ThemeOptions = ThemeOptions(),
+    content: @Composable () -> Unit,
+) {
+    val dark = shouldUseDark(options.mode, isSystemInDarkTheme())
+    val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val scheme = if (options.useDynamic && dynamicAvailable) {
+        val ctx = LocalContext.current
+        val base = if (dark) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
+        if (options.amoled && dark) base.toAmoled() else base
+    } else {
+        resolveColorScheme(specFor(options), dark, options.amoled, options.contrast)
+    }
+    MaterialTheme(
+        colorScheme = scheme,
+        typography  = tallyTypography,
+        shapes      = tallyShapes,
+        content     = content,
+    )
+}
