@@ -1,4 +1,4 @@
-package com.example.tally
+package com.notjedi.tally
 
 import org.junit.Test
 
