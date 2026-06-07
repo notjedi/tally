@@ -20,6 +20,8 @@ data class AddEditTxnUiState(
     val categoryId: Long? = null,
     val categoryName: String = "Uncategorized",
     val timestamp: Long = System.currentTimeMillis(),
+    /** Original creation time; preserved across edits. */
+    val createdAt: Long = System.currentTimeMillis(),
     val note: String = "",
     /** Full account list for pickers. */
     val accounts: List<AccountEntity> = emptyList(),

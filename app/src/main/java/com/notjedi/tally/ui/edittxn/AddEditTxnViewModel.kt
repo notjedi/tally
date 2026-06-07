@@ -104,6 +104,7 @@ class AddEditTxnViewModel @Inject constructor(
                         cardId = txn.cardId,
                         categoryId = txn.categoryId,
                         timestamp = txn.timestamp,
+                        createdAt = txn.createdAt,
                         note = txn.note ?: "",
                     )
                 }
@@ -192,7 +193,7 @@ class AddEditTxnViewModel @Inject constructor(
             merchant = null,
             note = s.note.ifBlank { null },
             source = TxnSource.MANUAL,
-            createdAt = if (s.id == 0L) now else now, // updated on edit
+            createdAt = if (s.id == 0L) now else s.createdAt,
             updatedAt = now,
         )
 
