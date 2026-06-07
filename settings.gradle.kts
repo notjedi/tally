@@ -23,5 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "tally"
-include(":app")
+include(":app", ":core", ":design")
  
