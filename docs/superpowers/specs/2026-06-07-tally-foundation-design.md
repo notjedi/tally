@@ -16,7 +16,8 @@ A personal money tracker for Android: expenses, budgets, savings/investment goal
 - **UNIX philosophy** — small composable units, well-defined interfaces, high interoperability. The whole app is built around one clean, well-tagged **transaction store**. Everything else is a *producer* (writes transactions) or a *consumer* (reads them).
 - **Interoperable** — the user can get any data out, easily.
 - **Test-driven** — tests first; correctness is a feature.
-- **Single currency** — money stored as `Long` minor units; never floating point.
+- **Lean** — small APK, low runtime memory. Primitive types, few dependencies, no speculative abstractions. Optimized, but not prematurely.
+- **Single currency** — money stored as `Long` *minor units* (exact paise/cents); never floating point. The active currency's symbol is shown, derived from the chosen country/locale.
 
 ## 2. Roadmap (context — most of this is NOT in this spec)
 
@@ -47,6 +48,8 @@ A personal money tracker for Android: expenses, budgets, savings/investment goal
 
 Exact library versions pinned in the build setup (version catalog) at implementation time, latest stable.
 
+**Footprint:** minimal dependencies; R8 + resource shrinking for release; vector (not raster) icons; `Long` rowid PKs; no per-row wrapper objects. Target a small APK and low heap. Measure before optimizing further — no premature optimization.
+
 ## 4. Architecture
 
 ### Module graph (dependencies point downward; no cycles)
@@ -70,21 +73,32 @@ Each screen: a `ViewModel` exposing `val uiState: StateFlow<XxxUiState>` (immuta
 
 ### Money
 
+A **zero-cost value class** over a `Long` of minor units (the currency's smallest unit — paise for INR, cents for USD):
+
 ```kotlin
-@JvmInline value class Money(val minor: Long)   // e.g. paise; never Double
+@JvmInline value class Money(val minor: Long)   // compiles to a bare `long`: no object, no heap, no GC
 ```
 
-Formatting/parsing lives in a `MoneyFormatter` that takes the active `currencyCode` (from prefs). Pure, unit-tested. All amounts (`Transaction.amountMinor`, `Account.openingBalanceMinor`, `Budget.amountMinor`) are `Long` minor units.
+`@JvmInline` erases the wrapper — at runtime it *is* a primitive `long`, so it stays within the lean/primitives goal. The win is compile-time type-safety: a timestamp or count can't be passed where money is expected, and money math/formatting hang off the type. `₹12.34` → `Money(1234)`. `Double` is never used (binary float can't hold `0.10` exactly → sums drift).
+
+Persisted in Room via a `TypeConverter (Money ↔ Long)`, so columns stay `INTEGER` and entities hold `Money` directly — **no mapper layer**. Define only the operators needed (`plus`, `minus`, `compareTo`).
+
+A pure `CurrencyFormatter` renders/parses `Money` using the active currency + locale from prefs:
+
+- fraction digits come from the currency (INR/USD = 2, JPY = 0, KWD = 3) → non-2-decimal currencies work with no special-casing;
+- the **symbol** (₹, $, €, ¥) is derived via `Currency.getInstance(code).getSymbol(locale)`, not hard-coded.
+
+All amounts (`Transaction.amountMinor`, `Account.openingBalanceMinor`, `Budget.amountMinor`) are `Money`.
 
 ## 5. Data model (approved ERD)
 
-IDs are UUID-v4 **strings** (stable across export/import, offline-friendly, dedup-friendly). Enums stored as `TEXT` via Room `TypeConverter`s. All money columns `INTEGER` (Long minor units). Timestamps are epoch-millis `INTEGER`.
+IDs are **`Long` `INTEGER PRIMARY KEY`** (SQLite `rowid` alias): smallest, fastest to index/join, zero allocation — the lean choice for a single-user local DB. Parser dedup (later) keys off `externalRef` + content, not the PK, so sequential IDs are fine. *(If you ever want opaque, globally-unique, export-stable IDs — e.g. multi-device sync — switch to time-ordered **UUIDv7 stored as a 16-byte `BLOB`**, which keeps index locality unlike random UUIDv4. Avoid UUIDv4-as-TEXT: 36 bytes/row + fragmented indexes. Use rowid now; revisit only if sync arrives.)* Enums stored as `TEXT` via Room `TypeConverter`s. All money columns `INTEGER` (a `Money` value class persisted as its `Long` minor units via a `TypeConverter`). Timestamps are epoch-millis `INTEGER`.
 
 ### Enums
 
 - `AccountType` = `BANK` · `CREDIT_CARD` · `CASH` · `WALLET` → `class` derived: `ASSET` / `LIABILITY` (`CREDIT_CARD` = liability)
 - `TxnType` = `EXPENSE` · `INCOME` · `TRANSFER`
-- `CardKind` = `DEBIT` · `CREDIT`; `CardNetwork` = `VISA` · `MASTERCARD` · `RUPAY` · `AMEX` · `OTHER`
+- `CardNetwork` = `VISA` · `MASTERCARD` · `RUPAY` · `AMEX` · `OTHER` (no `CardKind` — `Card` rows are always debit; credit cards are `CREDIT_CARD` accounts)
 - `CategoryKind` = `EXPENSE` · `INCOME`
 - `BudgetKind` = `SPENDING` · `SAVINGS`
 - `BudgetScope` = `ALL` · `CATEGORIES` · `MANUAL`
@@ -93,9 +107,9 @@ IDs are UUID-v4 **strings** (stable across export/import, offline-friendly, dedu
 
 ### Entities
 
-**Account** — `id` (PK), `name`, `type`, `openingBalanceMinor`, `icon`, `color`, `archived`; credit-card-only nullable: `creditLimitMinor`, `statementDay`, `dueDay`.
+**Account** — `id` (PK), `name`, `type`, `openingBalanceMinor`, `icon`, `color`, `archived`; credit-card-only nullable: `creditLimitMinor`, `statementDay`, `dueDay`, `last4`, `network`, `issuerBank`. A **credit card is its own `CREDIT_CARD` account** — it does *not* require a bank account (matches: you can hold credit cards without an account at that bank). Its balance is the outstanding due; `issuerBank` is just a label.
 
-**Card** — `id` (PK), `accountId` (FK→Account), `last4`, `network`, `kind`, `label`. (Debit card → its bank account; credit card → its own liability account. Lets later SMS parser match "card xx1234" → account.)
+**Card** — `id` (PK), `accountId` (FK→**BANK** Account, **mandatory**), `last4`, `network`, `label`. The `Card` table is **debit cards only** — a debit card always draws from a bank account (mandatory). Credit cards are not rows here; they are `CREDIT_CARD` accounts (above). A bank account may have several debit cards. (Later SMS parser matches "card xx1234" → a `Card` row or a `CREDIT_CARD` account's `last4`.)
 
 **Category** — `id` (PK), `parentId` (FK→Category, null = top level; **max 2 levels**), `name`, `kind`, `icon`, `color`, `sortOrder`, `archived`.
 
@@ -111,7 +125,9 @@ IDs are UUID-v4 **strings** (stable across export/import, offline-friendly, dedu
 
 ### Relationships
 
-`Account 1—* Card` · `Account 1—* Transaction` (source) · `Account 0..1—* Transaction` (transfer dest) · `Card 0..1—* Transaction` · `Category 0..1—* Category` (parent→child) · `Category 0..1—* Transaction` · `Budget *—* Category` · `Budget *—* Transaction` (include/exclude) · `Tag *—* Transaction`.
+**Notation:** `1` = exactly one · `0..1` = optional (zero or one) · `*` = many. So `A 1—* B` = each B has exactly one A, an A has many B; `A 0..1—* B` = each B has zero-or-one A (nullable link); `A *—* B` = many-to-many (join table).
+
+`BankAccount 1—* Card` (debit) · `Account 1—* Transaction` (source) · `Account 0..1—* Transaction` (transfer dest) · `Card 0..1—* Transaction` · `Category 0..1—* Category` (parent→child) · `Category 0..1—* Transaction` · `Budget *—* Category` · `Budget *—* Transaction` (include/exclude) · `Tag *—* Transaction`.
 
 ### Settings (DataStore, not Room)
 
@@ -132,7 +148,8 @@ On first run, `CategorySeeder` inserts a default editable taxonomy (e.g. Food→
   - `amountMinor > 0`.
   - `TRANSFER` requires `toAccountId != null && toAccountId != accountId`, and `categoryId == null`.
   - `EXPENSE`/`INCOME` require `toAccountId == null`.
-  - If `cardId != null`, the card must belong to `accountId`.
+  - A `Card` (debit) must reference a `BANK` account; credit cards are `CREDIT_CARD` accounts, never `Card` rows.
+  - If `Transaction.cardId != null`, the card's `accountId` must equal the transaction's `accountId` (debit spend from that bank account). Credit-card spends set `accountId` = the `CREDIT_CARD` account and leave `cardId` null.
   - `Category.parentId`’s parent must itself be top-level (enforce 2-level max).
   - A `SPENDING` budget’s `side` is `EXPENSE`; `SAVINGS` may track `INCOME`/contributions.
 - **Uncategorized** is represented by `categoryId == null` (no magic row), surfaced in UI as “Uncategorized.”
@@ -179,7 +196,7 @@ sealed interface ThemeSpec {
 
 Each unit has one purpose, a clear interface, and is independently testable:
 
-- `Money` value class + `MoneyFormatter` (pure).
+- `Money` (zero-cost `@JvmInline value class` over `Long` minor units) + `CurrencyFormatter` (pure: `Money` ↔ display, symbol + fraction digits from currency/locale).
 - `ThemeGenerator` (pure: spec→scheme), `AmoledTransform` (pure), preset registry.
 - `:design` components: `TallyScaffold`, `MoneyText`, `AmountKeypad`, `SegmentedTypeSelector`, `CategoryChip`, `AccountCard`, `TransactionRow`, pickers (account, category, datetime), `ColorSchemePicker`.
 - `:core` repositories (one per aggregate): `AccountRepository`, `CardRepository`, `CategoryRepository`, `TransactionRepository`, `BudgetRepository`, `TagRepository`, `SettingsRepository` — interfaces in `:core`, Room/DataStore-backed impls.
