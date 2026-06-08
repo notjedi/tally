@@ -26,6 +26,12 @@ data class EditTransaction(val id: Long = 0L)  // 0 = new
 @Serializable
 data object Transactions
 
+@Serializable
+data class AccountForm(val id: Long = 0L)  // 0 = new
+
+@Serializable
+data class AccountDetail(val id: Long)
+
 val bottomNavItems = listOf(
     NavItem("home", "Home", Icons.Default.Home),
     NavItem("accounts", "Accounts", Icons.Default.AccountBalance),
