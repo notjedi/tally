@@ -29,7 +29,9 @@ data class NavItem(
 /**
  * Root scaffold composable for the tally app.
  *
- * Provides a bottom [NavigationBar] driven by [items] and a center FAB.
+ * Provides a bottom [NavigationBar] driven by [items] and an optional center FAB.
+ * The FAB is rendered only when [showFab] is true (default: true) — callers should pass
+ * `showFab = currentDestination?.hasRoute<Home>() == true` so the add-FAB shows only on Home.
  * The [content] lambda receives the scaffold's inner [PaddingValues].
  *
  * Stateless: selected item and callbacks are driven by the caller.
@@ -41,6 +43,7 @@ fun TallyScaffold(
     onSelect: (String) -> Unit,
     onFab: () -> Unit,
     modifier: Modifier = Modifier,
+    showFab: Boolean = true,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
@@ -63,11 +66,13 @@ fun TallyScaffold(
             }
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = onFab) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Add transaction",
-                )
+            if (showFab) {
+                FloatingActionButton(onClick = onFab) {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Add transaction",
+                    )
+                }
             }
         },
         content = content,

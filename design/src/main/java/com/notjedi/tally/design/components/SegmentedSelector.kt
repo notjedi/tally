@@ -1,6 +1,7 @@
 package com.notjedi.tally.design.components
 
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -10,6 +11,10 @@ import androidx.compose.ui.Modifier
 
 /**
  * A stateless segmented button row for single-choice selection (e.g. Expense / Income / Transfer).
+ *
+ * Uses M3 [SingleChoiceSegmentedButtonRow] + [SegmentedButton] (stable in BOM 2026.02.01 via
+ * [ExperimentalMaterial3Api]). Labels are single-line using [labelLarge] style to avoid wrapping
+ * for up to 4 short options on a 360dp+ screen.
  *
  * Stateless: the caller holds the selected index and provides [onSelect] to update it.
  */
@@ -27,7 +32,14 @@ fun SegmentedSelector(
                 selected = index == selectedIndex,
                 onClick = { onSelect(index) },
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
-                label = { Text(label) },
+                label = {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                    )
+                },
+                icon = { SegmentedButtonDefaults.Icon(active = index == selectedIndex) },
             )
         }
     }

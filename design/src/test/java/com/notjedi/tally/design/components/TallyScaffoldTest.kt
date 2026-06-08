@@ -81,4 +81,36 @@ class TallyScaffoldTest {
             compose.onNodeWithText(item.label).assertExists()
         }
     }
+
+    /** showFab defaults to true — FAB node must be present. */
+    @Test fun showFabTrueDefaultRendersFab() {
+        compose.setContent {
+            TallyTheme(ThemeOptions(mode = ThemeMode.LIGHT, useDynamic = false)) {
+                TallyScaffold(
+                    items = navItems,
+                    selectedRoute = "home",
+                    onSelect = {},
+                    onFab = {},
+                    showFab = true,
+                ) {}
+            }
+        }
+        compose.onNodeWithContentDescription("Add transaction").assertExists()
+    }
+
+    /** showFab = false must suppress the FAB node entirely. */
+    @Test fun showFabFalseHidesFab() {
+        compose.setContent {
+            TallyTheme(ThemeOptions(mode = ThemeMode.LIGHT, useDynamic = false)) {
+                TallyScaffold(
+                    items = navItems,
+                    selectedRoute = "home",
+                    onSelect = {},
+                    onFab = {},
+                    showFab = false,
+                ) {}
+            }
+        }
+        compose.onNodeWithContentDescription("Add transaction").assertDoesNotExist()
+    }
 }

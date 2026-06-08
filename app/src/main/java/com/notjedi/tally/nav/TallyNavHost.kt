@@ -38,9 +38,13 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
         else -> "home"
     }
 
+    // FAB shows only on Home — the add-transaction button is not relevant on other tabs
+    val showFab = destination?.hasRoute<Home>() == true
+
     TallyScaffold(
         items = bottomNavItems,
         selectedRoute = selectedRoute,
+        showFab = showFab,
         onSelect = { route ->
             val dest = when (route) {
                 "home" -> Home
