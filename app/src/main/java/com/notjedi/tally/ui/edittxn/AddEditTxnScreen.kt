@@ -1,6 +1,7 @@
 package com.notjedi.tally.ui.edittxn
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -20,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -28,15 +32,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notjedi.tally.core.db.entity.CategoryEntity
 import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.components.AmountKeypad
-import com.notjedi.tally.design.components.AmountSign
-import com.notjedi.tally.design.components.MoneyText
 import com.notjedi.tally.design.components.SegmentedSelector
 import com.notjedi.tally.ui.pickers.AccountPickerSheet
 import com.notjedi.tally.ui.pickers.CategoryPickerSheet
@@ -126,31 +130,44 @@ fun AddEditTxnScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState()),
         ) {
-            // Type selector: Expense / Income / Transfer
-            val typeLabels = listOf("Expense", "Income", "Transfer")
-            SegmentedSelector(
-                options = typeLabels,
-                selectedIndex = state.type.ordinal,
-                onSelect = { idx -> onEvent(AddEditTxnEvent.SetType(TxnType.entries[idx])) },
+            // Accent block: primary bg with type selector + auto-sized amount
+            Surface(
+                color = MaterialTheme.colorScheme.primary,
+                shape = MaterialTheme.shapes.extraLarge,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-            )
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            ) {
+                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
+                    // Type selector: Expense / Income / Transfer
+                    val typeLabels = listOf("Expense", "Income", "Transfer")
+                    SegmentedSelector(
+                        options = typeLabels,
+                        selectedIndex = state.type.ordinal,
+                        onSelect = { idx -> onEvent(AddEditTxnEvent.SetType(TxnType.entries[idx])) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
 
-            // Big amount display
-            val amountSign = when (state.type) {
-                TxnType.EXPENSE -> AmountSign.NEGATIVE
-                TxnType.INCOME -> AmountSign.POSITIVE
-                TxnType.TRANSFER -> AmountSign.NEUTRAL
+                    Spacer(Modifier.height(12.dp))
+
+                    // Big amount — auto-sizes so large values never clip
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        BasicText(
+                            text = state.amountText.ifEmpty { "₹0" },
+                            style = MaterialTheme.typography.displayLarge.copy(
+                                color = MaterialTheme.colorScheme.onPrimary,
+                            ),
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 28.sp, maxFontSize = 57.sp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
             }
-            MoneyText(
-                text = state.amountText.ifEmpty { "₹0" },
-                sign = amountSign,
-                style = MaterialTheme.typography.displayLarge,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-            )
 
             HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
