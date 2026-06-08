@@ -1,6 +1,7 @@
 package com.notjedi.tally.ui.home
 
 import androidx.compose.runtime.Immutable
+import com.notjedi.tally.core.model.TxnType
 
 @Immutable
 data class HomeUiState(
@@ -25,7 +26,7 @@ data class TxnRowUi(
     val merchant: String,
     val subtitle: String,
     val amountText: String,
-    val negative: Boolean,
+    val type: TxnType,
     val leadingColor: Int,
 )
 

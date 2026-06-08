@@ -25,17 +25,17 @@ class TransactionsScreenshotTest {
     private val sampleItems = listOf(
         TxnRowUi(
             id = 1L, merchant = "Swiggy", subtitle = "Expense",
-            amountText = "-₹450.00", negative = true,
+            amountText = "-₹450.00",
             leadingColor = 0xFFFF5722.toInt(), type = TxnType.EXPENSE,
         ),
         TxnRowUi(
             id = 2L, merchant = "Salary", subtitle = "Income",
-            amountText = "+₹50,000.00", negative = false,
+            amountText = "+₹50,000.00",
             leadingColor = 0xFF4CAF50.toInt(), type = TxnType.INCOME,
         ),
         TxnRowUi(
             id = 3L, merchant = "Transfer", subtitle = "Transfer",
-            amountText = "₹1,000.00", negative = false,
+            amountText = "₹1,000.00",
             leadingColor = 0xFF9E9E9E.toInt(), type = TxnType.TRANSFER,
         ),
     )

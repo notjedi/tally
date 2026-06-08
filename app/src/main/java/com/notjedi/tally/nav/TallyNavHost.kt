@@ -85,6 +85,7 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
                 AccountDetailRoute(
                     onTxnClick = { id -> navController.navigate(EditTransaction(id)) },
                     onEdit = { id -> navController.navigate(AccountForm(id)) },
+                    onBack = { navController.popBackStack() },
                 )
             }
             composable<Budgets> {

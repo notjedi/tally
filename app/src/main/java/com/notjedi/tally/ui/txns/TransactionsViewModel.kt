@@ -74,7 +74,6 @@ class TransactionsViewModel @Inject constructor(
 }
 
 private fun TransactionEntity.toRowUi(fmt: CurrencyFormatter): TxnRowUi {
-    val isNegative = type == TxnType.EXPENSE
     val prefix = when (type) {
         TxnType.INCOME -> "+"
         TxnType.EXPENSE -> "-"
@@ -89,7 +88,6 @@ private fun TransactionEntity.toRowUi(fmt: CurrencyFormatter): TxnRowUi {
         },
         subtitle = type.name.lowercase().replaceFirstChar { it.uppercase() },
         amountText = prefix + fmt.format(amountMinor),
-        negative = isNegative,
         leadingColor = 0xFF9E9E9E.toInt(),
         type = type,
     )

@@ -3,6 +3,7 @@ package com.notjedi.tally.ui.home
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.theme.TallyTheme
 import com.notjedi.tally.design.theme.ThemeMode
 import com.notjedi.tally.design.theme.ThemeOptions
@@ -45,7 +46,7 @@ class HomeScreenScreenshotTest {
                 merchant = "Swiggy",
                 subtitle = "Expense",
                 amountText = "-₹450.00",
-                negative = true,
+                type = TxnType.EXPENSE,
                 leadingColor = 0xFFFF5722.toInt(),
             ),
             TxnRowUi(
@@ -53,7 +54,7 @@ class HomeScreenScreenshotTest {
                 merchant = "Salary",
                 subtitle = "Income",
                 amountText = "+₹50,000.00",
-                negative = false,
+                type = TxnType.INCOME,
                 leadingColor = 0xFF4CAF50.toInt(),
             ),
             TxnRowUi(
@@ -61,7 +62,7 @@ class HomeScreenScreenshotTest {
                 merchant = "Zomato",
                 subtitle = "Expense",
                 amountText = "-₹320.00",
-                negative = true,
+                type = TxnType.EXPENSE,
                 leadingColor = 0xFFE91E63.toInt(),
             ),
         ),

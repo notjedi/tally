@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.components.MoneyText
 import com.notjedi.tally.design.components.TransactionRow
 import com.notjedi.tally.design.components.AmountSign
@@ -49,6 +50,9 @@ fun AccountDetailRoute(
     viewModel: AccountDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(state.notFound) {
+        if (state.notFound) onBack?.invoke()
+    }
     AccountDetailScreen(
         state = state,
         onTxnClick = onTxnClick,
@@ -199,10 +203,11 @@ fun AccountDetailScreen(
                         subtitle = txn.subtitle,
                         amount = txn.amountText,
                         leadingColor = androidx.compose.ui.graphics.Color(txn.leadingColor),
-                        amountColor = if (txn.negative)
-                            MaterialTheme.colorScheme.error
-                        else
-                            MaterialTheme.colorScheme.tertiary,
+                        amountColor = when (txn.type) {
+                            TxnType.EXPENSE -> MaterialTheme.colorScheme.error
+                            TxnType.INCOME -> MaterialTheme.colorScheme.tertiary
+                            TxnType.TRANSFER -> MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                         onClick = { onTxnClick(txn.id) },
                     )
                 }

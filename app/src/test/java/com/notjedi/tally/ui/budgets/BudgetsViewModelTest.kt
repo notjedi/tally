@@ -33,6 +33,7 @@ class BudgetsViewModelTest {
         override fun observeAll(): Flow<List<BudgetEntity>> = budgetsFlow
         override suspend fun upsert(budget: BudgetEntity): Long = budget.id
         override suspend fun setCategories(budgetId: Long, categoryIds: List<Long>) = Unit
+        override suspend fun categoryIdsFor(budgetId: Long): List<Long> = emptyList()
         override suspend fun tagTransaction(transactionId: Long, budgetId: Long, included: Boolean) = Unit
     }
 

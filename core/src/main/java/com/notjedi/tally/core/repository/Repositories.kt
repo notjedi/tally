@@ -42,6 +42,7 @@ interface BudgetRepository {
     fun observeAll(): Flow<List<BudgetEntity>>
     suspend fun upsert(budget: BudgetEntity): Long
     suspend fun setCategories(budgetId: Long, categoryIds: List<Long>)
+    suspend fun categoryIdsFor(budgetId: Long): List<Long>
     suspend fun tagTransaction(transactionId: Long, budgetId: Long, included: Boolean)
 }
 

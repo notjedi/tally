@@ -3,9 +3,12 @@ package com.notjedi.tally.ui.accounts
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import com.notjedi.tally.core.db.entity.AccountEntity
+import com.notjedi.tally.core.db.entity.TransactionEntity
+import com.notjedi.tally.core.domain.SaveResult
 import com.notjedi.tally.core.model.AccountType
 import com.notjedi.tally.core.model.Money
 import com.notjedi.tally.core.repository.AccountRepository
+import com.notjedi.tally.core.repository.TransactionRepository
 import com.notjedi.tally.core.settings.Settings
 import com.notjedi.tally.core.settings.SettingsRepository
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +38,15 @@ class AccountsViewModelTest {
         override suspend fun setArchived(id: Long, archived: Boolean) = Unit
     }
 
+    private val txnsFlow = MutableStateFlow<List<TransactionEntity>>(emptyList())
+    private val fakeTxnRepo = object : TransactionRepository {
+        override fun observeAll(): Flow<List<TransactionEntity>> = txnsFlow
+        override fun observeByAccount(accountId: Long): Flow<List<TransactionEntity>> = txnsFlow
+        override fun observeBetween(start: Long, end: Long): Flow<List<TransactionEntity>> = txnsFlow
+        override suspend fun save(txn: TransactionEntity): SaveResult = SaveResult.Ok(txn.id)
+        override suspend fun delete(txn: TransactionEntity) = Unit
+    }
+
     private val fakeSettingsRepo = object : SettingsRepository {
         override val settings: Flow<Settings> = MutableStateFlow(Settings())
         override suspend fun setCurrency(code: String) = Unit
@@ -60,6 +72,7 @@ class AccountsViewModelTest {
 
     private fun makeVm() = AccountsViewModel(
         accountRepo = fakeAccountRepo,
+        txnRepo = fakeTxnRepo,
         settingsRepo = fakeSettingsRepo,
     )
 

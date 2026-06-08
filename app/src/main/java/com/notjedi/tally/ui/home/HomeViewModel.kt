@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.notjedi.tally.core.db.entity.AccountEntity
 import com.notjedi.tally.core.db.entity.TransactionEntity
+import com.notjedi.tally.core.domain.accountBalance
 import com.notjedi.tally.core.model.CurrencyFormatter
 import com.notjedi.tally.core.model.Money
 import com.notjedi.tally.core.model.TxnType
@@ -40,7 +41,7 @@ class HomeViewModel @Inject constructor(
             loading = false,
             netBalanceText = fmt.format(netBalance(accounts, txns)),
             monthLabel = currentMonthLabel(),
-            accounts = accounts.map { it.toRowUi(fmt) },
+            accounts = accounts.map { it.toRowUi(fmt, txns) },
             recent = txns.sortedByDescending { it.timestamp }.take(10).map { it.toRowUi(fmt) },
         )
     }.stateIn(
@@ -70,15 +71,14 @@ private fun netBalance(accounts: List<AccountEntity>, txns: List<TransactionEnti
 private fun currentMonthLabel(): String =
     LocalDate.now().format(DateTimeFormatter.ofPattern("MMMM yyyy"))
 
-private fun AccountEntity.toRowUi(fmt: CurrencyFormatter): AccountRowUi = AccountRowUi(
+private fun AccountEntity.toRowUi(fmt: CurrencyFormatter, txns: List<TransactionEntity>): AccountRowUi = AccountRowUi(
     id = id,
     name = name,
-    balanceText = fmt.format(openingBalanceMinor),
+    balanceText = fmt.format(accountBalance(this, txns)),
     accentColor = color,
 )
 
 private fun TransactionEntity.toRowUi(fmt: CurrencyFormatter): TxnRowUi {
-    val isNegative = type == TxnType.EXPENSE
     val prefix = when (type) {
         TxnType.INCOME -> "+"
         TxnType.EXPENSE -> "-"
@@ -89,7 +89,7 @@ private fun TransactionEntity.toRowUi(fmt: CurrencyFormatter): TxnRowUi {
         merchant = merchant ?: "Transaction",
         subtitle = type.name.lowercase().replaceFirstChar { it.uppercase() },
         amountText = prefix + fmt.format(amountMinor),
-        negative = isNegative,
-        leadingColor = 0xFF9E9E9E.toInt(), // neutral grey; category color wired in Phase 4b
+        type = type,
+        leadingColor = 0xFF9E9E9E.toInt(),
     )
 }

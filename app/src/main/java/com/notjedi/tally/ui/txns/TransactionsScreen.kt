@@ -113,7 +113,9 @@ fun TransactionsScreen(
                 TxnType.entries.forEach { type ->
                     FilterChip(
                         selected = state.typeFilter == type,
-                        onClick = { onEvent(TransactionsEvent.SetTypeFilter(type)) },
+                        onClick = {
+                            onEvent(TransactionsEvent.SetTypeFilter(if (state.typeFilter == type) null else type))
+                        },
                         label = {
                             Text(
                                 type.name.lowercase()
@@ -153,10 +155,10 @@ fun TransactionsScreen(
                             subtitle = txn.subtitle,
                             amount = txn.amountText,
                             leadingColor = Color(txn.leadingColor),
-                            amountColor = if (txn.negative) {
-                                MaterialTheme.colorScheme.error
-                            } else {
-                                MaterialTheme.colorScheme.tertiary
+                            amountColor = when (txn.type) {
+                                TxnType.EXPENSE -> MaterialTheme.colorScheme.error
+                                TxnType.INCOME -> MaterialTheme.colorScheme.tertiary
+                                TxnType.TRANSFER -> MaterialTheme.colorScheme.onSurfaceVariant
                             },
                             onClick = { onTxnClick(txn.id) },
                         )

@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.components.AccountCard
 import com.notjedi.tally.design.components.HeroBalanceCard
 import com.notjedi.tally.design.components.TransactionRow
@@ -155,10 +156,10 @@ fun HomeScreen(
                     subtitle = txn.subtitle,
                     amount = txn.amountText,
                     leadingColor = Color(txn.leadingColor),
-                    amountColor = if (txn.negative) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.tertiary
+                    amountColor = when (txn.type) {
+                        TxnType.EXPENSE -> MaterialTheme.colorScheme.error
+                        TxnType.INCOME -> MaterialTheme.colorScheme.tertiary
+                        TxnType.TRANSFER -> MaterialTheme.colorScheme.onSurfaceVariant
                     },
                     onClick = { onTxnClick(txn.id) },
                 )

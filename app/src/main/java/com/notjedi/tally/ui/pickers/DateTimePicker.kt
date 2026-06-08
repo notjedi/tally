@@ -8,6 +8,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 /**
  * A stateless date picker dialog backed by Material 3 [DatePickerDialog].
@@ -33,7 +36,14 @@ fun DateTimePicker(
                 onClick = {
                     val selected = state.selectedDateMillis
                     if (selected != null) {
-                        onChange(selected)
+                        // DatePicker returns the picked date as midnight UTC. Combine that calendar
+                        // date with the original local time-of-day so the day doesn't shift (IST etc.)
+                        // and the time component isn't lost.
+                        val zone = ZoneId.systemDefault()
+                        val pickedDate = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
+                        val originalTime = Instant.ofEpochMilli(timestamp).atZone(zone).toLocalTime()
+                        val combined = pickedDate.atTime(originalTime).atZone(zone).toInstant().toEpochMilli()
+                        onChange(combined)
                     }
                     onDismiss()
                 },

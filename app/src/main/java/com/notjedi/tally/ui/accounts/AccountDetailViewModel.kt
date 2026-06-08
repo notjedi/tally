@@ -8,6 +8,7 @@ import com.notjedi.tally.core.db.entity.CardEntity
 import com.notjedi.tally.core.db.entity.TransactionEntity
 import com.notjedi.tally.core.domain.SaveResult
 import com.notjedi.tally.core.domain.ValidationError
+import com.notjedi.tally.core.domain.accountBalance
 import com.notjedi.tally.core.model.AccountType
 import com.notjedi.tally.core.model.CardNetwork
 import com.notjedi.tally.core.model.CurrencyFormatter
@@ -44,12 +45,16 @@ class AccountDetailViewModel @Inject constructor(
     private val _cardErrors = MutableStateFlow<List<String>>(emptyList())
 
     val state: StateFlow<AccountDetailUiState> = combine(
-        accountRepo.observe(accountId).filterNotNull(),
+        accountRepo.observe(accountId),
         txnRepo.observeByAccount(accountId),
         cardRepo.observeByAccount(accountId),
         settingsRepo.settings,
         _cardErrors,
     ) { account, txns, cards, settings, cardErrors ->
+        if (account == null) {
+            // Bug #8 fix: stale/deleted account id — surface a not-found state instead of hanging.
+            return@combine AccountDetailUiState(id = accountId, loading = false, notFound = true)
+        }
         val fmt = CurrencyFormatter(
             currencyCode = settings.currencyCode,
             locale = Locale.forLanguageTag(settings.localeTag),
@@ -58,7 +63,7 @@ class AccountDetailViewModel @Inject constructor(
             id = account.id,
             name = account.name,
             type = account.type,
-            balanceText = fmt.format(account.openingBalanceMinor),
+            balanceText = fmt.format(accountBalance(account, txns)),
             accentColor = account.color,
             transactions = txns
                 .sortedByDescending { it.timestamp }
@@ -111,7 +116,6 @@ private fun ValidationError.message(): String = when (this) {
 }
 
 private fun TransactionEntity.toRowUi(fmt: CurrencyFormatter): AccountTxnRowUi {
-    val isNegative = type == TxnType.EXPENSE
     val prefix = when (type) {
         TxnType.INCOME -> "+"
         TxnType.EXPENSE -> "-"
@@ -126,7 +130,7 @@ private fun TransactionEntity.toRowUi(fmt: CurrencyFormatter): AccountTxnRowUi {
         },
         subtitle = type.name.lowercase().replaceFirstChar { it.uppercase() },
         amountText = prefix + fmt.format(amountMinor),
-        negative = isNegative,
+        type = type,
         leadingColor = 0xFF9E9E9E.toInt(),
     )
 }

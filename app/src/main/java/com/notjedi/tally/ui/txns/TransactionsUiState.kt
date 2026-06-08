@@ -17,7 +17,6 @@ data class TxnRowUi(
     val merchant: String,
     val subtitle: String,
     val amountText: String,
-    val negative: Boolean,
     val leadingColor: Int,
     val type: TxnType,
 )

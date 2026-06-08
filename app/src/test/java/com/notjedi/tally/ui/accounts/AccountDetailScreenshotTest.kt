@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.notjedi.tally.core.model.AccountType
 import com.notjedi.tally.core.model.CardNetwork
+import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.theme.TallyTheme
 import com.notjedi.tally.design.theme.ThemeMode
 import com.notjedi.tally.design.theme.ThemeOptions
@@ -35,7 +36,7 @@ class AccountDetailScreenshotTest {
                 merchant = "Swiggy",
                 subtitle = "Expense",
                 amountText = "-₹450.00",
-                negative = true,
+                type = TxnType.EXPENSE,
                 leadingColor = 0xFFFF5722.toInt(),
             ),
             AccountTxnRowUi(
@@ -43,7 +44,7 @@ class AccountDetailScreenshotTest {
                 merchant = "Salary",
                 subtitle = "Income",
                 amountText = "+₹50,000.00",
-                negative = false,
+                type = TxnType.INCOME,
                 leadingColor = 0xFF4CAF50.toInt(),
             ),
         ),

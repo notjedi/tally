@@ -3,6 +3,7 @@ package com.notjedi.tally.ui.accounts
 import androidx.compose.runtime.Immutable
 import com.notjedi.tally.core.model.AccountType
 import com.notjedi.tally.core.model.CardNetwork
+import com.notjedi.tally.core.model.TxnType
 
 @Immutable
 data class AccountDetailUiState(
@@ -18,6 +19,8 @@ data class AccountDetailUiState(
     val loading: Boolean = true,
     /** Non-empty when [addCard] encounters an error from the repository. */
     val cardErrors: List<String> = emptyList(),
+    /** True when the account id no longer resolves (stale route arg) — the screen should pop. */
+    val notFound: Boolean = false,
 )
 
 @Immutable
@@ -26,7 +29,7 @@ data class AccountTxnRowUi(
     val merchant: String,
     val subtitle: String,
     val amountText: String,
-    val negative: Boolean,
+    val type: TxnType,
     val leadingColor: Int,
 )
 

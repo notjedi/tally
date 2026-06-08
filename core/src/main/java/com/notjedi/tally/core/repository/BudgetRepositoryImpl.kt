@@ -7,6 +7,7 @@ import com.notjedi.tally.core.db.entity.BudgetCategoryEntity
 import com.notjedi.tally.core.db.entity.BudgetEntity
 import com.notjedi.tally.core.db.entity.TransactionBudgetTagEntity
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 class BudgetRepositoryImpl(
     private val budgetDao: BudgetDao,
@@ -25,6 +26,9 @@ class BudgetRepositoryImpl(
             budgetCategoryDao.upsert(BudgetCategoryEntity(budgetId = budgetId, categoryId = catId))
         }
     }
+
+    override suspend fun categoryIdsFor(budgetId: Long): List<Long> =
+        budgetCategoryDao.observeByBudget(budgetId).first().map { it.categoryId }
 
     override suspend fun tagTransaction(transactionId: Long, budgetId: Long, included: Boolean) {
         txnBudgetTagDao.upsert(TransactionBudgetTagEntity(transactionId = transactionId, budgetId = budgetId, included = included))

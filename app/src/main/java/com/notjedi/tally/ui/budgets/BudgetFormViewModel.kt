@@ -58,6 +58,9 @@ class BudgetFormViewModel @Inject constructor(
                 val amountMajor = if (budget.amountMinor.minor == 0L) ""
                 else "%.${fmt.fractionDigits}f".format(budget.amountMinor.minor.toDouble() / divisor)
 
+                // Bug #6 fix: prefill the budget's saved categories so editing + saving doesn't wipe them
+                val savedCategoryIds = budgetRepo.categoryIdsFor(editId).toSet()
+
                 _state.update { s ->
                     s.copy(
                         id = budget.id,
@@ -70,6 +73,7 @@ class BudgetFormViewModel @Inject constructor(
                         rollingMonths = budget.rollingMonths ?: 3,
                         startDate = budget.startDate,
                         endDate = budget.endDate,
+                        selectedCategoryIds = savedCategoryIds,
                     )
                 }
             }

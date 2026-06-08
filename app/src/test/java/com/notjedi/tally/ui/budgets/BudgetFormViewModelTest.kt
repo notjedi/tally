@@ -57,6 +57,9 @@ class BudgetFormViewModelTest {
             setCategoriCalls.add(budgetId to categoryIds)
         }
 
+        override suspend fun categoryIdsFor(budgetId: Long): List<Long> =
+            setCategoriCalls.lastOrNull { it.first == budgetId }?.second ?: emptyList()
+
         override suspend fun tagTransaction(transactionId: Long, budgetId: Long, included: Boolean) = Unit
     }
 
@@ -266,6 +269,27 @@ class BudgetFormViewModelTest {
         assertThat(s.side).isEqualTo(BudgetSide.INCOME)
         // amount should be prefilled as major units string containing "3000"
         assertThat(s.amountText).contains("3000")
+    }
+
+    @Test
+    fun `edit mode prefills selected categories (bug #6 regression)`() = runTest {
+        val existing = BudgetEntity(
+            id = 7L,
+            name = "Cat Budget",
+            kind = BudgetKind.SPENDING,
+            scope = BudgetScope.CATEGORIES,
+            side = BudgetSide.EXPENSE,
+            amountMinor = Money(100_000L),
+            period = BudgetPeriod.MONTHLY,
+        )
+        savedBudgets.add(existing)
+        budgetsFlow.value = listOf(existing)
+        // the budget already has categories assigned
+        setCategoriCalls.add(7L to listOf(10L, 20L))
+
+        val vm = makeVm(id = 7L)
+        val s = vm.state.value
+        assertThat(s.selectedCategoryIds).containsExactly(10L, 20L)
     }
 
     @Test

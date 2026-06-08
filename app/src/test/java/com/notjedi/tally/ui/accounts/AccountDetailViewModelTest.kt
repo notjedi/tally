@@ -202,7 +202,7 @@ class AccountDetailViewModelTest {
             s = awaitItem()
             assertThat(s.transactions).hasSize(1)
             assertThat(s.transactions[0].merchant).isEqualTo("Swiggy")
-            assertThat(s.transactions[0].negative).isTrue()
+            assertThat(s.transactions[0].type).isEqualTo(TxnType.EXPENSE)
             cancelAndIgnoreRemainingEvents()
         }
     }
