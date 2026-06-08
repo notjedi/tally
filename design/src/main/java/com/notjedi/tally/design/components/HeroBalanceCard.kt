@@ -1,13 +1,13 @@
 package com.notjedi.tally.design.components
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /**
  * A bold accent hero block — the focal point of the home screen.
@@ -69,13 +70,16 @@ fun HeroBalanceCard(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Main amount — displayLarge, ExtraBold Manrope
-            Text(
+            // Main amount — auto-sizes between 28sp and 57sp so large values never truncate.
+            BasicText(
                 text = amountText,
-                style = MaterialTheme.typography.displayLarge,
-                color = colorScheme.onPrimary,
+                style = MaterialTheme.typography.displayLarge.copy(
+                    color = colorScheme.onPrimary,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                autoSize = TextAutoSize.StepBased(minFontSize = 28.sp, maxFontSize = 57.sp),
+                modifier = Modifier.fillMaxWidth(),
             )
 
             Spacer(modifier = Modifier.height(4.dp))

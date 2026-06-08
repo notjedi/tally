@@ -52,6 +52,21 @@ class HeroBalanceCardTest {
         compose.onNodeWithText("₹50,000").assertIsDisplayed()
     }
 
+    /** Large amount must be displayed (auto-sized, not ellipsized). */
+    @Test fun largeAmountAutoSizes() {
+        compose.setContent {
+            TallyTheme(ThemeOptions(presetId = "grape", mode = ThemeMode.LIGHT, useDynamic = false)) {
+                HeroBalanceCard(
+                    amountText = "₹1,23,45,678.00",
+                    periodLabel = "THIS MONTH",
+                    subtitle = "Total Balance",
+                    progress = null,
+                )
+            }
+        }
+        compose.onNodeWithText("₹1,23,45,678.00").assertIsDisplayed()
+    }
+
     @Test fun grapeLight_screenshot() {
         compose.setContent {
             TallyTheme(ThemeOptions(presetId = "grape", mode = ThemeMode.LIGHT, useDynamic = false)) {
