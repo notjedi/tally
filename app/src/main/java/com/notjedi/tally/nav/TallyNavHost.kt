@@ -18,6 +18,8 @@ import com.notjedi.tally.design.components.TallyScaffold
 import com.notjedi.tally.ui.accounts.AccountDetailRoute
 import com.notjedi.tally.ui.accounts.AccountFormRoute
 import com.notjedi.tally.ui.accounts.AccountsRoute
+import com.notjedi.tally.ui.budgets.BudgetFormRoute
+import com.notjedi.tally.ui.budgets.BudgetsRoute
 import com.notjedi.tally.ui.categories.CategoriesRoute
 import com.notjedi.tally.ui.edittxn.AddEditTxnRoute
 import com.notjedi.tally.ui.home.HomeRoute
@@ -83,7 +85,15 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
                     onEdit = { id -> navController.navigate(AccountForm(id)) },
                 )
             }
-            composable<Budgets> { PlaceholderScreen("Budgets") }
+            composable<Budgets> {
+                BudgetsRoute(
+                    onItem = { id -> navController.navigate(BudgetForm(id)) },
+                    onAdd = { navController.navigate(BudgetForm()) },
+                )
+            }
+            composable<BudgetForm> {
+                BudgetFormRoute(onClose = { navController.popBackStack() })
+            }
             composable<More> { PlaceholderScreen("More") }
             composable<Categories> {
                 CategoriesRoute(onClose = { navController.popBackStack() })

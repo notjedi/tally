@@ -38,6 +38,9 @@ data object Categories
 @Serializable
 data object Tags
 
+@Serializable
+data class BudgetForm(val id: Long = 0L)  // 0 = new
+
 val bottomNavItems = listOf(
     NavItem("home", "Home", Icons.Default.Home),
     NavItem("accounts", "Accounts", Icons.Default.AccountBalance),
