@@ -1,12 +1,8 @@
 package com.notjedi.tally.nav
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
@@ -23,6 +19,7 @@ import com.notjedi.tally.ui.budgets.BudgetsRoute
 import com.notjedi.tally.ui.categories.CategoriesRoute
 import com.notjedi.tally.ui.edittxn.AddEditTxnRoute
 import com.notjedi.tally.ui.home.HomeRoute
+import com.notjedi.tally.ui.more.MoreRoute
 import com.notjedi.tally.ui.settings.SettingsRoute
 import com.notjedi.tally.ui.tags.TagsRoute
 import com.notjedi.tally.ui.txns.TransactionsRoute
@@ -95,7 +92,13 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
             composable<BudgetForm> {
                 BudgetFormRoute(onClose = { navController.popBackStack() })
             }
-            composable<More> { PlaceholderScreen("More") }
+            composable<More> {
+                MoreRoute(
+                    onCategories = { navController.navigate(Categories) },
+                    onTags = { navController.navigate(Tags) },
+                    onSettings = { navController.navigate(SettingsRoute) },
+                )
+            }
             composable<SettingsRoute> {
                 SettingsRoute(onClose = { navController.popBackStack() })
             }
@@ -115,15 +118,5 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
                 AddEditTxnRoute(onClose = { navController.popBackStack() })
             }
         }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(name: String) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = name)
     }
 }
