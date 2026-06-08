@@ -27,8 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notjedi.tally.design.components.AccountCard
-import com.notjedi.tally.design.components.AmountSign
-import com.notjedi.tally.design.components.MoneyText
+import com.notjedi.tally.design.components.HeroBalanceCard
 import com.notjedi.tally.design.components.TransactionRow
 
 /**
@@ -80,25 +79,15 @@ fun HomeScreen(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 16.dp),
     ) {
-        // Hero section — month + net balance
+        // Hero section — bold accent card with month label + net balance
         item {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = state.monthLabel,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                MoneyText(
-                    text = state.netBalanceText,
-                    sign = AmountSign.NEUTRAL,
-                )
-            }
+            HeroBalanceCard(
+                amountText = state.netBalanceText,
+                periodLabel = state.monthLabel.uppercase(),
+                subtitle = "Total Balance",
+                progress = null,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+            )
         }
 
         // Accounts strip
