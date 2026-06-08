@@ -15,6 +15,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.notjedi.tally.design.components.TallyScaffold
+import com.notjedi.tally.ui.accounts.AccountDetailRoute
+import com.notjedi.tally.ui.accounts.AccountFormRoute
+import com.notjedi.tally.ui.accounts.AccountsRoute
 import com.notjedi.tally.ui.edittxn.AddEditTxnRoute
 import com.notjedi.tally.ui.home.HomeRoute
 import com.notjedi.tally.ui.txns.TransactionsRoute
@@ -63,7 +66,21 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
                     onSeeAllTxns = { navController.navigate(Transactions) },
                 )
             }
-            composable<Accounts> { PlaceholderScreen("Accounts") }
+            composable<Accounts> {
+                AccountsRoute(
+                    onAccountClick = { id -> navController.navigate(AccountDetail(id)) },
+                    onAdd = { navController.navigate(AccountForm()) },
+                )
+            }
+            composable<AccountForm> {
+                AccountFormRoute(onClose = { navController.popBackStack() })
+            }
+            composable<AccountDetail> {
+                AccountDetailRoute(
+                    onTxnClick = { id -> navController.navigate(EditTransaction(id)) },
+                    onEdit = { id -> navController.navigate(AccountForm(id)) },
+                )
+            }
             composable<Budgets> { PlaceholderScreen("Budgets") }
             composable<More> { PlaceholderScreen("More") }
             composable<Transactions> {
