@@ -22,3 +22,17 @@ fun Settings.toThemeOptions(): ThemeOptions = ThemeOptions(
         ?.style
         ?: PaletteStyleOption.VIBRANT.style,
 )
+
+/**
+ * Maps :design [ThemeOptions] back to :core [Settings].
+ * [base] supplies currency/locale fields that are not part of ThemeOptions.
+ */
+fun ThemeOptions.toSettings(base: Settings): Settings = base.copy(
+    themeMode = mode.name,
+    contrast = contrast.name,
+    amoled = amoled,
+    presetId = presetId,
+    useDynamic = useDynamic,
+    customSeedArgb = customSeedArgb,
+    paletteStyle = PaletteStyleOption.from(paletteStyle).name,
+)
