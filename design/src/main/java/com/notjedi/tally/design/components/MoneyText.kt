@@ -12,7 +12,8 @@ enum class AmountSign { NEUTRAL, POSITIVE, NEGATIVE }
  * Renders a pre-formatted money string with sign-aware color.
  *
  * Colors: POSITIVE → tertiary (green-ish), NEGATIVE → error (red), NEUTRAL → onSurface.
- * Text is always capped at 1 line and rendered in displaySmall by default.
+ * Text is always capped at 1 line and rendered in displaySmall (Manrope Bold) by default,
+ * giving a strong tabular feel for balance amounts.
  *
  * Domain data (currency symbol, amount value) must be formatted by the caller — this component
  * takes a plain [String] so `:design` has no dependency on `:core`.

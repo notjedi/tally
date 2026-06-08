@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,6 +26,8 @@ import androidx.compose.ui.unit.dp
  *   7  8  9
  *   .  0  ⌫
  *
+ * Keys use [MaterialTheme.shapes.large] (26dp corners) and
+ * [surfaceContainerHighest] fill for a rounder, bolder look.
  * Each key emits its event without holding state.
  */
 @Composable
@@ -41,12 +44,12 @@ fun AmountKeypad(
     )
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         rows.forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 row.forEach { digit ->
                     KeyButton(
@@ -65,7 +68,7 @@ fun AmountKeypad(
         // Bottom row: . 0 ⌫
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             KeyButton(
                 modifier = Modifier.weight(1f),
@@ -102,9 +105,13 @@ private fun KeyButton(
     FilledTonalButton(
         onClick = onClick,
         modifier = modifier
-            .height(64.dp)
+            .height(72.dp)
             .semantics { this.contentDescription = contentDescription },
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
+        colors = ButtonDefaults.filledTonalButtonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
     ) {
         Box(contentAlignment = Alignment.Center) {
             content()

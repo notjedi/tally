@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
  * look consistent in a row even with short names.
  *
  * [name] and [balance] are pre-formatted strings — no domain types.
- * [accentColor] is displayed as a small circle leading the name.
+ * [accentColor] is displayed as a rounded square swatch leading the name.
  * [onClick] is nullable; when null the card is non-interactive.
  */
 @Composable
@@ -44,7 +44,7 @@ fun AccountCard(
         onClick = onClick ?: {},
         enabled = onClick != null,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ),
         shape = MaterialTheme.shapes.large,
         modifier = modifier.widthIn(min = 160.dp),
@@ -54,12 +54,16 @@ fun AccountCard(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                // Rounded square swatch (bolder than a dot)
                 Box(
                     modifier = Modifier
-                        .size(10.dp)
-                        .background(color = accentColor, shape = CircleShape),
+                        .size(14.dp)
+                        .background(
+                            color = accentColor,
+                            shape = RoundedCornerShape(4.dp),
+                        ),
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = name,
                     style = MaterialTheme.typography.labelMedium,
