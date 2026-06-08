@@ -23,6 +23,7 @@ import com.notjedi.tally.ui.budgets.BudgetsRoute
 import com.notjedi.tally.ui.categories.CategoriesRoute
 import com.notjedi.tally.ui.edittxn.AddEditTxnRoute
 import com.notjedi.tally.ui.home.HomeRoute
+import com.notjedi.tally.ui.settings.SettingsRoute
 import com.notjedi.tally.ui.tags.TagsRoute
 import com.notjedi.tally.ui.txns.TransactionsRoute
 
@@ -95,6 +96,9 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
                 BudgetFormRoute(onClose = { navController.popBackStack() })
             }
             composable<More> { PlaceholderScreen("More") }
+            composable<SettingsRoute> {
+                SettingsRoute(onClose = { navController.popBackStack() })
+            }
             composable<Categories> {
                 CategoriesRoute(onClose = { navController.popBackStack() })
             }
