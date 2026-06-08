@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.notjedi.tally.core.db.entity.AccountEntity
 import com.notjedi.tally.core.db.entity.CategoryEntity
 import com.notjedi.tally.core.db.entity.TransactionEntity
 import com.notjedi.tally.core.domain.SaveResult
@@ -23,6 +22,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -50,7 +51,9 @@ class AddEditTxnViewModel @Inject constructor(
     val state: StateFlow<AddEditTxnUiState> = _state.asStateFlow()
 
     init {
-        // Collect accounts + categories into state
+        // Collect accounts + top-level categories + children + settings into state.
+        // Bug #5 fix: accountName/toAccountName/categoryName are derived from loaded data on every
+        // emission so they are never stale after a race or a currency change.
         viewModelScope.launch {
             combine(
                 accountRepo.observeAll(),
@@ -63,10 +66,33 @@ class AddEditTxnViewModel @Inject constructor(
                     currencyCode = settings.currencyCode,
                     locale = Locale.forLanguageTag(settings.localeTag),
                 )
+
+                // Bug #3 fix: eagerly load children for every top-level category
+                val childrenByParent: Map<Long, List<CategoryEntity>> =
+                    categories.associate { cat ->
+                        cat.id to categoryRepo.observeChildren(cat.id).first()
+                    }
+
                 _state.update { s ->
+                    // Bug #5 fix: re-derive names from fresh account/category lists
+                    val accountName = if (s.accountId != null)
+                        accounts.firstOrNull { it.id == s.accountId }?.name ?: s.accountName
+                    else s.accountName
+                    val toAccountName = if (s.toAccountId != null)
+                        accounts.firstOrNull { it.id == s.toAccountId }?.name ?: s.toAccountName
+                    else s.toAccountName
+                    // Look in top-level + all children for category name
+                    val allCats = categories + childrenByParent.values.flatten()
+                    val categoryName = if (s.categoryId == null) "Uncategorized"
+                    else allCats.firstOrNull { it.id == s.categoryId }?.name ?: s.categoryName
+
                     s.copy(
                         accounts = accounts,
                         topLevelCategories = categories,
+                        childrenByParent = childrenByParent,
+                        accountName = accountName,
+                        toAccountName = toAccountName,
+                        categoryName = categoryName,
                         amountText = fmt.format(Money(s.amount.minor)),
                     )
                 }
@@ -80,10 +106,12 @@ class AddEditTxnViewModel @Inject constructor(
                     ?: return@launch
 
                 val accounts = accountRepo.observeAll().first()
-                val accountName = accounts.firstOrNull { it.id == txn.accountId }?.name ?: ""
-                val toAccountName = txn.toAccountId?.let { toId ->
-                    accounts.firstOrNull { it.id == toId }?.name ?: ""
-                } ?: ""
+                val categories = categoryRepo.observeTopLevel().first()
+                // Also fetch children to resolve subcategory names
+                val childrenMap = categories.associate { cat ->
+                    cat.id to categoryRepo.observeChildren(cat.id).first()
+                }
+                val allCats = categories + childrenMap.values.flatten()
 
                 val settings = settingsRepo.settings.first()
                 val fmt = CurrencyFormatter(
@@ -91,6 +119,15 @@ class AddEditTxnViewModel @Inject constructor(
                     locale = Locale.forLanguageTag(settings.localeTag),
                 )
 
+                // Bug #5 fix: resolve names immediately from freshly loaded data
+                val accountName = accounts.firstOrNull { it.id == txn.accountId }?.name ?: ""
+                val toAccountName = txn.toAccountId?.let { toId ->
+                    accounts.firstOrNull { it.id == toId }?.name ?: ""
+                } ?: ""
+                val categoryName = if (txn.categoryId == null) "Uncategorized"
+                else allCats.firstOrNull { it.id == txn.categoryId }?.name ?: "Uncategorized"
+
+                // Bug #13 fix: store merchant from existing txn
                 _state.update { s ->
                     s.copy(
                         id = txn.id,
@@ -103,9 +140,11 @@ class AddEditTxnViewModel @Inject constructor(
                         toAccountName = toAccountName,
                         cardId = txn.cardId,
                         categoryId = txn.categoryId,
+                        categoryName = categoryName,
                         timestamp = txn.timestamp,
                         createdAt = txn.createdAt,
                         note = txn.note ?: "",
+                        merchant = txn.merchant,
                     )
                 }
             }
@@ -139,8 +178,11 @@ class AddEditTxnViewModel @Inject constructor(
             }
 
             is AddEditTxnEvent.SetCategory -> {
+                // Look in top-level + children for the name
+                val s = _state.value
+                val allCats = s.topLevelCategories + s.childrenByParent.values.flatten()
                 val name = if (event.id == null) "Uncategorized"
-                else _state.value.topLevelCategories.firstOrNull { it.id == event.id }?.name ?: ""
+                else allCats.firstOrNull { it.id == event.id }?.name ?: ""
                 _state.update { it.copy(categoryId = event.id, categoryName = name) }
             }
 
@@ -157,9 +199,6 @@ class AddEditTxnViewModel @Inject constructor(
     }
 
     private fun updateAmountFormatted(newAmount: AmountInput) {
-        // Update amount immediately; the formatter flow will update amountText
-        // on the next combine emission. For a snappier feel we also update amountText
-        // inline if we already have the settings.
         _state.update { it.copy(amount = newAmount) }
         viewModelScope.launch {
             val settings = settingsRepo.settings.first()
@@ -190,7 +229,8 @@ class AddEditTxnViewModel @Inject constructor(
             // Transfers must not have a category
             categoryId = if (s.type == TxnType.TRANSFER) null else s.categoryId,
             timestamp = s.timestamp,
-            merchant = null,
+            // Bug #13 fix: preserve merchant from state instead of hardcoding null
+            merchant = s.merchant,
             note = s.note.ifBlank { null },
             source = TxnSource.MANUAL,
             createdAt = if (s.id == 0L) now else s.createdAt,
@@ -207,5 +247,10 @@ class AddEditTxnViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    /** Call from the screen after consuming the saved=true signal to prevent re-navigation. */
+    fun onSavedConsumed() {
+        _state.update { it.copy(saved = false) }
     }
 }

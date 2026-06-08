@@ -57,6 +57,7 @@ fun BudgetFormRoute(
         state = state,
         onEvent = viewModel::onEvent,
         onClose = onClose,
+        onSavedConsumed = viewModel::onSavedConsumed,
     )
 }
 
@@ -75,12 +76,16 @@ fun BudgetFormScreen(
     state: BudgetFormUiState,
     onEvent: (BudgetFormEvent) -> Unit,
     onClose: () -> Unit,
+    onSavedConsumed: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(state.saved) {
-        if (state.saved) onClose()
+        if (state.saved) {
+            onSavedConsumed()
+            onClose()
+        }
     }
 
     LaunchedEffect(state.errors) {

@@ -63,12 +63,8 @@ fun AddEditTxnRoute(
         state = state,
         onEvent = viewModel::onEvent,
         onClose = onClose,
-        childrenOf = { parentId ->
-            // Children are loaded lazily; CategoryPickerSheet passes top-level categories
-            // The VM doesn't hold children directly — they're fetched from the category repo.
-            // For now return empty; a real implementation would inject CategoryRepository here.
-            emptyList()
-        },
+        onSavedConsumed = viewModel::onSavedConsumed,
+        childrenOf = { state.childrenByParent[it] ?: emptyList() },
     )
 }
 
@@ -85,14 +81,18 @@ fun AddEditTxnScreen(
     state: AddEditTxnUiState,
     onEvent: (AddEditTxnEvent) -> Unit,
     onClose: () -> Unit,
+    onSavedConsumed: () -> Unit = {},
     childrenOf: (Long) -> List<CategoryEntity>,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Navigate back when saved
+    // Navigate back when saved — consume the flag to prevent re-navigation on recomposition
     LaunchedEffect(state.saved) {
-        if (state.saved) onClose()
+        if (state.saved) {
+            onSavedConsumed()
+            onClose()
+        }
     }
 
     // Show validation errors in snackbar

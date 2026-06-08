@@ -23,10 +23,14 @@ data class AddEditTxnUiState(
     /** Original creation time; preserved across edits. */
     val createdAt: Long = System.currentTimeMillis(),
     val note: String = "",
+    /** Merchant/payee name — preserved from imported transactions. */
+    val merchant: String? = null,
     /** Full account list for pickers. */
     val accounts: List<AccountEntity> = emptyList(),
     /** Top-level categories for pickers. */
     val topLevelCategories: List<CategoryEntity> = emptyList(),
+    /** Children keyed by parent id — populated from repository for the category picker. */
+    val childrenByParent: Map<Long, List<CategoryEntity>> = emptyMap(),
     /** Validation / save error messages to show in a snackbar. */
     val errors: List<String> = emptyList(),
     /** Flips to true on a successful save — the screen should navigate back. */

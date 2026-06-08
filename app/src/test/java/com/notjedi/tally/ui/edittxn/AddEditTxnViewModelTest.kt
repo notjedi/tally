@@ -94,9 +94,14 @@ class AddEditTxnViewModelTest {
         override suspend fun setArchived(id: Long, archived: Boolean) = Unit
     }
 
+    private val topCat = CategoryEntity(id = 10L, name = "Food", kind = com.notjedi.tally.core.model.CategoryKind.EXPENSE)
+    private val childCat = CategoryEntity(id = 11L, name = "Restaurants", kind = com.notjedi.tally.core.model.CategoryKind.EXPENSE, parentId = 10L)
+
     private val fakeCategoryRepo = object : CategoryRepository {
-        override fun observeTopLevel() = MutableStateFlow(emptyList<CategoryEntity>())
-        override fun observeChildren(parentId: Long) = MutableStateFlow(emptyList<CategoryEntity>())
+        override fun observeTopLevel() = MutableStateFlow(listOf(topCat))
+        override fun observeChildren(parentId: Long) = MutableStateFlow(
+            if (parentId == 10L) listOf(childCat) else emptyList()
+        )
         override suspend fun upsert(category: CategoryEntity): SaveResult = SaveResult.Ok(1L)
         override suspend fun setArchived(id: Long, archived: Boolean) = Unit
         override suspend fun count(): Int = 0
@@ -247,6 +252,83 @@ class AddEditTxnViewModelTest {
         assertThat(savedTxns).isNotEmpty()
         assertThat(savedTxns[0].categoryId).isNull()
         assertThat(savedTxns[0].toAccountId).isEqualTo(2L)
+    }
+
+    // Bug #1 regression: saved flag must be reset after navigation to prevent double back-nav
+    @Test
+    fun `saved flag is reset after onSavedConsumed`() = runTest {
+        val vm = makeVm()
+        vm.state.test {
+            awaitItem() // initial
+
+            vm.onEvent(AddEditTxnEvent.Digit('1'))
+            vm.onEvent(AddEditTxnEvent.SetAccount(1L))
+            vm.onEvent(AddEditTxnEvent.Save)
+
+            var s = awaitItem()
+            while (!s.saved) s = awaitItem()
+            assertThat(s.saved).isTrue()
+
+            // Simulate screen consuming the event
+            vm.onSavedConsumed()
+            s = awaitItem()
+            assertThat(s.saved).isFalse()
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    // Bug #3 regression: childrenByParent must be populated
+    @Test
+    fun `childrenByParent contains children for top-level categories`() = runTest {
+        val vm = makeVm()
+        // After the combine init runs the children should be loaded
+        val s = vm.state.value
+        assertThat(s.childrenByParent[10L]).isNotEmpty()
+        assertThat(s.childrenByParent[10L]!![0].id).isEqualTo(11L)
+    }
+
+    // Bug #5 regression: accountName should be populated from loaded accounts even without explicit set
+    @Test
+    fun `edit mode accountName resolved from loaded accounts`() = runTest {
+        val existingTxn = TransactionEntity(
+            id = 77L,
+            type = TxnType.EXPENSE,
+            amountMinor = Money(100L),
+            accountId = 1L,
+            timestamp = now,
+            createdAt = now,
+            updatedAt = now,
+        )
+        txnsFlow.value = listOf(existingTxn)
+        val vm = makeVm(id = 77L)
+        val s = vm.state.value
+        assertThat(s.accountName).isEqualTo("HDFC")
+    }
+
+    // Bug #13 regression: merchant must be preserved on edit+save
+    @Test
+    fun `edit mode preserves merchant on save`() = runTest {
+        val existingTxn = TransactionEntity(
+            id = 88L,
+            type = TxnType.EXPENSE,
+            amountMinor = Money(100L),
+            accountId = 1L,
+            timestamp = now,
+            createdAt = now,
+            updatedAt = now,
+            merchant = "Swiggy",
+        )
+        txnsFlow.value = listOf(existingTxn)
+        val vm = makeVm(id = 88L)
+        vm.state.test {
+            awaitItem()
+            vm.onEvent(AddEditTxnEvent.Save)
+            var s = awaitItem()
+            while (!s.saved) s = awaitItem()
+            assertThat(savedTxns.last().merchant).isEqualTo("Swiggy")
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 
     @Test

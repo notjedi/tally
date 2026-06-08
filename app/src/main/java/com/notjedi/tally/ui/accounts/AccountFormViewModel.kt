@@ -123,4 +123,9 @@ class AccountFormViewModel @Inject constructor(
             _state.update { it.copy(saved = true, errors = emptyList()) }
         }
     }
+
+    /** Call from the screen after consuming the saved=true signal to prevent re-navigation. */
+    fun onSavedConsumed() {
+        _state.update { it.copy(saved = false) }
+    }
 }

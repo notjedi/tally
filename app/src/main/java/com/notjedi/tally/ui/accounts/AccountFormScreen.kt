@@ -54,6 +54,7 @@ fun AccountFormRoute(
         state = state,
         onEvent = viewModel::onEvent,
         onClose = onClose,
+        onSavedConsumed = viewModel::onSavedConsumed,
     )
 }
 
@@ -70,12 +71,16 @@ fun AccountFormScreen(
     state: AccountFormUiState,
     onEvent: (AccountFormEvent) -> Unit,
     onClose: () -> Unit,
+    onSavedConsumed: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(state.saved) {
-        if (state.saved) onClose()
+        if (state.saved) {
+            onSavedConsumed()
+            onClose()
+        }
     }
 
     LaunchedEffect(state.errors) {
