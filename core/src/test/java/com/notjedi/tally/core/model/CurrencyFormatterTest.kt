@@ -46,4 +46,38 @@ class CurrencyFormatterTest {
         val f = CurrencyFormatter("INR", Locale("en", "IN"))
         assertThat(f.fractionDigits).isEqualTo(2)
     }
+
+    // Bug #2 regression tests: parseToMinor float rounding
+    @Test fun parseLargeInrRetainsAllPaise() {
+        // 123456789.99 INR = 12345678999 paise; float multiply would lose the last cent
+        val f = CurrencyFormatter("INR", Locale("en", "IN"))
+        assertThat(f.parseToMinor("123456789.99")).isEqualTo(12_345_678_999L)
+    }
+
+    @Test fun parseUsdHalfDollar() {
+        val f = CurrencyFormatter("USD", Locale.US)
+        assertThat(f.parseToMinor("12.5")).isEqualTo(1250L)
+    }
+
+    @Test fun parseJpyWholeUnits() {
+        val f = CurrencyFormatter("JPY", Locale.JAPAN)
+        assertThat(f.parseToMinor("1200")).isEqualTo(1200L)
+    }
+
+    @Test fun parseNegativeInr() {
+        val f = CurrencyFormatter("INR", Locale("en", "IN"))
+        assertThat(f.parseToMinor("-50.25")).isEqualTo(-5025L)
+    }
+
+    @Test fun parseTooManyFractionDigitsTruncates() {
+        // "0.005" with 2 fraction digits -> truncate to "0.00" -> 0
+        val f = CurrencyFormatter("INR", Locale("en", "IN"))
+        assertThat(f.parseToMinor("0.005")).isEqualTo(0L)
+    }
+
+    @Test fun parseMissingFractionDigitsPadsWithZeros() {
+        // "5" with 2 fraction digits -> 500
+        val f = CurrencyFormatter("INR", Locale("en", "IN"))
+        assertThat(f.parseToMinor("5")).isEqualTo(500L)
+    }
 }
