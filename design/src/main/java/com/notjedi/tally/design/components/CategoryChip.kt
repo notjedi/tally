@@ -9,7 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import com.notjedi.tally.design.theme.LocalExpressiveEffects
 
 /**
  * A chip displaying a category with a colored dot indicator.
@@ -26,9 +29,19 @@ fun CategoryChip(
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
+    val haptic = LocalHapticFeedback.current
+    val expressiveEffects = LocalExpressiveEffects.current
+
     FilterChip(
         selected = selected,
-        onClick = onClick ?: {},
+        onClick = {
+            if (onClick != null) {
+                if (expressiveEffects) {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                }
+                onClick()
+            }
+        },
         enabled = onClick != null,
         label = { Text(label) },
         leadingIcon = {

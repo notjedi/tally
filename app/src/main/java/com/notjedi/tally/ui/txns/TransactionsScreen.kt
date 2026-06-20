@@ -27,7 +27,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import com.notjedi.tally.design.theme.LocalExpressiveEffects
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notjedi.tally.core.model.TxnType
@@ -63,6 +66,13 @@ fun TransactionsScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptic = LocalHapticFeedback.current
+    val expressiveEffects = LocalExpressiveEffects.current
+
+    fun chipTap() {
+        if (expressiveEffects) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+    }
+
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -106,7 +116,10 @@ fun TransactionsScreen(
                 // "All" chip
                 FilterChip(
                     selected = state.typeFilter == null,
-                    onClick = { onEvent(TransactionsEvent.SetTypeFilter(null)) },
+                    onClick = {
+                        chipTap()
+                        onEvent(TransactionsEvent.SetTypeFilter(null))
+                    },
                     label = { Text("All") },
                 )
                 // Per-type chips
@@ -114,6 +127,7 @@ fun TransactionsScreen(
                     FilterChip(
                         selected = state.typeFilter == type,
                         onClick = {
+                            chipTap()
                             onEvent(TransactionsEvent.SetTypeFilter(if (state.typeFilter == type) null else type))
                         },
                         label = {
