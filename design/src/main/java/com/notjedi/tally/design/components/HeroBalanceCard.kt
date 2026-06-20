@@ -1,5 +1,11 @@
 package com.notjedi.tally.design.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.notjedi.tally.design.theme.LocalExpressiveEffects
 
 /**
  * A bold accent hero block — the focal point of the home screen.
@@ -42,6 +49,7 @@ fun HeroBalanceCard(
     trailing: @Composable (() -> Unit)? = null,
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    val expressiveEffects = LocalExpressiveEffects.current
     Surface(
         color = colorScheme.primary,
         shape = MaterialTheme.shapes.extraLarge,
@@ -71,16 +79,40 @@ fun HeroBalanceCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             // Main amount — auto-sizes between 28sp and 57sp so large values never truncate.
-            BasicText(
-                text = amountText,
-                style = MaterialTheme.typography.displayLarge.copy(
-                    color = colorScheme.onPrimary,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                autoSize = TextAutoSize.StepBased(minFontSize = 28.sp, maxFontSize = 57.sp),
-                modifier = Modifier.fillMaxWidth(),
-            )
+            // When expressive effects are on, wrap in AnimatedContent for a slide+fade on change.
+            if (expressiveEffects) {
+                AnimatedContent(
+                    targetState = amountText,
+                    transitionSpec = {
+                        (slideInVertically { height -> height / 4 } + fadeIn()) togetherWith
+                            (slideOutVertically { height -> -height / 4 } + fadeOut())
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = "HeroAmount",
+                ) { animatedText ->
+                    BasicText(
+                        text = animatedText,
+                        style = MaterialTheme.typography.displayLarge.copy(
+                            color = colorScheme.onPrimary,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 28.sp, maxFontSize = 57.sp),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            } else {
+                BasicText(
+                    text = amountText,
+                    style = MaterialTheme.typography.displayLarge.copy(
+                        color = colorScheme.onPrimary,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 28.sp, maxFontSize = 57.sp),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
 
             Spacer(modifier = Modifier.height(4.dp))
 
