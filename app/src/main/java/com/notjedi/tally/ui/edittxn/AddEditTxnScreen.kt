@@ -221,11 +221,12 @@ fun AddEditTxnScreen(
 
             Spacer(Modifier.height(12.dp))
 
-            // Amount keypad
+            // Amount keypad — decimal hidden because entry is in minor-unit mode
             AmountKeypad(
                 onDigit = { onEvent(AddEditTxnEvent.Digit(it)) },
                 onBackspace = { onEvent(AddEditTxnEvent.Backspace) },
-                onDecimal = { /* no-op: minor-unit entry */ },
+                onDecimal = {},
+                showDecimal = false,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
