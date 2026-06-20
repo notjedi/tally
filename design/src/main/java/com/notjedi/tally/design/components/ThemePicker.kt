@@ -19,11 +19,20 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -210,6 +219,166 @@ fun ThemePicker(
             },
         )
 
+        // Custom color section
+        Text("Custom color", style = MaterialTheme.typography.labelLarge)
+        CustomColorPicker(
+            currentArgb = options.customSeedArgb,
+            onArgbChange = { argb ->
+                onChange(options.copy(customSeedArgb = argb))
+            },
+        )
+
         Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+/**
+ * Hex input + HSV sliders for picking an arbitrary seed color.
+ *
+ * Shows the current swatch bordered when [currentArgb] is non-null (i.e. selected).
+ * Emits a new ARGB int via [onArgbChange] on every valid change; the caller decides
+ * whether to copy it into [ThemeOptions.customSeedArgb].
+ */
+@Composable
+private fun CustomColorPicker(
+    currentArgb: Int?,
+    onArgbChange: (Int?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // Decompose currentArgb to HSV for the sliders
+    val initHsv = remember(currentArgb) {
+        if (currentArgb != null) {
+            FloatArray(3).also { android.graphics.Color.colorToHSV(currentArgb, it) }
+        } else {
+            floatArrayOf(0f, 1f, 0.8f)
+        }
+    }
+    var hue by remember(currentArgb) { mutableStateOf(initHsv[0]) }
+    var sat by remember(currentArgb) { mutableStateOf(initHsv[1]) }
+    var value by remember(currentArgb) { mutableStateOf(initHsv[2]) }
+
+    // Hex field text
+    val hexFromArgb: (Int?) -> String = { argb ->
+        if (argb != null) "#%06X".format(argb and 0xFFFFFF) else ""
+    }
+    var hexText by remember(currentArgb) { mutableStateOf(hexFromArgb(currentArgb)) }
+
+    val previewColor by remember(hue, sat, value) {
+        derivedStateOf {
+            Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value)))
+        }
+    }
+    val isSelected = currentArgb != null
+    val onSurface = MaterialTheme.colorScheme.onSurface
+
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Swatch + hex field row
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(color = previewColor, shape = CircleShape)
+                    .then(
+                        if (isSelected) Modifier.border(3.dp, onSurface, CircleShape)
+                        else Modifier,
+                    )
+                    .clickable {
+                        // Tap swatch to apply current HSV as custom seed
+                        val argb = android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value))
+                        hexText = hexFromArgb(argb)
+                        onArgbChange(argb)
+                    }
+                    .semantics { contentDescription = "Custom color swatch" },
+            )
+
+            OutlinedTextField(
+                value = hexText,
+                onValueChange = { raw ->
+                    hexText = raw
+                    val clean = raw.trimStart('#')
+                    if (clean.length == 6) {
+                        runCatching {
+                            val argb = 0xFF000000.toInt() or clean.toInt(16)
+                            FloatArray(3).also { android.graphics.Color.colorToHSV(argb, it) }
+                                .let { hsv ->
+                                    hue = hsv[0]
+                                    sat = hsv[1]
+                                    value = hsv[2]
+                                }
+                            onArgbChange(argb)
+                        }
+                    } else if (raw.isEmpty()) {
+                        onArgbChange(null)
+                    }
+                },
+                label = { Text("#RRGGBB") },
+                singleLine = true,
+                modifier = Modifier.weight(1f),
+            )
+        }
+
+        // Hue slider
+        Text("Hue", style = MaterialTheme.typography.bodySmall)
+        Slider(
+            value = hue,
+            onValueChange = { h ->
+                hue = h
+                val argb = android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value))
+                hexText = hexFromArgb(argb)
+                onArgbChange(argb)
+            },
+            valueRange = 0f..360f,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = "Hue slider" },
+        )
+
+        // Saturation slider
+        Text("Saturation", style = MaterialTheme.typography.bodySmall)
+        Slider(
+            value = sat,
+            onValueChange = { s ->
+                sat = s
+                val argb = android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value))
+                hexText = hexFromArgb(argb)
+                onArgbChange(argb)
+            },
+            valueRange = 0f..1f,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = "Saturation slider" },
+        )
+
+        // Value/brightness slider
+        Text("Brightness", style = MaterialTheme.typography.bodySmall)
+        Slider(
+            value = value,
+            onValueChange = { v ->
+                value = v
+                val argb = android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value))
+                hexText = hexFromArgb(argb)
+                onArgbChange(argb)
+            },
+            valueRange = 0f..1f,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = "Brightness slider" },
+        )
+
+        // Clear button row
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            androidx.compose.material3.TextButton(
+                onClick = {
+                    hexText = ""
+                    onArgbChange(null)
+                },
+                enabled = isSelected,
+            ) {
+                Text("Clear custom")
+            }
+        }
     }
 }
