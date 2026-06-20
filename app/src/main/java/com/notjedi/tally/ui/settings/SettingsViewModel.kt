@@ -27,6 +27,8 @@ class SettingsViewModel @Inject constructor(
                 themeOptions = s.toThemeOptions(),
                 currencyCode = s.currencyCode,
                 dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+                localeTag = s.localeTag,
+                animations = s.animations,
             )
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
@@ -45,5 +47,13 @@ class SettingsViewModel @Inject constructor(
 
     fun onCurrencyChange(code: String) = viewModelScope.launch {
         repo.setCurrency(code)
+    }
+
+    fun onLocaleChange(tag: String) = viewModelScope.launch {
+        repo.setLocale(tag)
+    }
+
+    fun onAnimationsChange(enabled: Boolean) = viewModelScope.launch {
+        repo.setAnimations(enabled)
     }
 }

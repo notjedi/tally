@@ -42,6 +42,7 @@ class SettingsRepositoryTest {
             assertThat(s.amoled).isFalse()
             assertThat(s.contrast).isEqualTo("STANDARD")
             assertThat(s.paletteStyle).isEqualTo("VIBRANT")
+            assertThat(s.animations).isTrue()
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -143,6 +144,16 @@ class SettingsRepositoryTest {
         repo.settings.test {
             val s = awaitItem()
             assertThat(s.paletteStyle).isEqualTo("TONAL_SPOT")
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test fun setAnimationsUpdatesSettings() = runTest {
+        val repo = createRepo()
+        repo.setAnimations(false)
+        repo.settings.test {
+            val s = awaitItem()
+            assertThat(s.animations).isFalse()
             cancelAndIgnoreRemainingEvents()
         }
     }

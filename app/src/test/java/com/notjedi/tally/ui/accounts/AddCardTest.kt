@@ -115,6 +115,7 @@ class AddCardTest {
         override suspend fun setAmoled(value: Boolean) = Unit
         override suspend fun setContrast(value: String) = Unit
         override suspend fun setPaletteStyle(value: String) = Unit
+        override suspend fun setAnimations(value: Boolean) = Unit
     }
 
     @Before

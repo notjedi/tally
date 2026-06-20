@@ -11,4 +11,5 @@ data class Settings(
     val amoled: Boolean = false,
     val contrast: String = "STANDARD",      // Contrast.name
     val paletteStyle: String = "VIBRANT",   // PaletteStyleOption / PaletteStyle name
+    val animations: Boolean = true,         // master gate for motion + haptics
 )

@@ -57,6 +57,9 @@ class SettingsViewModelTest {
         override suspend fun setPaletteStyle(value: String) {
             settingsFlow.update { it.copy(paletteStyle = value) }
         }
+        override suspend fun setAnimations(value: Boolean) {
+            settingsFlow.update { it.copy(animations = value) }
+        }
     }
 
     @Before

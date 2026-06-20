@@ -8,4 +8,6 @@ data class SettingsUiState(
     val themeOptions: ThemeOptions = ThemeOptions(),
     val currencyCode: String = "INR",
     val dynamicSupported: Boolean = false,
+    val localeTag: String = "en-IN",
+    val animations: Boolean = true,
 )

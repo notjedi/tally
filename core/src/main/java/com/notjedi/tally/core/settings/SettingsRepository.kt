@@ -20,6 +20,7 @@ interface SettingsRepository {
     suspend fun setAmoled(value: Boolean)
     suspend fun setContrast(value: String)
     suspend fun setPaletteStyle(value: String)
+    suspend fun setAnimations(value: Boolean)
 }
 
 class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : SettingsRepository {
@@ -34,6 +35,7 @@ class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : Se
         val AMOLED = booleanPreferencesKey("amoled")
         val CONTRAST = stringPreferencesKey("contrast")
         val PALETTE_STYLE = stringPreferencesKey("palette_style")
+        val ANIMATIONS = booleanPreferencesKey("animations")
     }
 
     override val settings: Flow<Settings> = dataStore.data.map { p ->
@@ -47,6 +49,7 @@ class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : Se
             amoled = p[Keys.AMOLED] ?: false,
             contrast = p[Keys.CONTRAST] ?: "STANDARD",
             paletteStyle = p[Keys.PALETTE_STYLE] ?: "VIBRANT",
+            animations = p[Keys.ANIMATIONS] ?: true,
         )
     }
 
@@ -87,5 +90,9 @@ class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : Se
 
     override suspend fun setPaletteStyle(value: String) {
         dataStore.edit { it[Keys.PALETTE_STYLE] = value }
+    }
+
+    override suspend fun setAnimations(value: Boolean) {
+        dataStore.edit { it[Keys.ANIMATIONS] = value }
     }
 }

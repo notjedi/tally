@@ -6,8 +6,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.materialkolor.PaletteStyle
+
+/** When true, animations, haptics, and other expressive effects are enabled. */
+val LocalExpressiveEffects = staticCompositionLocalOf { true }
 
 /** Returns true if dark theme should be used based on the mode and system dark preference. */
 fun shouldUseDark(mode: ThemeMode, systemDark: Boolean): Boolean = when (mode) {
@@ -35,10 +40,14 @@ fun specFor(options: ThemeOptions): ThemeSpec {
  *
  * On API 31+ uses Material You dynamic color when [ThemeOptions.useDynamic] is true,
  * otherwise falls back to the preset or custom seed scheme via [resolveColorScheme].
+ *
+ * @param effects When false, [LocalExpressiveEffects] is provided as false — gating all
+ *   animations and haptics without touching component code.
  */
 @Composable
 fun TallyTheme(
     options: ThemeOptions = ThemeOptions(),
+    effects: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val dark = shouldUseDark(options.mode, isSystemInDarkTheme())
@@ -50,10 +59,12 @@ fun TallyTheme(
     } else {
         resolveColorScheme(specFor(options), dark, options.amoled, options.contrast)
     }
-    MaterialTheme(
-        colorScheme = scheme,
-        typography  = tallyTypography,
-        shapes      = tallyShapes,
-        content     = content,
-    )
+    CompositionLocalProvider(LocalExpressiveEffects provides effects) {
+        MaterialTheme(
+            colorScheme = scheme,
+            typography  = tallyTypography,
+            shapes      = tallyShapes,
+            content     = content,
+        )
+    }
 }

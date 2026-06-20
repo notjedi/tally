@@ -34,7 +34,10 @@ class MainActivity : ComponentActivity() {
             val settings by settingsRepository.settings.collectAsStateWithLifecycle(
                 initialValue = Settings(),
             )
-            TallyTheme(options = settings.toThemeOptions()) {
+            TallyTheme(
+                options = settings.toThemeOptions(),
+                effects = settings.animations,
+            ) {
                 TallyNavHost()
             }
         }
