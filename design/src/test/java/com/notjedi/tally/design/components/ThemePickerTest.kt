@@ -1,5 +1,9 @@
 package com.notjedi.tally.design.components
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -109,11 +113,13 @@ class ThemePickerTest {
         val changes = mutableListOf<ThemeOptions>()
         compose.setContent {
             TallyTheme(defaultOptions) {
-                ThemePicker(
-                    options = defaultOptions,
-                    dynamicSupported = false,
-                    onChange = { changes += it },
-                )
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ThemePicker(
+                        options = defaultOptions,
+                        dynamicSupported = false,
+                        onChange = { changes += it },
+                    )
+                }
             }
         }
         // Scroll to and click "Tonal Spot" in the palette style selector
