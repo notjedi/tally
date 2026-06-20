@@ -12,4 +12,5 @@ data class Settings(
     val contrast: String = "STANDARD",      // Contrast.name
     val paletteStyle: String = "VIBRANT",   // PaletteStyleOption / PaletteStyle name
     val animations: Boolean = true,         // master gate for motion + haptics
+    val useGroupingSeparator: Boolean = true, // show thousands separator in amounts
 )

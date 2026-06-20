@@ -29,6 +29,7 @@ class SettingsViewModel @Inject constructor(
                 dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
                 localeTag = s.localeTag,
                 animations = s.animations,
+                useGroupingSeparator = s.useGroupingSeparator,
             )
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
@@ -55,5 +56,9 @@ class SettingsViewModel @Inject constructor(
 
     fun onAnimationsChange(enabled: Boolean) = viewModelScope.launch {
         repo.setAnimations(enabled)
+    }
+
+    fun onUseGroupingSeparatorChange(enabled: Boolean) = viewModelScope.launch {
+        repo.setUseGroupingSeparator(enabled)
     }
 }

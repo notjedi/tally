@@ -65,6 +65,7 @@ class AccountFormViewModelTest {
         override suspend fun setContrast(value: String) = Unit
         override suspend fun setPaletteStyle(value: String) = Unit
         override suspend fun setAnimations(value: Boolean) = Unit
+        override suspend fun setUseGroupingSeparator(value: Boolean) = Unit
     }
 
     @Before

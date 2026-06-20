@@ -21,6 +21,7 @@ interface SettingsRepository {
     suspend fun setContrast(value: String)
     suspend fun setPaletteStyle(value: String)
     suspend fun setAnimations(value: Boolean)
+    suspend fun setUseGroupingSeparator(value: Boolean)
 }
 
 class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : SettingsRepository {
@@ -36,6 +37,7 @@ class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : Se
         val CONTRAST = stringPreferencesKey("contrast")
         val PALETTE_STYLE = stringPreferencesKey("palette_style")
         val ANIMATIONS = booleanPreferencesKey("animations")
+        val USE_GROUPING_SEPARATOR = booleanPreferencesKey("use_grouping_separator")
     }
 
     override val settings: Flow<Settings> = dataStore.data.map { p ->
@@ -50,6 +52,7 @@ class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : Se
             contrast = p[Keys.CONTRAST] ?: "STANDARD",
             paletteStyle = p[Keys.PALETTE_STYLE] ?: "VIBRANT",
             animations = p[Keys.ANIMATIONS] ?: true,
+            useGroupingSeparator = p[Keys.USE_GROUPING_SEPARATOR] ?: true,
         )
     }
 
@@ -94,5 +97,9 @@ class SettingsRepositoryImpl(private val dataStore: DataStore<Preferences>) : Se
 
     override suspend fun setAnimations(value: Boolean) {
         dataStore.edit { it[Keys.ANIMATIONS] = value }
+    }
+
+    override suspend fun setUseGroupingSeparator(value: Boolean) {
+        dataStore.edit { it[Keys.USE_GROUPING_SEPARATOR] = value }
     }
 }

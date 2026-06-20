@@ -60,6 +60,9 @@ class SettingsViewModelTest {
         override suspend fun setAnimations(value: Boolean) {
             settingsFlow.update { it.copy(animations = value) }
         }
+        override suspend fun setUseGroupingSeparator(value: Boolean) {
+            settingsFlow.update { it.copy(useGroupingSeparator = value) }
+        }
     }
 
     @Before

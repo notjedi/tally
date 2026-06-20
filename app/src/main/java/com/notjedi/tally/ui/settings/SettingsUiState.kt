@@ -10,4 +10,5 @@ data class SettingsUiState(
     val dynamicSupported: Boolean = false,
     val localeTag: String = "en-IN",
     val animations: Boolean = true,
+    val useGroupingSeparator: Boolean = true,
 )
