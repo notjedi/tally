@@ -13,4 +13,5 @@ data class Settings(
     val paletteStyle: String = "VIBRANT",   // PaletteStyleOption / PaletteStyle name
     val animations: Boolean = true,         // master gate for motion + haptics
     val useGroupingSeparator: Boolean = true, // show thousands separator in amounts
+    val categorySeedVersion: Int = 0,       // bumped when the default taxonomy changes → triggers reseed
 )

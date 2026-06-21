@@ -23,6 +23,10 @@ interface CategoryDao {
     @Query("SELECT COUNT(*) FROM category")
     suspend fun count(): Int
 
+    /** Removes all categories (txn.categoryId → SET_NULL, budget links → CASCADE). Used to re-seed. */
+    @Query("DELETE FROM category")
+    suspend fun clear()
+
     @Query("SELECT * FROM category WHERE archived = 0 ORDER BY sortOrder ASC, name ASC")
     fun observeAll(): Flow<List<CategoryEntity>>
 

@@ -9,10 +9,12 @@ import com.notjedi.tally.core.model.CategoryKind
  *
  * The emoji lives in [CategoryEntity.icon] and is rendered as text — no asset bundle, no migration.
  * Every child inherits its parent's [color] so picker tiles / category discs render a solid tint
- * (color defaults to 0/transparent otherwise). The taxonomy merges Cashew's universal spine with
- * Cashiro's subcategory depth; India/UAE brand subcategories are intentionally deferred to an
- * optional locale pack. A hidden, archived "Transfer" category is reserved so account transfers can
- * be tagged without polluting spend analytics or the category pickers.
+ * (color defaults to 0/transparent otherwise).
+ *
+ * The taxonomy is Cashiro's full default set (33 expense groups + Income, ~215 subcategories,
+ * India/UAE brands included) faithfully reproduced with per-subcategory emojis. A hidden, archived
+ * "Transfer" group is reserved so account transfers can be tagged without polluting spend analytics
+ * or the pickers.
  */
 class CategorySeeder(private val dao: CategoryDao) {
 
@@ -25,8 +27,23 @@ class CategorySeeder(private val dao: CategoryDao) {
         val archived: Boolean = false,
     )
 
+    /** First-run seed: inserts the default taxonomy only when no categories exist. */
     suspend fun seedIfEmpty() {
         if (dao.count() > 0) return
+        insertAll()
+    }
+
+    /**
+     * Replaces the default taxonomy (clears all categories, then re-inserts). Called when
+     * [SEED_VERSION] increases so existing installs pick up taxonomy changes. Transactions keep
+     * their rows (categoryId → SET_NULL); budget category links cascade-clear.
+     */
+    suspend fun reseed() {
+        dao.clear()
+        insertAll()
+    }
+
+    private suspend fun insertAll() {
         insertGroups(CategoryKind.EXPENSE, expenseGroups)
         insertGroups(CategoryKind.INCOME, incomeGroups)
     }
@@ -58,106 +75,204 @@ class CategorySeeder(private val dao: CategoryDao) {
         }
     }
 
-    private companion object {
-        val expenseGroups = listOf(
+    companion object {
+        /** Bump whenever [expenseGroups]/[incomeGroups] change so installs re-seed on next launch. */
+        const val SEED_VERSION = 1
+
+        private val expenseGroups = listOf(
             Group(
-                "Food & Dining", "🍽️", 0xFFEF5350,
+                "Food & Drinks", "🫓", 0xFFFC8019,
                 listOf(
-                    "Restaurants" to "🍴", "Fast Food" to "🍔", "Coffee & Tea" to "☕",
-                    "Bars & Drinks" to "🍻", "Takeout & Delivery" to "🥡", "Snacks" to "🍪",
+                    "Eating out" to "🍴", "Take Away" to "🥡", "Tea & Coffee" to "☕",
+                    "Fast Food" to "🍔", "Snacks" to "🍪", "Swiggy" to "🛵", "Zomato" to "🍽️",
+                    "Sweets" to "🍬", "Liquor" to "🥃", "Beverages" to "🥤", "Date" to "💑",
+                    "Pizza" to "🍕", "Tiffin" to "🍱",
                 ),
             ),
             Group(
-                "Groceries", "🛒", 0xFF66BB6A,
+                "Transport", "✈️", 0xFF0066CC,
                 listOf(
-                    "Supermarket" to "🛒", "Fruits & Vegetables" to "🥦", "Meat & Seafood" to "🥩",
-                    "Bakery" to "🥖", "Dairy" to "🥛", "Household" to "🧴",
+                    "Uber" to "🚗", "Rapido" to "🛵", "Auto" to "🛺", "Cab" to "🚕",
+                    "Train" to "🚆", "Metro" to "🚇", "Bus" to "🚌", "Bike" to "🏍️",
+                    "Fuel" to "⛽", "Ev Charge" to "🔌", "Flights" to "🛫", "Parking" to "🅿️",
+                    "FASTag" to "🏷️", "Tolls" to "🚧", "Lounge" to "🛋️", "Fine" to "🚨",
                 ),
             ),
             Group(
-                "Transport", "🚌", 0xFF42A5F5,
+                "Shopping", "🛍️", 0xFF893BBE,
                 listOf(
-                    "Fuel" to "⛽", "Public Transit" to "🚆", "Taxi & Rideshare" to "🚕",
-                    "Parking" to "🅿️", "Tolls" to "🛣️", "Maintenance" to "🔧",
+                    "Clothes" to "👕", "Footwear" to "👟", "Electronics" to "📱", "Festival" to "🎉",
+                    "Video games" to "🎮", "Books" to "📚", "Plants" to "🪴", "Jewellery" to "💍",
+                    "Furniture" to "🛋️", "Appliances" to "🧺", "Utensils" to "🍴", "Vehicle" to "🚗",
+                    "Cosmetics" to "💄", "Toys" to "🧸", "Stationery" to "✏️", "Glasses" to "👓",
+                    "Devotional" to "🕉️",
                 ),
             ),
             Group(
-                "Shopping", "🛍️", 0xFFAB47BC,
+                "Groceries", "🍞", 0xFF9E7155,
                 listOf(
-                    "Clothing" to "👕", "Electronics" to "📱", "Home & Furniture" to "🛋️",
-                    "Books & Media" to "📚", "Cosmetics" to "💄", "Online" to "📦",
+                    "Staples" to "🌾", "Vegetables" to "🥦", "Fruits" to "🍎", "Meat" to "🥩",
+                    "Eggs" to "🥚", "Bakery" to "🥐", "Dairy" to "🥛", "Zepto" to "🛒",
                 ),
             ),
             Group(
-                "Bills & Utilities", "🧾", 0xFFFFA726,
+                "Home", "🏠", 0xFFFFC107,
                 listOf(
-                    "Rent" to "🏠", "Electricity" to "💡", "Water" to "🚰", "Gas" to "🔥",
-                    "Internet" to "🌐", "Phone" to "📞", "Subscriptions" to "🎬", "Bank Fees" to "🏦",
+                    "Essentials" to "🧺", "Toiletries" to "🧻", "Decor" to "🖼️", "Cleaning" to "🧹",
+                    "Upkeep" to "🔧", "Painting" to "🎨", "Renovation" to "🔨", "Pest-control" to "🐜",
+                    "Construction" to "🏗️",
                 ),
             ),
             Group(
-                "Entertainment", "🍿", 0xFFEC407A,
+                "Entertainment", "🍿", 0xFFCC1A56,
+                listOf("Movies" to "🎬", "Shows" to "🎭", "Bowling" to "🎳", "Tickets" to "🎟️"),
+            ),
+            Group(
+                "Events", "🎉", 0xFF9C27B0,
+                listOf("Party" to "🥳", "Birthday" to "🎂", "Spiritual" to "🙏", "Wedding" to "💒"),
+            ),
+            Group(
+                "Travel", "🧳", 0xFF00897B,
                 listOf(
-                    "Movies & Shows" to "🎬", "Games" to "🎮", "Music" to "🎵",
-                    "Events" to "🎫", "Hobbies" to "🎨", "Sports" to "⚽",
+                    "Activities" to "🎟️", "Camping" to "⛺", "Hotel" to "🏨", "Commute" to "🚌",
+                    "Visa fees" to "🛂", "Hostel" to "🛏️", "Airbnb" to "🏠", "Oyo" to "🏨",
                 ),
             ),
             Group(
-                "Health & Medical", "💊", 0xFF26A69A,
+                "Medical", "💊", 0xFFFF0041,
                 listOf(
-                    "Pharmacy" to "💊", "Doctor" to "🩺", "Hospital" to "🏥",
-                    "Dental" to "🦷", "Lab Tests" to "🧪", "Insurance" to "🛡️",
+                    "Medicines" to "💊", "Hospital" to "🏥", "Clinic" to "🩺", "Dentist" to "🦷",
+                    "Lab test" to "🧪", "Hygiene" to "🧼",
                 ),
             ),
             Group(
-                "Personal Care", "💇", 0xFF8D6E63,
+                "Personal", "✂️", 0xFF7E57C2,
                 listOf(
-                    "Haircut" to "💇", "Skincare" to "🧴", "Spa & Salon" to "💅", "Grooming" to "🪒",
+                    "Self-care" to "🧖", "Grooming" to "💇", "Hobbies" to "🎨", "Vices" to "🚬",
+                    "Therapy" to "🛋️",
                 ),
             ),
             Group(
-                "Fitness", "🏋️", 0xFF7E57C2,
+                "Fitness", "⚾", 0xFF91CC4D,
                 listOf(
-                    "Gym" to "🏋️", "Sports" to "⚽", "Classes" to "🧘",
-                    "Equipment" to "🏀", "Nutrition" to "🥗",
+                    "Gym" to "🏋️", "Badminton" to "🏸", "Football" to "⚽", "Cricket" to "🏏",
+                    "Classes" to "🧘", "Equipment" to "🎽", "Nutrition" to "🥗",
                 ),
             ),
             Group(
-                "Travel", "✈️", 0xFF29B6F6,
+                "Services", "⚡", 0xFFFF9800,
                 listOf(
-                    "Flights" to "✈️", "Hotels" to "🏨", "Activities" to "🎡",
-                    "Local Transport" to "🚖", "Visas" to "🛂",
+                    "Laundry" to "🧺", "Tailor" to "🧵", "Courier" to "📦", "Carpenter" to "🪚",
+                    "Plumber" to "🔧", "Mechanic" to "🔩", "Photographer" to "📷", "Driver" to "🚗",
+                    "Vehicle Wash" to "🚿", "Electrician" to "💡", "Painting" to "🎨", "Xerox" to "🖨️",
+                    "Legal" to "⚖️", "Advisor" to "💼", "Repair" to "🛠️", "Logistics" to "🚚",
                 ),
             ),
             Group(
-                "Education", "🎓", 0xFF5C6BC0,
+                "Bill", "🎫", 0xFFEF5350,
                 listOf(
-                    "Tuition" to "🎓", "Courses" to "📖", "Books" to "📚", "Fees" to "🏫",
+                    "Phone" to "📱", "Rent" to "🏠", "Water" to "💧", "Electricity" to "💡",
+                    "Gas" to "🔥", "Internet" to "🌐", "House Help" to "🧹", "Education" to "🎓",
+                    "DTH" to "📡", "Cook" to "🍳", "Maintenance" to "🔧",
                 ),
             ),
             Group(
-                "Gifts & Donations", "🎁", 0xFFFF7043,
+                "Subscription", "🎬", 0xFF3F51B5,
                 listOf(
-                    "Gifts" to "🎁", "Charity" to "🤝", "Donations" to "💝",
+                    "Software" to "💻", "News" to "📰", "Netflix" to "🎬", "Prime" to "📦",
+                    "Youtube" to "📺", "Youtube Music" to "🎵", "Spotify" to "🎵", "Google" to "🔍",
+                    "Learning" to "📚", "Apple Tv" to "📺", "Apple Music" to "🎵", "Bumble" to "💛",
+                    "JioCinema" to "🎬", "Google Play" to "📱", "Xbox" to "🎮", "PlayStation" to "🎮",
+                    "Disney Plus" to "🏰", "Zee5" to "🎬", "ChatGPT" to "🤖", "Claude" to "🤖",
+                    "Grok" to "🤖",
+                ),
+            ),
+            Group(
+                "EMI", "🚗", 0xFFD81B60,
+                listOf("Electronics" to "📱", "House" to "🏠", "Vehicle" to "🚙", "Education" to "🎓"),
+            ),
+            Group(
+                "Credit Bill", "🗃️", 0xFFFB8C00,
+                listOf(
+                    "Credit Card" to "💳", "Simpl" to "📲", "Slice" to "🍕", "lazypay" to "⏳",
+                    "Amazon Pay" to "🛒",
+                ),
+            ),
+            Group(
+                "Investment", "🌿", 0xFF43A047,
+                listOf(
+                    "Mutual Funds" to "📊", "Stocks" to "📈", "IPO" to "🔔", "PPF" to "🏦",
+                    "Fixed Deposit" to "🔒", "Recurring Deposit" to "🔁", "Assets" to "🏠",
+                    "Crypto" to "🪙", "Gold" to "🥇",
+                ),
+            ),
+            Group(
+                "Support", "🩺", 0xFF673AB7,
+                listOf(
+                    "Parents" to "👪", "Spouse" to "💑", "Mom" to "👩", "Dad" to "👨",
+                    "Pocket Money" to "💵",
+                ),
+            ),
+            Group(
+                "Insurance", "❤️‍🩹", 0xFFE53935,
+                listOf("Health" to "🏥", "Vehicle" to "🚗", "Life" to "🛡️", "Electronics" to "📱"),
+            ),
+            Group(
+                "Tax", "📉", 0xFFFF5722,
+                listOf("Income Tax" to "💵", "GST" to "🧾", "Property Tax" to "🏠"),
+            ),
+            Group(
+                "Top-up", "💰", 0xFF26A69A,
+                listOf(
+                    "UPI Lite" to "📲", "Paytm" to "💳", "Amazon" to "📦", "PhonePe" to "💸",
+                    "Google pay" to "📱",
+                ),
+            ),
+            Group(
+                "Children", "🧒", 0xFF8BC34A,
+                listOf(
+                    "Nutrition" to "🍎", "Necessities" to "🍼", "Toys" to "🧸", "Medical" to "💊",
+                    "Care" to "🧷", "Tuition Fee" to "💵", "Classes Fee" to "✏️", "School Fee" to "🏫",
+                    "College Fee" to "🎓",
+                ),
+            ),
+            Group(
+                "Pet Care", "🐶", 0xFFF4511E,
+                listOf("Food" to "🦴", "Toys" to "🧸", "Grooming" to "✂️", "Vet" to "🩺"),
+            ),
+            Group(
+                "Business", "🏛️", 0xFF795548,
+                listOf(
+                    "Salary" to "💵", "Inventory" to "📦", "Rent" to "🏢", "Logistics" to "🚚",
+                    "Software" to "💻", "Marketing" to "📣", "Tax" to "🧾", "Insurance" to "🛡️",
+                    "Service" to "🔧",
                 ),
             ),
             Group(
                 "Miscellaneous", "📋", 0xFF78909C,
                 listOf(
-                    "Other" to "📋", "Fees" to "💳", "Cash Withdrawal" to "💵",
+                    "Tip" to "💵", "Verification" to "✅", "Forex" to "💱", "Deposit" to "🏦",
+                    "Gift Cards" to "🎁",
                 ),
             ),
+            Group("Self Transfer", "🏦", 0xFF607D8B),
+            Group("Savings", "🎯", 0xFF00ACC1),
+            Group("Gift", "🎁", 0xFFEC407A),
+            Group("Lent", "💸", 0xFF4CAF50),
+            Group("Donation", "🩸", 0xFFD4356B),
+            Group("Hidden Charges", "👺", 0xFFBF360C),
+            Group("Cash Withdrawal", "💵", 0xFF9CCC65),
+            Group("Return", "💱", 0xFF29B6F6),
             // Reserved & hidden: tags account transfers out of spend analytics + pickers.
             Group("Transfer", "🔁", 0xFF90A4AE, archived = true),
         )
 
-        val incomeGroups = listOf(
+        private val incomeGroups = listOf(
             Group(
-                "Income", "💰", 0xFF9CCC65,
+                "Income", "💰", 0xFF4CAF50,
                 listOf(
-                    "Salary" to "💵", "Freelance" to "💻", "Business" to "🏢", "Bonus" to "🎉",
-                    "Interest" to "🏦", "Investments" to "📈", "Refunds" to "↩️",
-                    "Gifts Received" to "🎁", "Other" to "📋",
+                    "Salary" to "💵", "Freelance" to "💻", "Business" to "🏢", "Bonus" to "🎁",
+                    "Gift" to "🎀", "Interest" to "🏦", "Refund" to "↩️", "Other" to "📦",
                 ),
             ),
         )

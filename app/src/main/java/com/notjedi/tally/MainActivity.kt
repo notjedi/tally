@@ -14,6 +14,7 @@ import com.notjedi.tally.design.theme.TallyTheme
 import com.notjedi.tally.nav.TallyNavHost
 import com.notjedi.tally.theme.toThemeOptions
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -28,7 +29,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        lifecycleScope.launch { categorySeeder.seedIfEmpty() }
+        lifecycleScope.launch {
+            // Reseed defaults when the bundled taxonomy version increases, else first-run seed.
+            val seeded = settingsRepository.settings.first().categorySeedVersion
+            if (seeded < CategorySeeder.SEED_VERSION) {
+                categorySeeder.reseed()
+                settingsRepository.setCategorySeedVersion(CategorySeeder.SEED_VERSION)
+            } else {
+                categorySeeder.seedIfEmpty()
+            }
+        }
         enableEdgeToEdge()
         setContent {
             val settings by settingsRepository.settings.collectAsStateWithLifecycle(

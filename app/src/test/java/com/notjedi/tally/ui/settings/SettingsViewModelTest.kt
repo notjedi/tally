@@ -63,6 +63,9 @@ class SettingsViewModelTest {
         override suspend fun setUseGroupingSeparator(value: Boolean) {
             settingsFlow.update { it.copy(useGroupingSeparator = value) }
         }
+        override suspend fun setCategorySeedVersion(value: Int) {
+            settingsFlow.update { it.copy(categorySeedVersion = value) }
+        }
     }
 
     @Before

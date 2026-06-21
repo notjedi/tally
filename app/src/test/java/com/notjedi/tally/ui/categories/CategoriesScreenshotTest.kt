@@ -26,24 +26,24 @@ class CategoriesScreenshotTest {
     private val sampleNodes = listOf(
         CategoryNodeUi(
             category = CategoryEntity(
-                id = 1L, name = "Food", kind = CategoryKind.EXPENSE,
-                color = 0xFFE53935.toInt(),
+                id = 1L, name = "Food & Drinks", kind = CategoryKind.EXPENSE,
+                icon = "🫓", color = 0xFFFC8019.toInt(),
             ),
             children = listOf(
                 CategoryEntity(
-                    id = 2L, name = "Restaurants", kind = CategoryKind.EXPENSE,
-                    parentId = 1L, color = 0xFFF4511E.toInt(),
+                    id = 2L, name = "Eating out", kind = CategoryKind.EXPENSE,
+                    parentId = 1L, icon = "🍴", color = 0xFFFC8019.toInt(),
                 ),
                 CategoryEntity(
-                    id = 3L, name = "Groceries", kind = CategoryKind.EXPENSE,
-                    parentId = 1L, color = 0xFFFFB300.toInt(),
+                    id = 3L, name = "Fast Food", kind = CategoryKind.EXPENSE,
+                    parentId = 1L, icon = "🍔", color = 0xFFFC8019.toInt(),
                 ),
             ),
         ),
         CategoryNodeUi(
             category = CategoryEntity(
-                id = 4L, name = "Salary", kind = CategoryKind.INCOME,
-                color = 0xFF43A047.toInt(),
+                id = 4L, name = "Income", kind = CategoryKind.INCOME,
+                icon = "💰", color = 0xFF4CAF50.toInt(),
             ),
             children = emptyList(),
         ),

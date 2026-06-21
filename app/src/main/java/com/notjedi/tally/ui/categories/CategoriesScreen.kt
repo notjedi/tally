@@ -141,6 +141,7 @@ fun CategoriesScreen(
                         CategoryChip(
                             label = node.category.name,
                             color = Color(node.category.color),
+                            emoji = node.category.icon,
                             selected = false,
                             onClick = { editTarget = node.category },
                         )
@@ -157,6 +158,7 @@ fun CategoriesScreen(
                                     CategoryChip(
                                         label = child.name,
                                         color = Color(child.color),
+                                        emoji = child.icon,
                                         selected = false,
                                         onClick = { editTarget = child },
                                     )

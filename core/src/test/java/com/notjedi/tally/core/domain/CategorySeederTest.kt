@@ -41,8 +41,8 @@ class CategorySeederTest {
             val topLevel = awaitItem()
             assertThat(topLevel.size).isGreaterThan(0)
             val names = topLevel.map { it.name }
-            // Food & Dining and Groceries are now distinct top-level categories (merged taxonomy).
-            assertThat(names).containsAtLeast("Food & Dining", "Groceries")
+            // Full Cashiro taxonomy: Food & Drinks and Groceries are distinct top-level categories.
+            assertThat(names).containsAtLeast("Food & Drinks", "Groceries", "Subscription")
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -50,7 +50,7 @@ class CategorySeederTest {
     @Test fun topLevelCategoriesCarryEmojiIcon() = runTest {
         seeder.seedIfEmpty()
         db.categoryDao().observeTopLevel().test {
-            val food = awaitItem().first { it.name == "Food & Dining" }
+            val food = awaitItem().first { it.name == "Food & Drinks" }
             assertThat(food.icon).isNotEmpty()
             cancelAndIgnoreRemainingEvents()
         }
@@ -60,13 +60,13 @@ class CategorySeederTest {
         seeder.seedIfEmpty()
         db.categoryDao().observeTopLevel().test {
             val topLevel = awaitItem()
-            val food = topLevel.first { it.name == "Food & Dining" }
+            val food = topLevel.first { it.name == "Food & Drinks" }
             cancelAndIgnoreRemainingEvents()
             db.categoryDao().observeChildren(food.id).test {
                 val children = awaitItem()
                 assertThat(children.size).isGreaterThan(0)
                 val childNames = children.map { it.name }
-                assertThat(childNames).containsAtLeast("Restaurants", "Fast Food")
+                assertThat(childNames).containsAtLeast("Eating out", "Fast Food")
                 // Children inherit the parent color so picker tiles render a solid tint (not transparent).
                 assertThat(children.all { it.color != 0 }).isTrue()
                 assertThat(children.all { it.icon?.isNotEmpty() == true }).isTrue()
@@ -90,5 +90,13 @@ class CategorySeederTest {
         seeder.seedIfEmpty()
         val countAfterSecond = db.categoryDao().count()
         assertThat(countAfterSecond).isEqualTo(countAfterFirst)
+    }
+
+    @Test fun reseedReplacesWithoutDuplicating() = runTest {
+        seeder.seedIfEmpty()
+        val countAfterSeed = db.categoryDao().count()
+        seeder.reseed()
+        // reseed clears then re-inserts → same taxonomy, no duplicates
+        assertThat(db.categoryDao().count()).isEqualTo(countAfterSeed)
     }
 }
