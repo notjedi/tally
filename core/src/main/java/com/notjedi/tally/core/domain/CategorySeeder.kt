@@ -4,49 +4,162 @@ import com.notjedi.tally.core.db.dao.CategoryDao
 import com.notjedi.tally.core.db.entity.CategoryEntity
 import com.notjedi.tally.core.model.CategoryKind
 
+/**
+ * Seeds the default category taxonomy (emoji icon + color) on first launch.
+ *
+ * The emoji lives in [CategoryEntity.icon] and is rendered as text — no asset bundle, no migration.
+ * Every child inherits its parent's [color] so picker tiles / category discs render a solid tint
+ * (color defaults to 0/transparent otherwise). The taxonomy merges Cashew's universal spine with
+ * Cashiro's subcategory depth; India/UAE brand subcategories are intentionally deferred to an
+ * optional locale pack. A hidden, archived "Transfer" category is reserved so account transfers can
+ * be tagged without polluting spend analytics or the category pickers.
+ */
 class CategorySeeder(private val dao: CategoryDao) {
+
+    /** A top-level category and its children. [color] is shared with every child. */
+    private data class Group(
+        val name: String,
+        val icon: String,
+        val color: Long,
+        val children: List<Pair<String, String>> = emptyList(),
+        val archived: Boolean = false,
+    )
 
     suspend fun seedIfEmpty() {
         if (dao.count() > 0) return
-        insertExpenseCategories()
-        insertIncomeCategories()
+        insertGroups(CategoryKind.EXPENSE, expenseGroups)
+        insertGroups(CategoryKind.INCOME, incomeGroups)
     }
 
-    private suspend fun insertExpenseCategories() {
-        val food = dao.insert(CategoryEntity(name = "Food", kind = CategoryKind.EXPENSE, color = 0xFFF44336.toInt(), sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Groceries", kind = CategoryKind.EXPENSE, parentId = food, sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Dining", kind = CategoryKind.EXPENSE, parentId = food, sortOrder = 1))
-        dao.insert(CategoryEntity(name = "Coffee", kind = CategoryKind.EXPENSE, parentId = food, sortOrder = 2))
-
-        val transport = dao.insert(CategoryEntity(name = "Transport", kind = CategoryKind.EXPENSE, color = 0xFF2196F3.toInt(), sortOrder = 1))
-        dao.insert(CategoryEntity(name = "Fuel", kind = CategoryKind.EXPENSE, parentId = transport, sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Cab", kind = CategoryKind.EXPENSE, parentId = transport, sortOrder = 1))
-        dao.insert(CategoryEntity(name = "Public", kind = CategoryKind.EXPENSE, parentId = transport, sortOrder = 2))
-
-        val bills = dao.insert(CategoryEntity(name = "Bills", kind = CategoryKind.EXPENSE, color = 0xFFFF9800.toInt(), sortOrder = 2))
-        dao.insert(CategoryEntity(name = "Rent", kind = CategoryKind.EXPENSE, parentId = bills, sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Electricity", kind = CategoryKind.EXPENSE, parentId = bills, sortOrder = 1))
-        dao.insert(CategoryEntity(name = "Internet", kind = CategoryKind.EXPENSE, parentId = bills, sortOrder = 2))
-        dao.insert(CategoryEntity(name = "Phone", kind = CategoryKind.EXPENSE, parentId = bills, sortOrder = 3))
-
-        val shopping = dao.insert(CategoryEntity(name = "Shopping", kind = CategoryKind.EXPENSE, color = 0xFF9C27B0.toInt(), sortOrder = 3))
-        dao.insert(CategoryEntity(name = "Clothing", kind = CategoryKind.EXPENSE, parentId = shopping, sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Electronics", kind = CategoryKind.EXPENSE, parentId = shopping, sortOrder = 1))
-
-        val health = dao.insert(CategoryEntity(name = "Health", kind = CategoryKind.EXPENSE, color = 0xFF4CAF50.toInt(), sortOrder = 4))
-        dao.insert(CategoryEntity(name = "Pharmacy", kind = CategoryKind.EXPENSE, parentId = health, sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Doctor", kind = CategoryKind.EXPENSE, parentId = health, sortOrder = 1))
-
-        val entertainment = dao.insert(CategoryEntity(name = "Entertainment", kind = CategoryKind.EXPENSE, color = 0xFFE91E63.toInt(), sortOrder = 5))
-        dao.insert(CategoryEntity(name = "Streaming", kind = CategoryKind.EXPENSE, parentId = entertainment, sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Movies", kind = CategoryKind.EXPENSE, parentId = entertainment, sortOrder = 1))
-
-        dao.insert(CategoryEntity(name = "Misc", kind = CategoryKind.EXPENSE, color = 0xFF607D8B.toInt(), sortOrder = 6))
+    private suspend fun insertGroups(kind: CategoryKind, groups: List<Group>) {
+        groups.forEachIndexed { groupIndex, group ->
+            val parentId = dao.insert(
+                CategoryEntity(
+                    name = group.name,
+                    kind = kind,
+                    icon = group.icon,
+                    color = group.color.toInt(),
+                    sortOrder = groupIndex,
+                    archived = group.archived,
+                ),
+            )
+            group.children.forEachIndexed { childIndex, (childName, childIcon) ->
+                dao.insert(
+                    CategoryEntity(
+                        name = childName,
+                        kind = kind,
+                        parentId = parentId,
+                        icon = childIcon,
+                        color = group.color.toInt(),
+                        sortOrder = childIndex,
+                    ),
+                )
+            }
+        }
     }
 
-    private suspend fun insertIncomeCategories() {
-        dao.insert(CategoryEntity(name = "Salary", kind = CategoryKind.INCOME, color = 0xFF4CAF50.toInt(), sortOrder = 0))
-        dao.insert(CategoryEntity(name = "Interest", kind = CategoryKind.INCOME, color = 0xFF8BC34A.toInt(), sortOrder = 1))
-        dao.insert(CategoryEntity(name = "Refund", kind = CategoryKind.INCOME, color = 0xFF03A9F4.toInt(), sortOrder = 2))
+    private companion object {
+        val expenseGroups = listOf(
+            Group(
+                "Food & Dining", "🍽️", 0xFFEF5350,
+                listOf(
+                    "Restaurants" to "🍴", "Fast Food" to "🍔", "Coffee & Tea" to "☕",
+                    "Bars & Drinks" to "🍻", "Takeout & Delivery" to "🥡", "Snacks" to "🍪",
+                ),
+            ),
+            Group(
+                "Groceries", "🛒", 0xFF66BB6A,
+                listOf(
+                    "Supermarket" to "🛒", "Fruits & Vegetables" to "🥦", "Meat & Seafood" to "🥩",
+                    "Bakery" to "🥖", "Dairy" to "🥛", "Household" to "🧴",
+                ),
+            ),
+            Group(
+                "Transport", "🚌", 0xFF42A5F5,
+                listOf(
+                    "Fuel" to "⛽", "Public Transit" to "🚆", "Taxi & Rideshare" to "🚕",
+                    "Parking" to "🅿️", "Tolls" to "🛣️", "Maintenance" to "🔧",
+                ),
+            ),
+            Group(
+                "Shopping", "🛍️", 0xFFAB47BC,
+                listOf(
+                    "Clothing" to "👕", "Electronics" to "📱", "Home & Furniture" to "🛋️",
+                    "Books & Media" to "📚", "Cosmetics" to "💄", "Online" to "📦",
+                ),
+            ),
+            Group(
+                "Bills & Utilities", "🧾", 0xFFFFA726,
+                listOf(
+                    "Rent" to "🏠", "Electricity" to "💡", "Water" to "🚰", "Gas" to "🔥",
+                    "Internet" to "🌐", "Phone" to "📞", "Subscriptions" to "🎬", "Bank Fees" to "🏦",
+                ),
+            ),
+            Group(
+                "Entertainment", "🍿", 0xFFEC407A,
+                listOf(
+                    "Movies & Shows" to "🎬", "Games" to "🎮", "Music" to "🎵",
+                    "Events" to "🎫", "Hobbies" to "🎨", "Sports" to "⚽",
+                ),
+            ),
+            Group(
+                "Health & Medical", "💊", 0xFF26A69A,
+                listOf(
+                    "Pharmacy" to "💊", "Doctor" to "🩺", "Hospital" to "🏥",
+                    "Dental" to "🦷", "Lab Tests" to "🧪", "Insurance" to "🛡️",
+                ),
+            ),
+            Group(
+                "Personal Care", "💇", 0xFF8D6E63,
+                listOf(
+                    "Haircut" to "💇", "Skincare" to "🧴", "Spa & Salon" to "💅", "Grooming" to "🪒",
+                ),
+            ),
+            Group(
+                "Fitness", "🏋️", 0xFF7E57C2,
+                listOf(
+                    "Gym" to "🏋️", "Sports" to "⚽", "Classes" to "🧘",
+                    "Equipment" to "🏀", "Nutrition" to "🥗",
+                ),
+            ),
+            Group(
+                "Travel", "✈️", 0xFF29B6F6,
+                listOf(
+                    "Flights" to "✈️", "Hotels" to "🏨", "Activities" to "🎡",
+                    "Local Transport" to "🚖", "Visas" to "🛂",
+                ),
+            ),
+            Group(
+                "Education", "🎓", 0xFF5C6BC0,
+                listOf(
+                    "Tuition" to "🎓", "Courses" to "📖", "Books" to "📚", "Fees" to "🏫",
+                ),
+            ),
+            Group(
+                "Gifts & Donations", "🎁", 0xFFFF7043,
+                listOf(
+                    "Gifts" to "🎁", "Charity" to "🤝", "Donations" to "💝",
+                ),
+            ),
+            Group(
+                "Miscellaneous", "📋", 0xFF78909C,
+                listOf(
+                    "Other" to "📋", "Fees" to "💳", "Cash Withdrawal" to "💵",
+                ),
+            ),
+            // Reserved & hidden: tags account transfers out of spend analytics + pickers.
+            Group("Transfer", "🔁", 0xFF90A4AE, archived = true),
+        )
+
+        val incomeGroups = listOf(
+            Group(
+                "Income", "💰", 0xFF9CCC65,
+                listOf(
+                    "Salary" to "💵", "Freelance" to "💻", "Business" to "🏢", "Bonus" to "🎉",
+                    "Interest" to "🏦", "Investments" to "📈", "Refunds" to "↩️",
+                    "Gifts Received" to "🎁", "Other" to "📋",
+                ),
+            ),
+        )
     }
 }

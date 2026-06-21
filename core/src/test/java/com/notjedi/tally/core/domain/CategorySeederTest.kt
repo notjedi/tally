@@ -41,7 +41,17 @@ class CategorySeederTest {
             val topLevel = awaitItem()
             assertThat(topLevel.size).isGreaterThan(0)
             val names = topLevel.map { it.name }
-            assertThat(names).contains("Food")
+            // Food & Dining and Groceries are now distinct top-level categories (merged taxonomy).
+            assertThat(names).containsAtLeast("Food & Dining", "Groceries")
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test fun topLevelCategoriesCarryEmojiIcon() = runTest {
+        seeder.seedIfEmpty()
+        db.categoryDao().observeTopLevel().test {
+            val food = awaitItem().first { it.name == "Food & Dining" }
+            assertThat(food.icon).isNotEmpty()
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -50,15 +60,27 @@ class CategorySeederTest {
         seeder.seedIfEmpty()
         db.categoryDao().observeTopLevel().test {
             val topLevel = awaitItem()
-            val food = topLevel.first { it.name == "Food" }
+            val food = topLevel.first { it.name == "Food & Dining" }
             cancelAndIgnoreRemainingEvents()
             db.categoryDao().observeChildren(food.id).test {
                 val children = awaitItem()
                 assertThat(children.size).isGreaterThan(0)
                 val childNames = children.map { it.name }
-                assertThat(childNames).containsAtLeast("Groceries", "Dining")
+                assertThat(childNames).containsAtLeast("Restaurants", "Fast Food")
+                // Children inherit the parent color so picker tiles render a solid tint (not transparent).
+                assertThat(children.all { it.color != 0 }).isTrue()
+                assertThat(children.all { it.icon?.isNotEmpty() == true }).isTrue()
                 cancelAndIgnoreRemainingEvents()
             }
+        }
+    }
+
+    @Test fun transferCategoryIsHiddenFromTopLevel() = runTest {
+        seeder.seedIfEmpty()
+        db.categoryDao().observeTopLevel().test {
+            // Reserved transfer category is archived → must not surface in pickers.
+            assertThat(awaitItem().map { it.name }).doesNotContain("Transfer")
+            cancelAndIgnoreRemainingEvents()
         }
     }
 
