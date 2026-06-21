@@ -61,3 +61,25 @@ Scope: the pre-wired, no-migration design/interaction wins that finish the polis
 - [ ] **Task 7 — Verify.** Controller re-records Roborazzi baselines + runs full `:app`/`:core` tests + assemble foreground; eyeball custom-picker + keypad.
 
 Deferred (next rounds, in priority order): budget-progress math → charts/insights (+nav slot) → CSV export + backup/restore → recurring → swipe/multi-select → auto-categorize → SMS parser → biometric → multi-currency → widgets/deep-links → AI (optional).
+
+---
+
+## Cashew/Cashiro Redesign Round — SHIPPED (2026-06-14)
+
+Plan: `2026-06-14-cashew-redesign-build.md`. All KISS, zero new deps.
+
+- ✅ Home account-tap → AccountDetail (`89205e2`); light-mode status bar contrast (`35743b9`).
+- ✅ **Rich emoji category taxonomy** — 13 expense + Income, 2-level, emoji in `CategoryEntity.icon`, child colors inherited; hidden archived "Transfer" (`c814db2`).
+- ✅ **Unified BrandLogo** — `:core BrandRegistry` (name→brand-color, normalized substring + cred-guard) + `:design BrandLogo` (brand-colored monogram / emoji tile). Wired into AccountCard, account/category pickers, TransactionRow, account detail (`35a7f7a`).
+- ✅ **Add-transaction redesign** — animated amount, bank-logo / emoji-disc field rows + chevron, emoji-grid category picker, logo account picker, sticky morphing CTA (`38a6048`).
+- ✅ **Budget-form redesign** — human-labeled enums, shared accent amount + keypad (VM now minor-unit AmountInput), DateTimePicker chips (killed the epoch-ms fields), section cards, tonal stepper, emoji category chips, sticky CTA (`5e5c52b`).
+- ✅ **Chip-overuse cut** — category *selection* moved from chip-walls to an emoji grid + rich field rows; chips now reserved for multi-select (budget categories) + the transactions type-filter, where they're the right component.
+
+### New deferred items (from this round)
+
+| Item | Pri | Notes |
+|---|---|---|
+| **Real brand-logo IMAGE assets** (banks + merchants) | med | Replace monograms with curated **simple-icons CC0 vectors** + downscaled WebP for gaps; drop into `BrandRegistry`'s (future) name→drawable map. **BLOCKED on a per-mark license audit**: repo is GPL-3.0 and brand logos are trademarks (nominative use only) — each mark's redistribution terms must be checked, plus an About/Licenses NOTICE. Monogram is the safe v1; this is the enrichment. |
+| **Category emoji on TransactionRow** | low | Rows currently show the brand monogram (or merchant initial). To also show the category emoji + true category color, join transactions→categories in Home/Transactions/AccountDetail VMs and populate `TxnRowUi.leadingEmoji`/`leadingColor` (TransactionRow already accepts `emoji`). |
+| **India/UAE category locale pack** | low | Optional add-on with brand subcategories (Swiggy, FASTag, Paytm, GST, PPF, Rapido, Zepto…) on top of the global default. |
+| Budget-progress `:core` math + progress card | high | Prerequisite for the "X left of Y + Today marker" card; mirror `AccountBalance.kt`. (Kept out of the redesign per scope.) |
