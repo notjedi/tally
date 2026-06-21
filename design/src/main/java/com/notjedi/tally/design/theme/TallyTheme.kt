@@ -1,5 +1,6 @@
 package com.notjedi.tally.design.theme
 
+import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -7,8 +8,11 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import com.materialkolor.PaletteStyle
 
 /** When true, animations, haptics, and other expressive effects are enabled. */
@@ -51,6 +55,22 @@ fun TallyTheme(
     content: @Composable () -> Unit,
 ) {
     val dark = shouldUseDark(options.mode, isSystemInDarkTheme())
+
+    // Match system-bar icon contrast to the APP theme (not the system theme), so a light
+    // app on a dark-mode device still gets dark, visible status-bar icons (and vice versa).
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
+        }
+    }
+
     val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val scheme = if (options.useDynamic && dynamicAvailable) {
         val ctx = LocalContext.current
