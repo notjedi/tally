@@ -69,6 +69,7 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
             composable<Home> {
                 HomeRoute(
                     onTxnClick = { id -> navController.navigate(EditTransaction(id)) },
+                    onAccountClick = { id -> navController.navigate(AccountDetail(id)) },
                     onSeeAllTxns = { navController.navigate(Transactions) },
                 )
             }

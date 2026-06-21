@@ -38,6 +38,7 @@ import com.notjedi.tally.design.components.TransactionRow
 fun HomeRoute(
     viewModel: HomeViewModel = hiltViewModel(),
     onTxnClick: (Long) -> Unit = {},
+    onAccountClick: (Long) -> Unit = {},
     onSeeAllTxns: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -47,7 +48,10 @@ fun HomeRoute(
             viewModel.onEvent(HomeEvent.TxnClick(id))
             onTxnClick(id)
         },
-        onAccountClick = { viewModel.onEvent(HomeEvent.AccountClick(it)) },
+        onAccountClick = { id ->
+            viewModel.onEvent(HomeEvent.AccountClick(id))
+            onAccountClick(id)
+        },
         onSeeAllTxns = onSeeAllTxns,
     )
 }
