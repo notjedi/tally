@@ -127,7 +127,8 @@ class BudgetFormViewModelTest {
             awaitItem() // initial
 
             vm.onEvent(BudgetFormEvent.SetName("Groceries"))
-            vm.onEvent(BudgetFormEvent.SetAmount("5000"))
+            // Minor-unit keypad: type 500000 → ₹5000.00 → 500000 minor
+            "500000".forEach { vm.onEvent(BudgetFormEvent.Digit(it)) }
             vm.onEvent(BudgetFormEvent.Save)
 
             // Drain until saved
@@ -165,7 +166,7 @@ class BudgetFormViewModelTest {
 
             vm.onEvent(BudgetFormEvent.SetName("Category Budget"))
             vm.onEvent(BudgetFormEvent.SetScope(BudgetScope.CATEGORIES))
-            vm.onEvent(BudgetFormEvent.SetAmount("2000"))
+            "2000".forEach { vm.onEvent(BudgetFormEvent.Digit(it)) }
             vm.onEvent(BudgetFormEvent.ToggleCategory(10L))
             vm.onEvent(BudgetFormEvent.ToggleCategory(20L))
             vm.onEvent(BudgetFormEvent.Save)
@@ -191,7 +192,7 @@ class BudgetFormViewModelTest {
             awaitItem()
 
             vm.onEvent(BudgetFormEvent.SetName("Rolling Budget"))
-            vm.onEvent(BudgetFormEvent.SetAmount("1000"))
+            "1000".forEach { vm.onEvent(BudgetFormEvent.Digit(it)) }
             vm.onEvent(BudgetFormEvent.SetPeriod(BudgetPeriod.ROLLING))
             vm.onEvent(BudgetFormEvent.SetRollingMonths(3))
             vm.onEvent(BudgetFormEvent.Save)
@@ -215,7 +216,7 @@ class BudgetFormViewModelTest {
             awaitItem()
 
             vm.onEvent(BudgetFormEvent.SetName("Monthly Budget"))
-            vm.onEvent(BudgetFormEvent.SetAmount("500"))
+            "500".forEach { vm.onEvent(BudgetFormEvent.Digit(it)) }
             vm.onEvent(BudgetFormEvent.SetPeriod(BudgetPeriod.MONTHLY))
             vm.onEvent(BudgetFormEvent.Save)
 
@@ -269,8 +270,9 @@ class BudgetFormViewModelTest {
         assertThat(s.kind).isEqualTo(BudgetKind.SAVINGS)
         assertThat(s.scope).isEqualTo(BudgetScope.MANUAL)
         assertThat(s.side).isEqualTo(BudgetSide.INCOME)
-        // amount should be prefilled as major units string containing "3000"
-        assertThat(s.amountText).contains("3000")
+        // amount prefilled as minor units (3000.00 INR → 300000 minor) + formatted string
+        assertThat(s.amount.minor).isEqualTo(300_000L)
+        assertThat(s.amountText).contains("3,000")
     }
 
     @Test
@@ -319,7 +321,7 @@ class BudgetFormViewModelTest {
             awaitItem()
 
             vm.onEvent(BudgetFormEvent.SetName("Empty Cat Budget"))
-            vm.onEvent(BudgetFormEvent.SetAmount("100"))
+            "100".forEach { vm.onEvent(BudgetFormEvent.Digit(it)) }
             vm.onEvent(BudgetFormEvent.SetScope(BudgetScope.CATEGORIES))
             vm.onEvent(BudgetFormEvent.Save)
 
@@ -339,7 +341,7 @@ class BudgetFormViewModelTest {
             awaitItem()
 
             vm.onEvent(BudgetFormEvent.SetName("Manual Budget"))
-            vm.onEvent(BudgetFormEvent.SetAmount("500"))
+            "500".forEach { vm.onEvent(BudgetFormEvent.Digit(it)) }
             vm.onEvent(BudgetFormEvent.SetScope(BudgetScope.MANUAL))
             vm.onEvent(BudgetFormEvent.Save)
 

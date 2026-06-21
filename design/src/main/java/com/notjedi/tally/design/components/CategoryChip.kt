@@ -15,9 +15,10 @@ import androidx.compose.ui.unit.dp
 import com.notjedi.tally.design.theme.LocalExpressiveEffects
 
 /**
- * A chip displaying a category with a colored dot indicator.
+ * A chip displaying a category, with a leading emoji when available else a colored dot.
  *
- * [color] is the category's accent color — shown as a small circle leading icon.
+ * [color] is the category's accent color. [emoji] (if non-null) is shown as the leading glyph;
+ * otherwise a small colored circle is drawn.
  * [selected] toggles the chip's selected state (filled container).
  * [onClick] is nullable; when null the chip is display-only (no interaction).
  */
@@ -28,6 +29,7 @@ fun CategoryChip(
     selected: Boolean,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    emoji: String? = null,
 ) {
     val haptic = LocalHapticFeedback.current
     val expressiveEffects = LocalExpressiveEffects.current
@@ -45,11 +47,15 @@ fun CategoryChip(
         enabled = onClick != null,
         label = { Text(label) },
         leadingIcon = {
-            Box(
-                modifier = Modifier
-                    .size(10.dp)
-                    .background(color = color, shape = CircleShape),
-            )
+            if (emoji != null) {
+                Text(emoji)
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(10.dp)
+                        .background(color = color, shape = CircleShape),
+                )
+            }
         },
         modifier = modifier,
     )

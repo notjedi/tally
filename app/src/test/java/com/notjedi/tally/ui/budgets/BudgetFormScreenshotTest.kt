@@ -9,6 +9,7 @@ import com.notjedi.tally.core.model.BudgetPeriod
 import com.notjedi.tally.core.model.BudgetScope
 import com.notjedi.tally.core.model.BudgetSide
 import com.notjedi.tally.core.model.CategoryKind
+import com.notjedi.tally.ui.edittxn.AmountInput
 import com.notjedi.tally.design.theme.TallyTheme
 import com.notjedi.tally.design.theme.ThemeMode
 import com.notjedi.tally.design.theme.ThemeOptions
@@ -33,7 +34,8 @@ class BudgetFormScreenshotTest {
         kind = BudgetKind.SPENDING,
         scope = BudgetScope.ALL,
         side = BudgetSide.EXPENSE,
-        amountText = "5000",
+        amount = AmountInput(500_000L),
+        amountText = "₹5,000.00",
         period = BudgetPeriod.MONTHLY,
     )
 
@@ -43,12 +45,13 @@ class BudgetFormScreenshotTest {
         kind = BudgetKind.SPENDING,
         scope = BudgetScope.CATEGORIES,
         side = BudgetSide.EXPENSE,
-        amountText = "2000",
+        amount = AmountInput(200_000L),
+        amountText = "₹2,000.00",
         period = BudgetPeriod.MONTHLY,
         allCategories = listOf(
-            CategoryEntity(id = 1L, name = "Food", kind = CategoryKind.EXPENSE, color = 0xFF4CAF50.toInt()),
-            CategoryEntity(id = 2L, name = "Transport", kind = CategoryKind.EXPENSE, color = 0xFF2196F3.toInt()),
-            CategoryEntity(id = 3L, name = "Utilities", kind = CategoryKind.EXPENSE, color = 0xFFFF9800.toInt()),
+            CategoryEntity(id = 1L, name = "Food", kind = CategoryKind.EXPENSE, icon = "🍽️", color = 0xFF4CAF50.toInt()),
+            CategoryEntity(id = 2L, name = "Transport", kind = CategoryKind.EXPENSE, icon = "🚌", color = 0xFF2196F3.toInt()),
+            CategoryEntity(id = 3L, name = "Utilities", kind = CategoryKind.EXPENSE, icon = "🧾", color = 0xFFFF9800.toInt()),
         ),
         selectedCategoryIds = setOf(1L, 3L),
     )
@@ -59,7 +62,8 @@ class BudgetFormScreenshotTest {
         kind = BudgetKind.SPENDING,
         scope = BudgetScope.ALL,
         side = BudgetSide.EXPENSE,
-        amountText = "8000",
+        amount = AmountInput(800_000L),
+        amountText = "₹8,000.00",
         period = BudgetPeriod.ROLLING,
         rollingMonths = 3,
     )
