@@ -28,7 +28,10 @@ class AddEditTxnScreenshotTest {
         amountText = "₹450.00",
         accountId = 1L,
         accountName = "HDFC Savings",
-        categoryName = "Food",
+        categoryName = "Food & Dining",
+        categoryColor = 0xFFEF5350.toInt(),
+        categoryIcon = "🍽️",
+        merchant = "Swiggy",
         note = "Swiggy order",
     )
 

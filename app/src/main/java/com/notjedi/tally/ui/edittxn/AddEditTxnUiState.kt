@@ -19,6 +19,9 @@ data class AddEditTxnUiState(
     val cardId: Long? = null,
     val categoryId: Long? = null,
     val categoryName: String = "Uncategorized",
+    /** Category accent color (ARGB) + emoji, for the selected-category disc. 0 = none. */
+    val categoryColor: Int = 0,
+    val categoryIcon: String? = null,
     val timestamp: Long = System.currentTimeMillis(),
     /** Original creation time; preserved across edits. */
     val createdAt: Long = System.currentTimeMillis(),

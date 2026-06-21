@@ -81,10 +81,9 @@ class AddEditTxnViewModel @Inject constructor(
                     val toAccountName = if (s.toAccountId != null)
                         accounts.firstOrNull { it.id == s.toAccountId }?.name ?: s.toAccountName
                     else s.toAccountName
-                    // Look in top-level + all children for category name
+                    // Look in top-level + all children for category name / color / emoji
                     val allCats = categories + childrenByParent.values.flatten()
-                    val categoryName = if (s.categoryId == null) "Uncategorized"
-                    else allCats.firstOrNull { it.id == s.categoryId }?.name ?: s.categoryName
+                    val cat = categoryFields(allCats, s.categoryId)
 
                     s.copy(
                         accounts = accounts,
@@ -92,7 +91,9 @@ class AddEditTxnViewModel @Inject constructor(
                         childrenByParent = childrenByParent,
                         accountName = accountName,
                         toAccountName = toAccountName,
-                        categoryName = categoryName,
+                        categoryName = cat.name,
+                        categoryColor = cat.color,
+                        categoryIcon = cat.icon,
                         amountText = fmt.format(Money(s.amount.minor)),
                     )
                 }
@@ -124,8 +125,7 @@ class AddEditTxnViewModel @Inject constructor(
                 val toAccountName = txn.toAccountId?.let { toId ->
                     accounts.firstOrNull { it.id == toId }?.name ?: ""
                 } ?: ""
-                val categoryName = if (txn.categoryId == null) "Uncategorized"
-                else allCats.firstOrNull { it.id == txn.categoryId }?.name ?: "Uncategorized"
+                val cat = categoryFields(allCats, txn.categoryId)
 
                 // Bug #13 fix: store merchant from existing txn
                 _state.update { s ->
@@ -140,7 +140,9 @@ class AddEditTxnViewModel @Inject constructor(
                         toAccountName = toAccountName,
                         cardId = txn.cardId,
                         categoryId = txn.categoryId,
-                        categoryName = categoryName,
+                        categoryName = cat.name,
+                        categoryColor = cat.color,
+                        categoryIcon = cat.icon,
                         timestamp = txn.timestamp,
                         createdAt = txn.createdAt,
                         note = txn.note ?: "",
@@ -178,12 +180,18 @@ class AddEditTxnViewModel @Inject constructor(
             }
 
             is AddEditTxnEvent.SetCategory -> {
-                // Look in top-level + children for the name
+                // Look in top-level + children for name / color / emoji
                 val s = _state.value
                 val allCats = s.topLevelCategories + s.childrenByParent.values.flatten()
-                val name = if (event.id == null) "Uncategorized"
-                else allCats.firstOrNull { it.id == event.id }?.name ?: ""
-                _state.update { it.copy(categoryId = event.id, categoryName = name) }
+                val cat = categoryFields(allCats, event.id)
+                _state.update {
+                    it.copy(
+                        categoryId = event.id,
+                        categoryName = cat.name,
+                        categoryColor = cat.color,
+                        categoryIcon = cat.icon,
+                    )
+                }
             }
 
             is AddEditTxnEvent.SetDate -> {
@@ -253,4 +261,13 @@ class AddEditTxnViewModel @Inject constructor(
     fun onSavedConsumed() {
         _state.update { it.copy(saved = false) }
     }
+}
+
+/** Resolved display fields for a category id (name + accent color + emoji). */
+private data class CategoryFields(val name: String, val color: Int, val icon: String?)
+
+private fun categoryFields(allCats: List<CategoryEntity>, id: Long?): CategoryFields {
+    if (id == null) return CategoryFields("Uncategorized", 0, null)
+    val c = allCats.firstOrNull { it.id == id } ?: return CategoryFields("Uncategorized", 0, null)
+    return CategoryFields(c.name, c.color, c.icon)
 }
