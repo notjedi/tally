@@ -1,16 +1,12 @@
 package com.notjedi.tally.design.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,8 +18,10 @@ import androidx.compose.ui.unit.dp
 /**
  * A list row displaying a single transaction.
  *
- * Layout: [rounded-square color tile] [merchant / subtitle column (weight 1)] [amount]
+ * Layout: [BrandLogo tile] [merchant / subtitle column (weight 1)] [amount]
  *
+ * The leading tile shows the category [emoji] when present, otherwise the merchant monogram,
+ * tinted with [leadingColor] (the resolved brand color, else the category/neutral color).
  * All display text is pre-formatted by the caller — no domain types.
  * [onClick] is nullable; when null the row is non-interactive.
  */
@@ -36,6 +34,7 @@ fun TransactionRow(
     amountColor: Color,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    emoji: String? = null,
 ) {
     val clickModifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
     Row(
@@ -45,25 +44,7 @@ fun TransactionRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Leading rounded-square color tile (15dp radius, bolder than a circle)
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .background(
-                    color = leadingColor.copy(alpha = 0.18f),
-                    shape = RoundedCornerShape(15.dp),
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(16.dp)
-                    .background(
-                        color = leadingColor,
-                        shape = RoundedCornerShape(5.dp),
-                    ),
-            )
-        }
+        BrandLogo(name = merchant, tint = leadingColor, emoji = emoji, size = 40.dp)
         Spacer(modifier = Modifier.width(12.dp))
         // Merchant + subtitle column
         Column(modifier = Modifier.weight(1f)) {

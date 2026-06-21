@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notjedi.tally.core.domain.BrandRegistry
 import com.notjedi.tally.design.components.AccountCard
 import com.notjedi.tally.design.components.MoneyText
 
@@ -133,6 +134,7 @@ fun AccountsScreen(
                                 name = account.name,
                                 balance = account.balanceText,
                                 accentColor = Color(account.accentColor),
+                                brandTint = BrandRegistry.brandColorArgb(account.name)?.let { Color(it) },
                                 onClick = { onAccountClick(account.id) },
                                 modifier = Modifier.fillMaxWidth(),
                             )
@@ -155,6 +157,7 @@ fun AccountsScreen(
                                 name = account.name,
                                 balance = account.balanceText,
                                 accentColor = Color(account.accentColor),
+                                brandTint = BrandRegistry.brandColorArgb(account.name)?.let { Color(it) },
                                 onClick = { onAccountClick(account.id) },
                                 modifier = Modifier.fillMaxWidth(),
                             )

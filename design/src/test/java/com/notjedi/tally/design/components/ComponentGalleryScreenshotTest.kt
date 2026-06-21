@@ -1,6 +1,8 @@
 package com.notjedi.tally.design.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -93,6 +95,18 @@ class ComponentGalleryScreenshotTest {
                 Text("CategoryChip", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 CategoryChip(label = "Food", color = Color(0xFF4CAF50), selected = true, onClick = {})
                 CategoryChip(label = "Transport", color = Color(0xFF2196F3), selected = false, onClick = {})
+                Spacer(Modifier.height(8.dp))
+                HorizontalDivider()
+                Spacer(Modifier.height(8.dp))
+
+                // BrandLogo — brand monogram (solid) + category emoji (soft)
+                Text("BrandLogo", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BrandLogo(name = "Zomato", tint = Color(0xFFE23744))
+                    BrandLogo(name = "HDFC Bank", tint = Color(0xFF004C8F))
+                    BrandLogo(name = "Groceries", tint = Color(0xFF66BB6A), emoji = "🛒")
+                    BrandLogo(name = "Unknown Merchant", tint = Color(0xFF9E9E9E))
+                }
                 Spacer(Modifier.height(8.dp))
                 HorizontalDivider()
                 Spacer(Modifier.height(8.dp))

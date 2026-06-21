@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notjedi.tally.core.domain.BrandRegistry
 import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.components.MoneyText
 import com.notjedi.tally.design.components.TransactionRow
@@ -202,7 +203,9 @@ fun AccountDetailScreen(
                         merchant = txn.merchant,
                         subtitle = txn.subtitle,
                         amount = txn.amountText,
-                        leadingColor = androidx.compose.ui.graphics.Color(txn.leadingColor),
+                        leadingColor = BrandRegistry.brandColorArgb(txn.merchant)
+                            ?.let { androidx.compose.ui.graphics.Color(it) }
+                            ?: androidx.compose.ui.graphics.Color(txn.leadingColor),
                         amountColor = when (txn.type) {
                             TxnType.EXPENSE -> MaterialTheme.colorScheme.error
                             TxnType.INCOME -> MaterialTheme.colorScheme.tertiary

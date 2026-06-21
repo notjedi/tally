@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notjedi.tally.core.domain.BrandRegistry
 import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.components.AccountCard
 import com.notjedi.tally.design.components.HeroBalanceCard
@@ -115,6 +116,7 @@ fun HomeScreen(
                             name = account.name,
                             balance = account.balanceText,
                             accentColor = Color(account.accentColor),
+                            brandTint = BrandRegistry.brandColorArgb(account.name)?.let { Color(it) },
                             onClick = { onAccountClick(account.id) },
                         )
                     }
@@ -159,7 +161,8 @@ fun HomeScreen(
                     merchant = txn.merchant,
                     subtitle = txn.subtitle,
                     amount = txn.amountText,
-                    leadingColor = Color(txn.leadingColor),
+                    leadingColor = BrandRegistry.brandColorArgb(txn.merchant)?.let { Color(it) }
+                        ?: Color(txn.leadingColor),
                     amountColor = when (txn.type) {
                         TxnType.EXPENSE -> MaterialTheme.colorScheme.error
                         TxnType.INCOME -> MaterialTheme.colorScheme.tertiary

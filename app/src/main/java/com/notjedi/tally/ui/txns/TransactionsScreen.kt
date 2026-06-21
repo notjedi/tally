@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.notjedi.tally.design.theme.LocalExpressiveEffects
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notjedi.tally.core.domain.BrandRegistry
 import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.components.TransactionRow
 
@@ -168,7 +169,8 @@ fun TransactionsScreen(
                             merchant = txn.merchant,
                             subtitle = txn.subtitle,
                             amount = txn.amountText,
-                            leadingColor = Color(txn.leadingColor),
+                            leadingColor = BrandRegistry.brandColorArgb(txn.merchant)?.let { Color(it) }
+                                ?: Color(txn.leadingColor),
                             amountColor = when (txn.type) {
                                 TxnType.EXPENSE -> MaterialTheme.colorScheme.error
                                 TxnType.INCOME -> MaterialTheme.colorScheme.tertiary
