@@ -63,4 +63,19 @@ class BrandLogoTest {
         compose.onNodeWithContentDescription("Netflix").assertIsDisplayed()
         compose.onNodeWithText("N").assertDoesNotExist()
     }
+
+    @Test fun logoResTakesPrecedenceOverEmoji() {
+        compose.setContent {
+            TallyTheme(ThemeOptions(mode = ThemeMode.LIGHT, useDynamic = false)) {
+                BrandLogo(
+                    name = "Netflix",
+                    tint = Color(0xFFE50914),
+                    emoji = "🎬",
+                    logoRes = R.drawable.brand_netflix,
+                )
+            }
+        }
+        compose.onNodeWithContentDescription("Netflix").assertIsDisplayed()
+        compose.onNodeWithText("🎬").assertDoesNotExist()
+    }
 }

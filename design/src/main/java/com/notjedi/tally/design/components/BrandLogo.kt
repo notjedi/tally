@@ -48,9 +48,10 @@ fun BrandLogo(
         logoRes != null -> Box(
             modifier = modifier
                 .size(size)
+                // border before clip so the full 1.dp stroke is drawn (clip would shave its outer half)
+                .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape)
                 .clip(shape)
-                .background(Color.White)
-                .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape),
+                .background(Color.White),
             contentAlignment = Alignment.Center,
         ) {
             Image(
