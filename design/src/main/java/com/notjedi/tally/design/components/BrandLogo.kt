@@ -1,7 +1,11 @@
 package com.notjedi.tally.design.components
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -12,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -20,14 +26,13 @@ import androidx.compose.ui.unit.sp
 /**
  * A leading tile for an account (bank) or transaction (merchant / category).
  *
- * Two looks, both offline and asset-free:
+ * Three looks, all offline:
+ *  - [logoRes] non-null → the real brand logo on a clean light tile (strongest identifier; wins).
  *  - [emoji] non-null → a soft [tint]-washed tile holding the emoji (category look).
- *  - [emoji] null → a solid [tint] tile holding the 1–2 letter monogram of [name] in a
- *    contrast-aware color (bank / merchant look).
+ *  - both null → a solid [tint] tile holding the 1–2 letter monogram of [name].
  *
- * [tint] is the resolved brand color (or a category/accent fallback) — the name→color resolution
- * lives in the caller (`:core` BrandRegistry) so `:design` stays free of domain logic, matching
- * the other components. Real brand logo images are a future drop-in behind this same surface.
+ * [tint] is the resolved brand color (or a category/accent fallback). Name→slug→[logoRes]
+ * resolution lives in the caller (`:app`), so `:design` stays domain-free.
  */
 @Composable
 fun BrandLogo(
@@ -35,18 +40,44 @@ fun BrandLogo(
     tint: Color,
     modifier: Modifier = Modifier,
     emoji: String? = null,
+    @DrawableRes logoRes: Int? = null,
     size: Dp = 40.dp,
 ) {
-    Box(
-        modifier = modifier
-            .size(size)
-            .clip(RoundedCornerShape(size * 0.36f))
-            .background(if (emoji != null) tint.copy(alpha = 0.18f) else tint),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (emoji != null) {
+    val shape = RoundedCornerShape(size * 0.36f)
+    when {
+        logoRes != null -> Box(
+            modifier = modifier
+                .size(size)
+                .clip(shape)
+                .background(Color.White)
+                .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(logoRes),
+                contentDescription = name,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(size).padding(size * 0.18f),
+            )
+        }
+
+        emoji != null -> Box(
+            modifier = modifier
+                .size(size)
+                .clip(shape)
+                .background(tint.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center,
+        ) {
             Text(text = emoji, fontSize = (size.value * 0.5f).sp)
-        } else {
+        }
+
+        else -> Box(
+            modifier = modifier
+                .size(size)
+                .clip(shape)
+                .background(tint),
+            contentAlignment = Alignment.Center,
+        ) {
             Text(
                 text = monogram(name),
                 color = if (tint.luminance() < 0.5f) Color.White else Color(0xFF1A1A1A),

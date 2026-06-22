@@ -3,7 +3,9 @@ package com.notjedi.tally.design.components
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import com.notjedi.tally.design.R
 import com.notjedi.tally.design.theme.TallyTheme
 import com.notjedi.tally.design.theme.ThemeMode
 import com.notjedi.tally.design.theme.ThemeOptions
@@ -46,5 +48,19 @@ class BrandLogoTest {
             }
         }
         compose.onNodeWithText("🛒").assertIsDisplayed()
+    }
+
+    @Test fun logoResTakesPrecedenceOverMonogram() {
+        compose.setContent {
+            TallyTheme(ThemeOptions(mode = ThemeMode.LIGHT, useDynamic = false)) {
+                BrandLogo(
+                    name = "Netflix",
+                    tint = Color(0xFFE50914),
+                    logoRes = R.drawable.brand_netflix,
+                )
+            }
+        }
+        compose.onNodeWithContentDescription("Netflix").assertIsDisplayed()
+        compose.onNodeWithText("N").assertDoesNotExist()
     }
 }
