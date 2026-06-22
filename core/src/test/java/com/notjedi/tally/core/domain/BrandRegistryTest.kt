@@ -64,4 +64,10 @@ class BrandRegistryTest {
         assertThat(BrandRegistry.resolve("Salary credited"))
             .isEqualTo(BrandLogoSpec.Monogram(null))
     }
+
+    @Test fun resolveReturnsMonogramForNullOrBlank() {
+        assertThat(BrandRegistry.resolve(null)).isEqualTo(BrandLogoSpec.Monogram(null))
+        assertThat(BrandRegistry.resolve("")).isEqualTo(BrandLogoSpec.Monogram(null))
+        assertThat(BrandRegistry.resolve("   ")).isEqualTo(BrandLogoSpec.Monogram(null))
+    }
 }

@@ -51,7 +51,7 @@ object BrandRegistry {
         b("netflix", 0xFFE50914, "netflix"), b("spotify", 0xFF1DB954, "spotify"),
         b("youtube", 0xFFFF0000, "youtube"), b("hotstar", 0xFF1F80E0, "hotstar"),
         b("prime video", 0xFF1399FF, "primevideo"), b("jiocinema", 0xFFFF0033, "jiocinema"),
-        b("zee5", 0xFF8230C6, "zee5"), b("chatgpt", 0xFF10A37F, "openai"),
+        b("zee5", 0xFF8230C6, "zee5"), b("chatgpt", 0xFF10A37F, "openai"), // shares OpenAI mark
         b("openai", 0xFF10A37F, "openai"), b("claude", 0xFFD97757, "claude"),
         // Telecom / utilities
         b("airtel", 0xFFE40000, "airtel"), b("jio", 0xFF0A2885, "jio"),
