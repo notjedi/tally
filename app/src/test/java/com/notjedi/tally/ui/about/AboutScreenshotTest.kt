@@ -20,12 +20,21 @@ class AboutScreenshotTest {
 
     @get:Rule val compose = createComposeRule()
 
-    @Test fun about_grapeLight() {
+    @Test fun about_grape_light() {
         compose.setContent {
             TallyTheme(ThemeOptions(presetId = "grape", mode = ThemeMode.LIGHT, useDynamic = false)) {
                 AboutScreen(onClose = {})
             }
         }
         compose.onRoot().captureRoboImage(filePath = "src/test/screenshots/about-grape-light.png")
+    }
+
+    @Test fun about_grape_dark() {
+        compose.setContent {
+            TallyTheme(ThemeOptions(presetId = "grape", mode = ThemeMode.DARK, useDynamic = false)) {
+                AboutScreen(onClose = {})
+            }
+        }
+        compose.onRoot().captureRoboImage(filePath = "src/test/screenshots/about-grape-dark.png")
     }
 }

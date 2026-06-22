@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.notjedi.tally.design.components.TallyScaffold
+import com.notjedi.tally.ui.about.AboutRoute
 import com.notjedi.tally.ui.accounts.AccountDetailRoute
 import com.notjedi.tally.ui.accounts.AccountFormRoute
 import com.notjedi.tally.ui.accounts.AccountsRoute
@@ -19,7 +20,6 @@ import com.notjedi.tally.ui.budgets.BudgetsRoute
 import com.notjedi.tally.ui.categories.CategoriesRoute
 import com.notjedi.tally.ui.edittxn.AddEditTxnRoute
 import com.notjedi.tally.ui.home.HomeRoute
-import com.notjedi.tally.ui.about.AboutRoute
 import com.notjedi.tally.ui.more.MoreRoute
 import com.notjedi.tally.ui.settings.SettingsRoute
 import com.notjedi.tally.ui.tags.TagsRoute

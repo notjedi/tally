@@ -1,5 +1,7 @@
 package com.notjedi.tally.ui.about
 
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,7 +35,14 @@ fun AboutScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val version = remember {
         runCatching {
-            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+            val pm = context.packageManager
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0L))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getPackageInfo(context.packageName, 0)
+            }
+            info.versionName
         }.getOrNull().orEmpty()
     }
     Scaffold(
@@ -74,7 +83,8 @@ fun AboutScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
             AboutSection(
                 title = "Trademarks",
                 body = "All trademarks and logos are property of their respective owners and are " +
-                    "used for identification (nominative) purposes only.",
+                    "used for identification (nominative) purposes only. tally's own GPL-3.0 " +
+                    "license covers its source code and does not extend to these third-party marks.",
             )
             AboutSection(
                 title = "Logo assets",
