@@ -27,9 +27,9 @@ were translated from the following sources:
 | netflix | Simple Icons (`netflix`) | CC0-1.0 | yes | |
 | spotify | Simple Icons (`spotify`) | CC0-1.0 | yes | |
 | youtube | Simple Icons (`youtube`) | CC0-1.0 | yes | |
-| amazon | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
+| amazon | Simple Icons (release mirror) | CC0-1.0 | yes | dropped from the `develop` branch; sourced from the published CC0 npm release |
 | amazonpay | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
-| flipkart | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
+| flipkart | Simple Icons (release mirror) | CC0-1.0 | yes | dropped from the `develop` branch; sourced from the published CC0 npm release |
 | myntra | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
 | phonepe | Simple Icons (`phonepe`) | CC0-1.0 | yes | |
 | paytm | Simple Icons (`paytm`) | CC0-1.0 | yes | |

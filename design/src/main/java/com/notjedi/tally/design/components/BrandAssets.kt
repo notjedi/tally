@@ -16,10 +16,12 @@ object BrandAssets {
     fun drawableForSlug(slug: String): Int? = when (slug) {
         "airbnb" -> R.drawable.brand_airbnb
         "airtel" -> R.drawable.brand_airtel
+        "amazon" -> R.drawable.brand_amazon
         "amex" -> R.drawable.brand_amex
         "bigbasket" -> R.drawable.brand_bigbasket
         "claude" -> R.drawable.brand_claude
         "dunzo" -> R.drawable.brand_dunzo
+        "flipkart" -> R.drawable.brand_flipkart
         "googlepay" -> R.drawable.brand_googlepay
         "hsbc" -> R.drawable.brand_hsbc
         "ikea" -> R.drawable.brand_ikea
