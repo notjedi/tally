@@ -8,6 +8,7 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -32,11 +33,13 @@ fun MoreRoute(
     onCategories: () -> Unit,
     onTags: () -> Unit,
     onSettings: () -> Unit,
+    onAbout: () -> Unit,
 ) {
     MoreScreen(
         onCategories = onCategories,
         onTags = onTags,
         onSettings = onSettings,
+        onAbout = onAbout,
     )
 }
 
@@ -46,6 +49,7 @@ fun MoreScreen(
     onCategories: () -> Unit,
     onTags: () -> Unit,
     onSettings: () -> Unit,
+    onAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -77,6 +81,13 @@ fun MoreScreen(
                     label = "Settings",
                     icon = { Icon(Icons.Default.Settings, contentDescription = null) },
                     onClick = onSettings,
+                )
+            }
+            item {
+                MoreRow(
+                    label = "About",
+                    icon = { Icon(Icons.Default.Info, contentDescription = null) },
+                    onClick = onAbout,
                 )
             }
             item {

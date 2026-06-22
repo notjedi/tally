@@ -30,6 +30,7 @@ class MoreScreenshotTest {
                     onCategories = {},
                     onTags = {},
                     onSettings = {},
+                    onAbout = {},
                 )
             }
         }
@@ -47,6 +48,7 @@ class MoreScreenshotTest {
                     onCategories = {},
                     onTags = {},
                     onSettings = {},
+                    onAbout = {},
                 )
             }
         }

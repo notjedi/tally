@@ -19,6 +19,7 @@ import com.notjedi.tally.ui.budgets.BudgetsRoute
 import com.notjedi.tally.ui.categories.CategoriesRoute
 import com.notjedi.tally.ui.edittxn.AddEditTxnRoute
 import com.notjedi.tally.ui.home.HomeRoute
+import com.notjedi.tally.ui.about.AboutRoute
 import com.notjedi.tally.ui.more.MoreRoute
 import com.notjedi.tally.ui.settings.SettingsRoute
 import com.notjedi.tally.ui.tags.TagsRoute
@@ -103,10 +104,14 @@ fun TallyNavHost(navController: NavHostController = rememberNavController()) {
                     onCategories = { navController.navigate(Categories) },
                     onTags = { navController.navigate(Tags) },
                     onSettings = { navController.navigate(SettingsRoute) },
+                    onAbout = { navController.navigate(AboutRoute) },
                 )
             }
             composable<SettingsRoute> {
                 SettingsRoute(onClose = { navController.popBackStack() })
+            }
+            composable<AboutRoute> {
+                AboutRoute(onClose = { navController.popBackStack() })
             }
             composable<Categories> {
                 CategoriesRoute(onClose = { navController.popBackStack() })

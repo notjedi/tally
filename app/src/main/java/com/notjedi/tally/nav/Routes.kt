@@ -45,6 +45,10 @@ data class BudgetForm(val id: Long = 0L)  // 0 = new
 @Serializable
 data object SettingsRoute
 
+/** Route for the About / licenses screen. */
+@Serializable
+data object AboutRoute
+
 val bottomNavItems = listOf(
     NavItem("home", "Home", Icons.Default.Home),
     NavItem("accounts", "Accounts", Icons.Default.AccountBalance),
