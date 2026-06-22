@@ -14,7 +14,34 @@ import com.notjedi.tally.design.R
 object BrandAssets {
     @DrawableRes
     fun drawableForSlug(slug: String): Int? = when (slug) {
+        "airbnb" -> R.drawable.brand_airbnb
+        "airtel" -> R.drawable.brand_airtel
+        "amex" -> R.drawable.brand_amex
+        "bigbasket" -> R.drawable.brand_bigbasket
+        "claude" -> R.drawable.brand_claude
+        "dunzo" -> R.drawable.brand_dunzo
+        "googlepay" -> R.drawable.brand_googlepay
+        "hsbc" -> R.drawable.brand_hsbc
+        "ikea" -> R.drawable.brand_ikea
+        "indigo" -> R.drawable.brand_indigo
+        "jio" -> R.drawable.brand_jio
+        "kfc" -> R.drawable.brand_kfc
+        "mastercard" -> R.drawable.brand_mastercard
+        "mcdonalds" -> R.drawable.brand_mcdonalds
         "netflix" -> R.drawable.brand_netflix
+        "oyo" -> R.drawable.brand_oyo
+        "paytm" -> R.drawable.brand_paytm
+        "phonepe" -> R.drawable.brand_phonepe
+        "razorpay" -> R.drawable.brand_razorpay
+        "spotify" -> R.drawable.brand_spotify
+        "starbucks" -> R.drawable.brand_starbucks
+        "swiggy" -> R.drawable.brand_swiggy
+        "uber" -> R.drawable.brand_uber
+        "visa" -> R.drawable.brand_visa
+        "wazirx" -> R.drawable.brand_wazirx
+        "youtube" -> R.drawable.brand_youtube
+        "zerodha" -> R.drawable.brand_zerodha
+        "zomato" -> R.drawable.brand_zomato
         else -> null
     }
 }
