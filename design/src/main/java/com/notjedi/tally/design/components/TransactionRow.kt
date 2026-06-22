@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
@@ -35,6 +36,7 @@ fun TransactionRow(
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     emoji: String? = null,
+    @DrawableRes logoRes: Int? = null,
 ) {
     val clickModifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
     Row(
@@ -44,7 +46,7 @@ fun TransactionRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        BrandLogo(name = merchant, tint = leadingColor, emoji = emoji, size = 40.dp)
+        BrandLogo(name = merchant, tint = leadingColor, emoji = emoji, logoRes = logoRes, size = 40.dp)
         Spacer(modifier = Modifier.width(12.dp))
         // Merchant + subtitle column
         Column(modifier = Modifier.weight(1f)) {

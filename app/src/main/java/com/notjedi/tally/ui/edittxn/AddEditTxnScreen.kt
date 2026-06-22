@@ -53,6 +53,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notjedi.tally.core.db.entity.CategoryEntity
 import com.notjedi.tally.core.domain.BrandRegistry
+import com.notjedi.tally.ui.components.brandLogoRes
 import com.notjedi.tally.core.model.TxnType
 import com.notjedi.tally.design.components.AmountKeypad
 import com.notjedi.tally.design.components.BrandLogo
@@ -356,7 +357,11 @@ private fun AmountDisplay(amountText: String, isZero: Boolean) {
 private fun AccountLogo(accountName: String) {
     val tint = BrandRegistry.brandColorArgb(accountName)?.let { Color(it) }
         ?: MaterialTheme.colorScheme.secondaryContainer
-    BrandLogo(name = accountName.ifEmpty { "?" }, tint = tint)
+    BrandLogo(
+        name = accountName.ifEmpty { "?" },
+        tint = tint,
+        logoRes = brandLogoRes(accountName),
+    )
 }
 
 @Composable

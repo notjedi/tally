@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.notjedi.tally.core.db.entity.AccountEntity
 import com.notjedi.tally.core.domain.BrandRegistry
+import com.notjedi.tally.ui.components.brandLogoRes
 import com.notjedi.tally.design.components.BrandLogo
 
 /**
@@ -62,7 +63,11 @@ fun AccountPickerSheet(
                             .clickable { onPick(account.id) }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                     ) {
-                        BrandLogo(name = account.issuerBank ?: account.name, tint = tint)
+                        BrandLogo(
+                            name = account.issuerBank ?: account.name,
+                            tint = tint,
+                            logoRes = brandLogoRes(account.issuerBank ?: account.name),
+                        )
                         Spacer(Modifier.width(12.dp))
                         Column {
                             Text(
