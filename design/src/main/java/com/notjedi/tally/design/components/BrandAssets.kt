@@ -17,6 +17,7 @@ object BrandAssets {
         "airbnb" -> R.drawable.brand_airbnb
         "airtel" -> R.drawable.brand_airtel
         "amazon" -> R.drawable.brand_amazon
+        "amazonpay" -> R.drawable.brand_amazonpay
         "amex" -> R.drawable.brand_amex
         "bigbasket" -> R.drawable.brand_bigbasket
         "claude" -> R.drawable.brand_claude
@@ -40,6 +41,7 @@ object BrandAssets {
         "swiggy" -> R.drawable.brand_swiggy
         "uber" -> R.drawable.brand_uber
         "visa" -> R.drawable.brand_visa
+        "vodafone" -> R.drawable.brand_vodafone
         "wazirx" -> R.drawable.brand_wazirx
         "youtube" -> R.drawable.brand_youtube
         "zerodha" -> R.drawable.brand_zerodha

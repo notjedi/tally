@@ -28,7 +28,7 @@ were translated from the following sources:
 | spotify | Simple Icons (`spotify`) | CC0-1.0 | yes | |
 | youtube | Simple Icons (`youtube`) | CC0-1.0 | yes | |
 | amazon | Simple Icons (release mirror) | CC0-1.0 | yes | dropped from the `develop` branch; sourced from the published CC0 npm release |
-| amazonpay | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
+| amazonpay | Simple Icons (release mirror) | CC0-1.0 | yes | dropped from the `develop` branch; sourced from the published CC0 npm release |
 | flipkart | Simple Icons (release mirror) | CC0-1.0 | yes | dropped from the `develop` branch; sourced from the published CC0 npm release |
 | myntra | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
 | phonepe | Simple Icons (`phonepe`) | CC0-1.0 | yes | |
@@ -52,7 +52,7 @@ were translated from the following sources:
 | mastercard | Simple Icons (`mastercard`) | CC0-1.0 | yes | |
 | amex | Simple Icons (`americanexpress`) | CC0-1.0 | yes | |
 | hsbc | Simple Icons (`hsbc`) | CC0-1.0 | yes | |
-| openai | Simple Icons | CC0-1.0 | no | 404 for `openai` slug; Anthropic icon (SI: `anthropic`) intentionally not substituted — different company → monogram |
+| openai | Simple Icons | CC0-1.0 | no | no `openai` slug in Simple Icons; not substituted with a different mark → monogram |
 | claude | Simple Icons (`claude`) | CC0-1.0 | yes | |
 | zepto | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
 | blinkit | Simple Icons | CC0-1.0 | no | 404 in Simple Icons; monogram |
@@ -104,5 +104,5 @@ were translated from the following sources:
 | primevideo | — | — | no | No SI slug found (Amazon sub-brand) → monogram |
 | jiocinema | — | — | no | No SI slug found → monogram |
 | zee5 | — | — | no | No SI slug found → monogram |
-| vodafone | — | — | no | No SI slug found in curated check → monogram |
+| vodafone | Simple Icons (`vodafone`) | CC0-1.0 | yes | |
 | bsnl | — | — | no | Government entity; no SI slug → monogram |
