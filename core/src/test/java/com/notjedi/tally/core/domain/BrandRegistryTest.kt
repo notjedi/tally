@@ -36,4 +36,32 @@ class BrandRegistryTest {
         assertThat(BrandRegistry.brandColorArgb(null)).isNull()
         assertThat(BrandRegistry.brandColorArgb("   ")).isNull()
     }
+
+    @Test fun resolveReturnsLogoSpecForKnownBrand() {
+        val spec = BrandRegistry.resolve("Zomato")
+        assertThat(spec).isInstanceOf(BrandLogoSpec.Logo::class.java)
+        assertThat((spec as BrandLogoSpec.Logo).slug).isEqualTo("zomato")
+        assertThat(spec.colorArgb).isEqualTo(0xFFE23744.toInt())
+    }
+
+    @Test fun resolveSharesSlugAcrossAliases() {
+        assertThat((BrandRegistry.resolve("State Bank of India") as BrandLogoSpec.Logo).slug)
+            .isEqualTo("sbi")
+        assertThat((BrandRegistry.resolve("SBI") as BrandLogoSpec.Logo).slug).isEqualTo("sbi")
+        assertThat((BrandRegistry.resolve("Google Pay") as BrandLogoSpec.Logo).slug)
+            .isEqualTo("googlepay")
+        assertThat((BrandRegistry.resolve("GPay UPI") as BrandLogoSpec.Logo).slug)
+            .isEqualTo("googlepay")
+    }
+
+    @Test fun resolveReturnsMonogramForUnknown() {
+        val spec = BrandRegistry.resolve("Some Local Kirana Store")
+        assertThat(spec).isInstanceOf(BrandLogoSpec.Monogram::class.java)
+        assertThat(spec.colorArgb).isNull()
+    }
+
+    @Test fun resolveCredGuardYieldsMonogramForCreditText() {
+        assertThat(BrandRegistry.resolve("Salary credited"))
+            .isEqualTo(BrandLogoSpec.Monogram(null))
+    }
 }
