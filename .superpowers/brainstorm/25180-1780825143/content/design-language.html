@@ -1,0 +1,115 @@
+<style>
+  .dl-row { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin:18px 0; }
+  .dl-card { cursor:pointer; border-radius:16px; padding:10px; border:2px solid transparent; transition:.15s; }
+  .dl-card:hover { transform:translateY(-3px); }
+  .dl-card.selected { border-color:#6aa9ff; }
+  .dl-cap { text-align:center; margin-top:10px; max-width:240px; }
+  .dl-cap h3 { margin:4px 0; font-size:15px; }
+  .dl-cap p { margin:0; font-size:12px; opacity:.7; }
+  .phone { width:240px; height:500px; border-radius:30px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 30px #0006; font-family:system-ui,sans-serif; }
+  .ph-status { height:22px; display:flex; justify-content:center; align-items:center; font-size:9px; opacity:.6; }
+  .row { display:flex; align-items:center; }
+  .dot { width:30px; height:30px; border-radius:50%; flex:none; }
+  .fab { position:absolute; bottom:18px; right:16px; width:54px; height:54px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:300; }
+
+  /* A — Expressive (buckwheat-like) */
+  .a { background:#15795f; color:#eafff6; position:relative; }
+  .a .big { font-size:52px; font-weight:800; letter-spacing:-1px; line-height:1; margin:6px 16px; }
+  .a .sub { font-size:12px; margin:0 16px; opacity:.8; }
+  .a .chips { display:flex; gap:8px; padding:14px 16px; flex-wrap:wrap; }
+  .a .chip { padding:8px 14px; border-radius:30px; font-size:13px; font-weight:700; }
+  .a .tx { background:#0e5d49; margin:auto 0 0; border-radius:24px 24px 0 0; padding:16px; }
+  .a .tx .row { justify-content:space-between; padding:9px 0; font-size:14px; }
+
+  /* B — Standard M3 */
+  .b { background:#fbfdf8; color:#1a1c1a; position:relative; }
+  .b .bar { padding:16px; font-size:18px; font-weight:600; }
+  .b .card { background:#e9f1ea; border-radius:20px; margin:6px 14px; padding:14px; }
+  .b .card .big { font-size:30px; font-weight:700; }
+  .b .sec { font-size:11px; text-transform:uppercase; letter-spacing:.5px; opacity:.55; margin:14px 16px 4px; }
+  .b .tx .row { padding:8px 16px; gap:10px; font-size:13px; }
+  .b .nav { margin-top:auto; display:flex; justify-content:space-around; padding:12px 0; background:#eef3ee; font-size:10px; }
+
+  /* C — Dense dashboard */
+  .c { background:#101418; color:#e6edf3; position:relative; }
+  .c .top { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; font-size:13px; }
+  .c .tiles { display:flex; gap:8px; padding:0 12px; }
+  .c .tile { flex:1; background:#1a2027; border-radius:12px; padding:8px; }
+  .c .tile .n { font-size:16px; font-weight:700; }
+  .c .tile .l { font-size:9px; opacity:.6; }
+  .c .chart { display:flex; align-items:flex-end; gap:5px; height:60px; padding:12px 14px; }
+  .c .chart i { flex:1; background:#3a86ff; border-radius:3px 3px 0 0; }
+  .c .tx .row { justify-content:space-between; padding:6px 14px; font-size:12px; }
+  .c .nav { margin-top:auto; display:flex; justify-content:space-around; padding:10px 0; background:#0a0d10; font-size:9px; opacity:.7; }
+</style>
+
+<h2>Design language — pick the vibe</h2>
+<p class="subtitle">All three are valid Material 3. Question: how expressive vs conventional vs dense? You cited buckwheat → that's A. Click one (or say "A but…").</p>
+
+<div class="dl-row">
+
+  <div>
+    <div class="dl-card option" data-choice="expressive" onclick="toggleSelect(this)">
+      <div class="phone a">
+        <div class="ph-status">9:41</div>
+        <div class="sub">JUNE · left to spend</div>
+        <div class="big">₹48,250</div>
+        <div class="chips">
+          <div class="chip" style="background:#ffb454;color:#3a2600">Food 6.2k</div>
+          <div class="chip" style="background:#ff7eb6;color:#3a0022">Travel 3k</div>
+          <div class="chip" style="background:#9b8cff;color:#1a1340">Bills 8k</div>
+        </div>
+        <div class="tx">
+          <div class="row"><span>Swiggy</span><span>−₹420</span></div>
+          <div class="row"><span>Salary</span><span>+₹85,000</span></div>
+          <div class="row"><span>Uber</span><span>−₹190</span></div>
+        </div>
+        <div class="fab" style="background:#ffb454;color:#3a2600">+</div>
+      </div>
+    </div>
+    <div class="dl-cap"><h3>A · Expressive</h3><p>buckwheat-style. Giant numbers, bold solid color, playful chips, minimal chrome. Loud + focused.</p></div>
+  </div>
+
+  <div>
+    <div class="dl-card option" data-choice="standard" onclick="toggleSelect(this)">
+      <div class="phone b">
+        <div class="ph-status">9:41</div>
+        <div class="bar">tally</div>
+        <div class="card"><div style="font-size:11px;opacity:.6">Net balance</div><div class="big">₹1,24,500</div></div>
+        <div class="sec">Recent</div>
+        <div class="tx">
+          <div class="row"><div class="dot" style="background:#ffb454"></div><div style="flex:1">Swiggy</div><span>−₹420</span></div>
+          <div class="row"><div class="dot" style="background:#7bc67b"></div><div style="flex:1">Salary</div><span>+₹85,000</span></div>
+          <div class="row"><div class="dot" style="background:#7eb6ff"></div><div style="flex:1">Uber</div><span>−₹190</span></div>
+        </div>
+        <div class="nav"><span>● Home</span><span>Accounts</span><span>Budgets</span><span>More</span></div>
+        <div class="fab" style="background:#15795f;color:#fff;border-radius:18px">+</div>
+      </div>
+    </div>
+    <div class="dl-cap"><h3>B · Standard M3</h3><p>Conventional Material 3. Tonal cards, leading icons, bottom nav. Calm, familiar, restrained.</p></div>
+  </div>
+
+  <div>
+    <div class="dl-card option" data-choice="dense" onclick="toggleSelect(this)">
+      <div class="phone c">
+        <div class="ph-status">9:41</div>
+        <div class="top"><span>‹ June 2026 ›</span><span>⋯</span></div>
+        <div class="tiles">
+          <div class="tile"><div class="n">₹62k</div><div class="l">spent</div></div>
+          <div class="tile"><div class="n">₹85k</div><div class="l">income</div></div>
+          <div class="tile"><div class="n">₹23k</div><div class="l">saved</div></div>
+        </div>
+        <div class="chart"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i></div>
+        <div class="tx">
+          <div class="row"><span>● Swiggy · Food</span><span>−₹420</span></div>
+          <div class="row"><span>● Uber · Travel</span><span>−₹190</span></div>
+          <div class="row"><span>● Rent · Bills</span><span>−₹22,000</span></div>
+          <div class="row"><span>● Amazon · Shop</span><span>−₹1,299</span></div>
+        </div>
+        <div class="nav"><span>Home</span><span>Txns</span><span>Budgets</span><span>Insights</span><span>More</span></div>
+      </div>
+    </div>
+    <div class="dl-cap"><h3>C · Dense dashboard</h3><p>Max info per screen. Stat tiles, charts, tight lists. Power-user feel, more taps saved.</p></div>
+  </div>
+
+</div>

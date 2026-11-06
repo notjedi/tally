@@ -1,0 +1,102 @@
+<style>
+  .wrap { display:flex; gap:30px; align-items:flex-start; justify-content:center; flex-wrap:wrap; margin:14px 0; }
+  .ph { width:272px; height:586px; border-radius:36px; overflow:hidden; position:relative; box-shadow:0 10px 36px #0007;
+        font-family:"SF Pro Rounded","Nunito","Quicksand",system-ui,sans-serif; background:#fbf9ff; color:#1c1b22; display:flex; flex-direction:column; }
+  .sb { height:22px; }
+  /* ---- HOME ---- */
+  .hero { margin:12px; border-radius:30px; padding:20px 20px 18px; color:#fff;
+          background:linear-gradient(145deg,#7a4ddb,#9a6cf0); box-shadow:0 8px 22px #7a4ddb55; }
+  .hero .row1 { display:flex; justify-content:space-between; align-items:center; font-size:11px; letter-spacing:1.5px; opacity:.9; font-weight:700; }
+  .hero .av { width:30px; height:30px; border-radius:50%; background:#ffffff33; }
+  .hero .big { font-size:52px; font-weight:800; letter-spacing:-2px; margin:10px 0 2px; }
+  .hero .sub { font-size:12.5px; opacity:.92; font-weight:600; }
+  .hero .bar { height:8px; border-radius:8px; background:#ffffff30; margin-top:14px; overflow:hidden; }
+  .hero .bar i { display:block; height:100%; width:41%; background:#ffe08a; border-radius:8px; }
+  .lbl { font-size:11px; font-weight:800; letter-spacing:1px; color:#7a6f86; margin:14px 16px 8px; text-transform:uppercase; }
+  .acct-row { display:flex; gap:10px; padding:0 14px; overflow:auto; }
+  .acct { flex:none; min-width:104px; border-radius:22px; padding:12px 14px; background:#efe7fb; }
+  .acct .d { width:20px; height:20px; border-radius:8px; margin-bottom:8px; }
+  .acct .n { font-size:11px; color:#6b6378; font-weight:600; }
+  .acct .v { font-size:16px; font-weight:800; letter-spacing:-.5px; }
+  .tx { display:flex; align-items:center; gap:12px; padding:9px 16px; }
+  .tx .c { width:38px; height:38px; border-radius:14px; flex:none; }
+  .tx .nm { flex:1; font-weight:700; font-size:14px; }
+  .tx .nm small { display:block; font-weight:500; font-size:11px; color:#8a8194; }
+  .tx .amt { font-weight:800; font-size:14px; letter-spacing:-.3px; }
+  .fab { position:absolute; right:18px; bottom:74px; width:58px; height:58px; border-radius:20px;
+         background:#7a4ddb; color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:300; box-shadow:0 6px 18px #7a4ddb66; }
+  .nav { margin-top:auto; display:flex; justify-content:space-around; padding:12px 0 14px; background:#f3eefc; font-size:10px; font-weight:700; color:#8a8194; }
+  .nav .on { color:#7a4ddb; }
+  /* ---- ADD TXN ---- */
+  .ablock { background:linear-gradient(160deg,#7a4ddb,#9a6cf0); color:#fff; border-radius:0 0 32px 32px; padding:8px 18px 22px; }
+  .ablock .tbar { display:flex; justify-content:space-between; font-size:18px; padding:6px 0 8px; }
+  .pills { display:flex; gap:8px; background:#ffffff22; border-radius:30px; padding:4px; }
+  .pills span { flex:1; text-align:center; padding:8px; font-size:12px; font-weight:700; border-radius:30px; }
+  .pills span.on { background:#fff; color:#7a4ddb; }
+  .ablock .big { font-size:62px; font-weight:800; letter-spacing:-3px; text-align:center; margin:14px 0 0; }
+  .ablock .cap { text-align:center; font-size:12px; opacity:.9; font-weight:600; }
+  .f { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; font-size:14px; font-weight:600; border-bottom:1px solid #eee4fa; }
+  .f .k { color:#8a8194; font-weight:700; font-size:12px; }
+  .pad { margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:10px 16px 4px; }
+  .pad b { background:#efe7fb; border-radius:18px; text-align:center; padding:14px 0; font-size:22px; font-weight:800; color:#3a2e52; }
+  .save { margin:8px 16px 16px; background:#7a4ddb; color:#fff; border-radius:20px; text-align:center; padding:16px; font-weight:800; font-size:16px; box-shadow:0 6px 18px #7a4ddb55; }
+</style>
+
+<h2>Redesign — buckwheat-grade, faithful to the mockup</h2>
+<p class="subtitle">Bold accent hero block (was dropped), rounded geometric type, richer color, rounder/bolder components, FAB only where it belongs. React or click.</p>
+
+<div class="wrap">
+  <!-- HOME -->
+  <div>
+    <div class="ph">
+      <div class="sb"></div>
+      <div class="hero">
+        <div class="row1"><span>JUNE 2026</span><div class="av"></div></div>
+        <div class="big">₹45,600</div>
+        <div class="sub">left to spend · 41% of ₹1.1L</div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="lbl">Accounts</div>
+      <div class="acct-row">
+        <div class="acct"><div class="d" style="background:#3a86ff"></div><div class="n">HDFC</div><div class="v">₹32,000</div></div>
+        <div class="acct"><div class="d" style="background:#22b07d"></div><div class="n">Cash</div><div class="v">₹13,600</div></div>
+        <div class="acct" style="background:#fde8ef"><div class="d" style="background:#e0457b"></div><div class="n">Axis Card</div><div class="v" style="color:#c2185b">−₹8,000</div></div>
+      </div>
+      <div class="lbl">Recent</div>
+      <div class="tx"><div class="c" style="background:#ff8c42"></div><div class="nm">Swiggy<small>Food · Dining</small></div><div class="amt" style="color:#c2185b">−₹450</div></div>
+      <div class="tx"><div class="c" style="background:#22b07d"></div><div class="nm">Salary<small>Income</small></div><div class="amt" style="color:#1f9d57">+₹50,000</div></div>
+      <div class="tx"><div class="c" style="background:#3a86ff"></div><div class="nm">Uber<small>Travel · Cab</small></div><div class="amt" style="color:#c2185b">−₹190</div></div>
+      <div class="fab">+</div>
+      <div class="nav"><span class="on">● Home</span><span>Accounts</span><span>Budgets</span><span>More</span></div>
+    </div>
+    <p style="text-align:center;font-weight:800;margin:10px 0 0">Home</p>
+    <p style="text-align:center;font-size:12px;opacity:.7;margin:2px">Bold hero block · big rounded number · colorful account cards · FAB here only</p>
+  </div>
+
+  <!-- ADD TXN -->
+  <div>
+    <div class="ph">
+      <div class="ablock">
+        <div class="sb"></div>
+        <div class="tbar"><span>✕</span><span>⋯</span></div>
+        <div class="pills"><span class="on">Expense</span><span>Income</span><span>Transfer</span></div>
+        <div class="big">₹450</div>
+        <div class="cap">Swiggy · Food</div>
+      </div>
+      <div class="f"><span class="k">ACCOUNT</span><span>HDFC · Axis Card ›</span></div>
+      <div class="f"><span class="k">CATEGORY</span><span>🍔 Food › Dining ›</span></div>
+      <div class="f"><span class="k">WHEN</span><span>Today · 7:30 PM ›</span></div>
+      <div class="pad">
+        <b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>.</b><b>0</b><b>⌫</b>
+      </div>
+      <div class="save">Save expense</div>
+    </div>
+    <p style="text-align:center;font-weight:800;margin:10px 0 0">Add transaction</p>
+    <p style="text-align:center;font-size:12px;opacity:.7;margin:2px">Amount on bold block · pills on the block · big rounded keypad · accent Save</p>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)"><div class="letter">A</div><div class="content"><h3>This is the bar — re-skin to match</h3><p>Adopt this expressive direction across all screens</p></div></div>
+  <div class="option" data-choice="tweak" onclick="toggleSelect(this)"><div class="letter">B</div><div class="content"><h3>Close, but tweak</h3><p>Tell me what to change (color, type, layout)</p></div></div>
+</div>

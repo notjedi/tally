@@ -1,0 +1,148 @@
+<style>
+  .erd { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:16px 0; }
+  .ent { border:1px solid var(--border,#3334); border-left-width:4px; border-radius:10px; padding:12px 14px; background:var(--surface,#0002); }
+  .ent h4 { margin:0 0 6px; font-size:15px; display:flex; justify-content:space-between; align-items:baseline; }
+  .ent .role { font-size:11px; opacity:.6; font-weight:400; }
+  .ent ul { margin:0; padding:0; list-style:none; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.7; }
+  .ent li b { color:#e0a458; }            /* PK */
+  .ent li i { color:#6aa9ff; font-style:normal; }  /* FK */
+  .ent li span { opacity:.55; }            /* enum/note */
+  .g-acct { border-left-color:#6aa9ff; }
+  .g-class{ border-left-color:#5fbf77; }
+  .g-spine{ border-left-color:#e0a458; grid-column:1/-1; }
+  .g-budget{ border-left-color:#b98cff; }
+  .g-meta { border-left-color:#888; }
+  .rel li { margin:3px 0; }
+  .rel code { font-size:12px; }
+  .pill { display:inline-block; font-size:11px; padding:1px 7px; border-radius:20px; background:#b98cff22; color:#b98cff; margin-left:6px; }
+</style>
+
+<h2>Proposed core data model</h2>
+<p class="subtitle">The spine. Everything later (parsers, budget engine, insights, AI) reads/writes this. React in terminal — what's missing or wrong?</p>
+
+<div class="section">
+  <span class="label">Type system (encodes your decisions)</span>
+  <ul style="font-family:ui-monospace,monospace;font-size:12px;line-height:1.8;margin:6px 0">
+    <li><b>AccountType</b> = BANK · CREDIT_CARD · CASH · WALLET &nbsp;→ class ASSET / LIABILITY</li>
+    <li><b>TxnType</b> = EXPENSE · INCOME · TRANSFER &nbsp;(transfers excluded from spend/income totals)</li>
+    <li><b>BudgetScope</b> = ALL · CATEGORIES · MANUAL &nbsp;(your per-budget flexibility)</li>
+    <li><b>BudgetKind</b> = SPENDING · SAVINGS &nbsp;|&nbsp; <b>Source</b> = MANUAL · SMS · RCS · PDF · UPI_IMPORT</li>
+  </ul>
+</div>
+
+<div class="erd">
+
+  <div class="ent g-acct">
+    <h4>Account <span class="role">asset / liability</span></h4>
+    <ul>
+      <li><b>id</b></li>
+      <li>name, icon, color, archived</li>
+      <li>type <span>(enum)</span>, openingBalance <span>(Long minor)</span></li>
+      <li>creditLimit?, statementDay?, dueDay? <span>(credit only)</span></li>
+    </ul>
+  </div>
+
+  <div class="ent g-acct">
+    <h4>Card <span class="role">payment instrument</span></h4>
+    <ul>
+      <li><b>id</b> · <i>accountId →Account</i></li>
+      <li>last4, network <span>(VISA/RUPAY/…)</span></li>
+      <li>kind <span>(DEBIT / CREDIT)</span>, label</li>
+    </ul>
+  </div>
+
+  <div class="ent g-class">
+    <h4>Category <span class="role">2-level, seeded+editable</span></h4>
+    <ul>
+      <li><b>id</b> · <i>parentId →Category?</i> <span>(null=top)</span></li>
+      <li>name, kind <span>(EXPENSE/INCOME)</span></li>
+      <li>icon, color, sortOrder, archived</li>
+    </ul>
+  </div>
+
+  <div class="ent g-class">
+    <h4>Tag <span class="role">free-form label</span></h4>
+    <ul>
+      <li><b>id</b>, name, color</li>
+      <li><span>m:n Transaction via TransactionTag</span></li>
+    </ul>
+  </div>
+
+  <div class="ent g-spine">
+    <h4>Transaction <span class="role">the spine — every producer writes this shape</span></h4>
+    <ul style="columns:2">
+      <li><b>id</b>, type <span>(enum)</span></li>
+      <li>amount <span>(Long minor, ≥0)</span>, timestamp</li>
+      <li><i>accountId →Account</i> <span>(source)</span></li>
+      <li><i>toAccountId →Account?</i> <span>(transfer dest)</span></li>
+      <li><i>cardId →Card?</i></li>
+      <li><i>categoryId →Category?</i></li>
+      <li>merchant/payee, note</li>
+      <li>source <span>(provenance)</span>, externalRef? <span>(dedup hook)</span></li>
+      <li>createdAt, updatedAt</li>
+    </ul>
+  </div>
+
+  <div class="ent g-budget">
+    <h4>Budget <span class="role">spending cap OR saving goal</span></h4>
+    <ul>
+      <li><b>id</b>, name, kind <span>(SPENDING/SAVINGS)</span></li>
+      <li>scope <span>(ALL/CATEGORIES/MANUAL)</span>, side <span>(EXP/INC)</span></li>
+      <li>amount <span>(limit or target)</span></li>
+      <li>period <span>(MONTHLY/ROLLING/CUSTOM)</span></li>
+      <li>rollingMonths?, startDate?, endDate?</li>
+    </ul>
+  </div>
+
+  <div class="ent g-budget">
+    <h4>BudgetCategory <span class="role">join · scope=CATEGORIES</span></h4>
+    <ul>
+      <li><i>budgetId →Budget</i></li>
+      <li><i>categoryId →Category</i></li>
+    </ul>
+  </div>
+
+  <div class="ent g-budget">
+    <h4>TransactionBudgetTag <span class="role">join · scope=MANUAL + overrides</span></h4>
+    <ul>
+      <li><i>transactionId →Transaction</i></li>
+      <li><i>budgetId →Budget</i></li>
+      <li>included <span>(true=force-in / false=exclude)</span></li>
+    </ul>
+  </div>
+
+  <div class="ent g-meta">
+    <h4>Settings <span class="role">single row</span></h4>
+    <ul>
+      <li>currencyCode <span>(single-currency app)</span>, locale</li>
+      <li><span>theme prefs → theming module</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="section rel">
+  <span class="label">Relationships</span>
+  <ul style="list-style:none;padding:0">
+    <li><code>Account 1—* Card</code> &nbsp; <code>Account 1—* Transaction</code> (source) &nbsp; <code>Account 0..1—* Transaction</code> (transfer dest)</li>
+    <li><code>Card 0..1—* Transaction</code> &nbsp; <code>Category 0..1—* Category</code> (parent→child, 2 levels) &nbsp; <code>Category 0..1—* Transaction</code></li>
+    <li><code>Budget *—* Category</code> &nbsp; <code>Budget *—* Transaction</code> (include/exclude) &nbsp; <code>Tag *—* Transaction</code></li>
+  </ul>
+</div>
+
+<div class="section">
+  <span class="label">Foundation builds vs deferred</span>
+  <p style="margin:6px 0"><strong>Now:</strong> all entities + Room DAOs + repositories + manual CRUD (account, card, category, tag, transaction, budget definition). Schema complete so later slices need <em>no migrations</em>.<br>
+  <strong>Deferred:</strong> budget <em>math</em> (rolling windows, progress) → Layer 2c · parsers fill <code>source</code>/<code>externalRef</code> → Layer 1 · insights → Layer 3.</p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="looks-right" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content"><h3>Looks right</h3><p>Schema matches my mental model — proceed</p></div>
+  </div>
+  <div class="option" data-choice="tweak" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content"><h3>Needs changes</h3><p>Tell me what's missing / wrong in terminal</p></div>
+  </div>
+</div>

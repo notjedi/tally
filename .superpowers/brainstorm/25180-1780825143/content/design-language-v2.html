@@ -1,0 +1,77 @@
+<style>
+  .wrap { display:flex; gap:30px; align-items:flex-start; justify-content:center; flex-wrap:wrap; margin:18px 0; }
+  .phone { width:264px; height:556px; border-radius:32px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 30px #0007; font-family:system-ui,sans-serif; background:#fbfdf8; color:#1a1c1a; position:relative; }
+  .ph-status { height:24px; display:flex; justify-content:center; align-items:center; font-size:9px; color:#fff; }
+  /* expressive hero (from A) */
+  .hero { background:#15795f; color:#eafff6; padding:4px 18px 20px; border-radius:0 0 28px 28px; }
+  .hero .top { display:flex; justify-content:space-between; align-items:center; font-size:12px; opacity:.85; }
+  .hero .top .av { width:26px; height:26px; border-radius:50%; background:#eafff633; }
+  .hero .big { font-size:50px; font-weight:800; letter-spacing:-1.5px; line-height:1.05; margin:8px 0 2px; }
+  .hero .sub { font-size:12px; opacity:.85; }
+  .hero .bar { height:7px; border-radius:6px; background:#eafff630; margin-top:12px; overflow:hidden; }
+  .hero .bar i { display:block; height:100%; width:56%; background:#ffb454; }
+  /* standard M3 body (from B) */
+  .sec { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:#5a6b62; margin:16px 16px 6px; }
+  .accts { display:flex; gap:10px; padding:0 14px; overflow:auto; }
+  .acct { flex:none; background:#e3efe7; border-radius:16px; padding:10px 14px; min-width:96px; }
+  .acct .n { font-size:11px; opacity:.65; }
+  .acct .v { font-size:15px; font-weight:700; }
+  .tx .row { display:flex; align-items:center; gap:11px; padding:9px 16px; }
+  .tx .dot { width:32px; height:32px; border-radius:50%; flex:none; }
+  .tx .nm { flex:1; }
+  .tx .nm small { display:block; font-size:10px; opacity:.55; }
+  .tx .amt { font-weight:600; font-size:13px; }
+  .nav { margin-top:auto; display:flex; justify-content:space-around; padding:11px 0 13px; background:#eef3ee; font-size:10px; color:#5a6b62; }
+  .nav .on { color:#15795f; font-weight:700; }
+  .fab { position:absolute; right:16px; bottom:60px; width:56px; height:56px; border-radius:18px; background:#ffb454; color:#3a2600; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:300; box-shadow:0 4px 14px #0004; }
+  .legend { max-width:280px; font-size:13px; }
+  .legend li { margin:7px 0; }
+  .tagA { background:#15795f22; color:#15795f; padding:1px 7px; border-radius:20px; font-size:11px; font-weight:700; }
+  .tagB { background:#7eb6ff22; color:#3a86ff; padding:1px 7px; border-radius:20px; font-size:11px; font-weight:700; }
+</style>
+
+<h2>Hybrid — Material 3 Expressive</h2>
+<p class="subtitle">A's bold hero + B's familiar structure. This is the vibe?</p>
+
+<div class="wrap">
+  <div class="option" data-choice="hybrid-yes" onclick="toggleSelect(this)" style="border-radius:34px;padding:6px">
+    <div class="phone">
+      <div class="ph-status" style="background:#15795f">9:41</div>
+      <div class="hero">
+        <div class="top"><span>JUNE 2026</span><div class="av"></div></div>
+        <div class="big">₹48,250</div>
+        <div class="sub">left to spend · ₹62k of ₹110k</div>
+        <div class="bar"><i></i></div>
+      </div>
+
+      <div class="sec">Accounts</div>
+      <div class="accts">
+        <div class="acct"><div class="n">HDFC</div><div class="v">₹1.24L</div></div>
+        <div class="acct"><div class="n">Axis Card</div><div class="v" style="color:#b3261e">−₹8.0k</div></div>
+        <div class="acct"><div class="n">Cash</div><div class="v">₹3.1k</div></div>
+      </div>
+
+      <div class="sec">Recent</div>
+      <div class="tx">
+        <div class="row"><div class="dot" style="background:#ffb454"></div><div class="nm">Swiggy<small>Food · Axis Card</small></div><div class="amt" style="color:#b3261e">−₹420</div></div>
+        <div class="row"><div class="dot" style="background:#7bc67b"></div><div class="nm">Salary<small>Income · HDFC</small></div><div class="amt" style="color:#1f7a3d">+₹85,000</div></div>
+        <div class="row"><div class="dot" style="background:#7eb6ff"></div><div class="nm">Uber<small>Travel · HDFC</small></div><div class="amt" style="color:#b3261e">−₹190</div></div>
+      </div>
+
+      <div class="fab">+</div>
+      <div class="nav"><span class="on">● Home</span><span>Accounts</span><span>Budgets</span><span>Insights</span><span>More</span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="label">What comes from where</span>
+    <ul style="list-style:none;padding:0">
+      <li><span class="tagA">A</span> Expressive hero: giant balance, bold accent block, progress bar, accent FAB</li>
+      <li><span class="tagA">A</span> Playful accent color on focal points + category dots</li>
+      <li><span class="tagB">B</span> Tonal account cards (horizontal scroll)</li>
+      <li><span class="tagB">B</span> Leading-icon transaction list w/ category + account subtitle</li>
+      <li><span class="tagB">B</span> Bottom nav + standard add/edit forms (calm, familiar)</li>
+    </ul>
+    <p style="opacity:.7;font-size:12px;margin-top:10px">Expressive where it draws the eye (hero, FAB), restrained where you read/work (lists, forms). Both fully M3 — uses M3 <strong>Expressive</strong> type/shape/motion tokens.</p>
+  </div>
+</div>

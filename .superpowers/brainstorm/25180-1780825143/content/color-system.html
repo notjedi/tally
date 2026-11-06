@@ -1,0 +1,54 @@
+<style>
+  .modes { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 18px; }
+  .mode { padding:8px 16px; border-radius:30px; border:1px solid #4445; font-size:13px; }
+  .mode.on { background:#15795f; color:#fff; border-color:#15795f; font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin:10px 0; }
+  .sw { border-radius:14px; overflow:hidden; border:1px solid #3334; cursor:pointer; }
+  .sw .bars { display:flex; height:46px; }
+  .sw .bars i { flex:1; }
+  .sw .body { padding:9px 11px; background:#1a1a1a0a; }
+  .sw .body .nm { font-size:13px; font-weight:600; }
+  .sw .body .roles { font-size:10px; opacity:.55; }
+  .sw .surf { display:flex; gap:4px; margin-top:6px; }
+  .sw .surf b { width:18px; height:12px; border-radius:3px; display:block; }
+  .special { display:flex; gap:14px; flex-wrap:wrap; margin:14px 0; }
+  .sp { flex:1; min-width:180px; border-radius:14px; padding:14px; border:1px dashed #6668; }
+  .sp h4 { margin:0 0 4px; font-size:14px; }
+  .sp p { margin:0; font-size:12px; opacity:.7; }
+</style>
+
+<h2>Color system</h2>
+<p class="subtitle">M3 schemes generated from a seed color via Material Color Utilities (HCT tonal palettes). Three sources: dynamic, presets, custom — all produce full light/dark role sets.</p>
+
+<span class="label">Theme mode</span>
+<div class="modes">
+  <div class="mode">Light</div>
+  <div class="mode on">● System</div>
+  <div class="mode">Dark</div>
+  <div class="mode">AMOLED (true black)</div>
+</div>
+
+<span class="label">Built-in presets (seed → generated M3 roles)</span>
+<div class="grid">
+  <div class="sw"><div class="bars"><i style="background:#15795f"></i><i style="background:#4c6358"></i><i style="background:#3a656e"></i></div><div class="body"><div class="nm">Forest</div><div class="roles">primary·secondary·tertiary</div><div class="surf"><b style="background:#dcefe3"></b><b style="background:#bfe9cd"></b><b style="background:#9fd5b3"></b></div></div></div>
+  <div class="sw"><div class="bars"><i style="background:#2d6cdf"></i><i style="background:#535f70"></i><i style="background:#6b5778"></i></div><div class="body"><div class="nm">Ocean</div><div class="roles">primary·secondary·tertiary</div><div class="surf"><b style="background:#d9e2ff"></b><b style="background:#c3d2f0"></b><b style="background:#a8c0ee"></b></div></div></div>
+  <div class="sw"><div class="bars"><i style="background:#7a4ddb"></i><i style="background:#625b71"></i><i style="background:#7d5260"></i></div><div class="body"><div class="nm">Grape</div><div class="roles">primary·secondary·tertiary</div><div class="surf"><b style="background:#e9ddff"></b><b style="background:#d6c7f0"></b><b style="background:#c0a9ec"></b></div></div></div>
+  <div class="sw"><div class="bars"><i style="background:#d2691e"></i><i style="background:#75594a"></i><i style="background:#5f6135"></i></div><div class="body"><div class="nm">Sunset</div><div class="roles">primary·secondary·tertiary</div><div class="surf"><b style="background:#ffdcc2"></b><b style="background:#f5cba8"></b><b style="background:#eab488"></b></div></div></div>
+  <div class="sw"><div class="bars"><i style="background:#c2185b"></i><i style="background:#74565c"></i><i style="background:#7a5732"></i></div><div class="body"><div class="nm">Rose</div><div class="roles">primary·secondary·tertiary</div><div class="surf"><b style="background:#ffd9e2"></b><b style="background:#f4c2cf"></b><b style="background:#eaa6b8"></b></div></div></div>
+  <div class="sw"><div class="bars"><i style="background:#5b6370"></i><i style="background:#5e5f61"></i><i style="background:#5a6068"></i></div><div class="body"><div class="nm">Mono</div><div class="roles">neutral, low-chroma</div><div class="surf"><b style="background:#e2e2e6"></b><b style="background:#cdced2"></b><b style="background:#b5b7bb"></b></div></div></div>
+</div>
+
+<div class="special">
+  <div class="sp" style="border-color:#888">
+    <h4>🎨 Dynamic (Material You)</h4>
+    <p>Seed from wallpaper. Android 12+. Falls back to a preset on older devices.</p>
+    <div class="surf" style="display:flex;gap:4px;margin-top:8px"><b style="width:22px;height:14px;border-radius:3px;background:#8b5cf6"></b><b style="width:22px;height:14px;border-radius:3px;background:#ec4899"></b><b style="width:22px;height:14px;border-radius:3px;background:#f59e0b"></b><b style="width:22px;height:14px;border-radius:3px;background:#10b981"></b></div>
+  </div>
+  <div class="sp" style="border-color:#15795f">
+    <h4>+ Custom seed</h4>
+    <p>Pick any color → full M3 scheme generated. Save & name it. Unlimited custom themes.</p>
+    <div style="height:16px;border-radius:8px;margin-top:8px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:14px">Presets above are a proposed starting set — fully editable, and custom covers anything missing. Two open toggles waiting in the terminal ↓</p>

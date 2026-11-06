@@ -1,0 +1,84 @@
+<style>
+  .wrap { display:flex; gap:34px; align-items:flex-start; justify-content:center; flex-wrap:wrap; margin:14px 0; }
+  .ph { width:280px; height:600px; border-radius:38px; overflow:hidden; position:relative; box-shadow:0 10px 36px #0007;
+        font-family:"SF Pro Rounded","Nunito","Quicksand",system-ui,sans-serif; background:#fbf9ff; color:#1c1b22; display:flex; flex-direction:column; }
+  .sb { height:22px; }
+  .hero { margin:12px; border-radius:32px; padding:20px; color:#fff; background:linear-gradient(145deg,#7a4ddb,#9a6cf0); box-shadow:0 8px 22px #7a4ddb55; }
+  .hero .r1 { display:flex; justify-content:space-between; align-items:center; font-size:11px; letter-spacing:1.5px; opacity:.9; font-weight:800; }
+  .hero .av { width:30px; height:30px; border-radius:50%; background:#ffffff33; }
+  .hero .big { font-size:54px; font-weight:800; letter-spacing:-2px; margin:10px 0 2px; }
+  .hero .sub { font-size:12.5px; opacity:.92; font-weight:600; }
+  .hero .bar { height:8px; border-radius:8px; background:#ffffff30; margin-top:14px; overflow:hidden; }
+  .hero .bar i { display:block; height:100%; width:41%; background:#ffe08a; border-radius:8px; }
+  .lbl { font-size:11px; font-weight:800; letter-spacing:1px; color:#7a6f86; margin:12px 16px 8px; text-transform:uppercase; }
+  .acct-row { display:flex; gap:10px; padding:0 14px; overflow:auto; }
+  .acct { flex:none; min-width:106px; border-radius:24px; padding:12px 14px; background:#efe7fb; }
+  .acct .d { width:22px; height:22px; border-radius:9px; margin-bottom:8px; }
+  .acct .n { font-size:11px; color:#6b6378; font-weight:700; }
+  .acct .v { font-size:16px; font-weight:800; letter-spacing:-.5px; }
+  .tx { display:flex; align-items:center; gap:12px; padding:8px 16px; }
+  .tx .c { width:40px; height:40px; border-radius:15px; flex:none; }
+  .tx .nm { flex:1; font-weight:800; font-size:14px; }
+  .tx .nm small { display:block; font-weight:600; font-size:11px; color:#8a8194; }
+  .tx .amt { font-weight:800; font-size:14px; }
+
+  /* FAB menu expanded (MD3E) */
+  .fabmenu { position:absolute; right:16px; bottom:78px; display:flex; flex-direction:column; align-items:flex-end; gap:9px; }
+  .mini { display:flex; align-items:center; gap:9px; }
+  .mini span { background:#1c1b22; color:#fff; font-size:11px; font-weight:700; padding:5px 10px; border-radius:10px; opacity:.85; }
+  .mini b { width:42px; height:42px; border-radius:15px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; box-shadow:0 4px 12px #0003; }
+  .fab { width:60px; height:60px; border-radius:50%; background:#7a4ddb; color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 6px 18px #7a4ddb66; }
+
+  /* expressive nav bar (MD3E): pill active indicator, big icons */
+  .nav { margin-top:auto; display:flex; justify-content:space-around; align-items:center; padding:10px 6px 14px; background:#f3eefc; }
+  .nav .it { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; font-weight:700; color:#8a8194; }
+  .nav .ic { width:56px; height:32px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:17px; }
+  .nav .it.on .ic { background:#7a4ddb; color:#fff; }
+  .nav .it.on { color:#7a4ddb; }
+</style>
+
+<h2>Refined — Material 3 Expressive touches</h2>
+<p class="subtitle">FAB-menu (＋ → Expense/Income/Transfer), expressive nav bar (pill active indicator + big icons), rounder shape scale, emphasized rounded type. Same bold hero. Lock it?</p>
+
+<div class="wrap">
+  <div>
+    <div class="ph">
+      <div class="sb"></div>
+      <div class="hero">
+        <div class="r1"><span>JUNE 2026</span><div class="av"></div></div>
+        <div class="big">₹45,600</div>
+        <div class="sub">left to spend · 41% of ₹1.1L</div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="lbl">Accounts</div>
+      <div class="acct-row">
+        <div class="acct"><div class="d" style="background:#3a86ff"></div><div class="n">HDFC</div><div class="v">₹32,000</div></div>
+        <div class="acct"><div class="d" style="background:#22b07d"></div><div class="n">Cash</div><div class="v">₹13,600</div></div>
+        <div class="acct" style="background:#fde8ef"><div class="d" style="background:#e0457b"></div><div class="n">Axis Card</div><div class="v" style="color:#c2185b">−₹8k</div></div>
+      </div>
+      <div class="lbl">Recent</div>
+      <div class="tx"><div class="c" style="background:#ff8c42"></div><div class="nm">Swiggy<small>Food · Dining</small></div><div class="amt" style="color:#c2185b">−₹450</div></div>
+      <div class="tx"><div class="c" style="background:#22b07d"></div><div class="nm">Salary<small>Income</small></div><div class="amt" style="color:#1f9d57">+₹50,000</div></div>
+
+      <div class="fabmenu">
+        <div class="mini"><span>Income</span><b style="background:#22b07d">+</b></div>
+        <div class="mini"><span>Transfer</span><b style="background:#3a86ff">⇄</b></div>
+        <div class="mini"><span>Expense</span><b style="background:#ff8c42">−</b></div>
+        <div class="fab">×</div>
+      </div>
+
+      <div class="nav">
+        <div class="it on"><div class="ic">⌂</div>Home</div>
+        <div class="it"><div class="ic">▤</div>Accounts</div>
+        <div class="it"><div class="ic">◎</div>Budgets</div>
+        <div class="it"><div class="ic">≡</div>More</div>
+      </div>
+    </div>
+    <p style="text-align:center;font-weight:800;margin:10px 0 0">Home — refined</p>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="lock" onclick="toggleSelect(this)"><div class="letter">A</div><div class="content"><h3>Lock it — write the re-skin plan</h3><p>Adopt this MD3E direction everywhere</p></div></div>
+  <div class="option" data-choice="tweak" onclick="toggleSelect(this)"><div class="letter">B</div><div class="content"><h3>Tweak first</h3><p>Tell me what to change</p></div></div>
+</div>

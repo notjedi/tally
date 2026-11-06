@@ -1,0 +1,70 @@
+<style>
+  .wrap { display:flex; gap:30px; align-items:flex-start; justify-content:center; flex-wrap:wrap; margin:18px 0; }
+  .phone { width:264px; height:556px; border-radius:32px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 30px #0007; font-family:system-ui,sans-serif; background:#fbfdf8; color:#1a1c1a; }
+  .appbar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; font-size:15px; font-weight:600; }
+  .appbar .ic { font-size:18px; opacity:.7; }
+  .seg { display:flex; margin:2px 16px 0; background:#e3efe7; border-radius:30px; padding:3px; }
+  .seg span { flex:1; text-align:center; padding:7px; font-size:12px; border-radius:30px; color:#3a4a42; }
+  .seg span.on { background:#15795f; color:#fff; font-weight:700; }
+  .amount { text-align:center; padding:14px 0 6px; }
+  .amount .cur { font-size:18px; opacity:.5; vertical-align:super; }
+  .amount .n { font-size:50px; font-weight:800; letter-spacing:-1px; }
+  .amount .cursor { color:#15795f; }
+  .fields { padding:2px 12px; }
+  .f { display:flex; align-items:center; gap:10px; padding:9px 6px; border-bottom:1px solid #0000000d; font-size:13px; }
+  .f .k { opacity:.5; width:64px; font-size:11px; text-transform:uppercase; letter-spacing:.4px; }
+  .f .v { flex:1; font-weight:500; display:flex; align-items:center; gap:6px; }
+  .f .dot { width:18px; height:18px; border-radius:50%; }
+  .chips { display:flex; gap:8px; padding:8px 12px; }
+  .chips .c { font-size:11px; padding:5px 11px; border:1px solid #6669; border-radius:20px; opacity:.8; }
+  .pad { margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#0000000a; }
+  .pad b { background:#fbfdf8; text-align:center; padding:15px 0; font-size:20px; font-weight:600; }
+  .pad .save { grid-column:1/-1; background:#ffb454; color:#3a2600; font-size:16px; font-weight:800; padding:16px; }
+  .legend { max-width:280px; font-size:13px; }
+  .legend li { margin:8px 0; }
+  .tag { padding:1px 7px; border-radius:20px; font-size:11px; font-weight:700; background:#15795f22; color:#15795f; }
+</style>
+
+<h2>Add / edit transaction</h2>
+<p class="subtitle">Amount-first (buckwheat), custom keypad, details as compact rows. Every field maps to a data-model column.</p>
+
+<div class="wrap">
+  <div class="option" data-choice="addtxn-ok" onclick="toggleSelect(this)" style="border-radius:34px;padding:6px">
+    <div class="phone">
+      <div class="appbar"><span class="ic">✕</span><span>New transaction</span><span class="ic">⋯</span></div>
+      <div class="seg"><span class="on">Expense</span><span>Income</span><span>Transfer</span></div>
+      <div class="amount"><span class="cur">₹</span><span class="n">420<span class="cursor">|</span></span></div>
+
+      <div class="fields">
+        <div class="f"><span class="k">Account</span><span class="v"><span class="dot" style="background:#7eb6ff"></span>HDFC · Axis Card ▾</span></div>
+        <div class="f"><span class="k">Category</span><span class="v"><span class="dot" style="background:#ffb454"></span>Food › Swiggy ▾</span></div>
+        <div class="f"><span class="k">When</span><span class="v">Today · 7:30 PM ▾</span></div>
+        <div class="f"><span class="k">Note</span><span class="v" style="opacity:.45">dinner…</span></div>
+      </div>
+      <div class="chips"><span class="c">+ Tag</span><span class="c">+ Budget / goal</span></div>
+
+      <div class="pad">
+        <b>1</b><b>2</b><b>3</b>
+        <b>4</b><b>5</b><b>6</b>
+        <b>7</b><b>8</b><b>9</b>
+        <b>.</b><b>0</b><b>⌫</b>
+        <b class="save">Save</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="label">Field → column</span>
+    <ul style="list-style:none;padding:0">
+      <li><span class="tag">type</span> segmented Expense / Income / Transfer. Transfer swaps "Account" for From → To.</li>
+      <li><span class="tag">amount</span> big number, custom keypad → stored Long minor units</li>
+      <li><span class="tag">accountId + cardId</span> one picker row (account, optional card)</li>
+      <li><span class="tag">categoryId</span> category › subcategory picker (hidden for Transfer)</li>
+      <li><span class="tag">timestamp</span> defaults now, editable</li>
+      <li><span class="tag">note · tags</span> optional</li>
+      <li><span class="tag">budget tag</span> "+ Budget/goal" → MANUAL-scope assignment (TransactionBudgetTag)</li>
+      <li><span class="tag">source</span> = MANUAL here; parsers set SMS/PDF/UPI later but reuse this exact editor for review/fix</li>
+    </ul>
+    <p style="opacity:.7;font-size:12px;margin-top:10px">Same editor screen edits a parsed transaction → keeps one code path. Other CRUD (account, category, budget forms) follow standard M3 form patterns — no mock needed.</p>
+  </div>
+</div>
