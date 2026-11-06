@@ -1,0 +1,8 @@
+<resources>
+    <color name="tally_paper">#F4F1EA</color>
+    <color name="tally_lime">#D4F25A</color>
+
+    <style name="Theme.Tally" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/tally_paper</item>
+    </style>
+</resources>

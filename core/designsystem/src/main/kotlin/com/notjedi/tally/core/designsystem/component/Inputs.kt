@@ -1,0 +1,249 @@
+package com.notjedi.tally.core.designsystem.component
+
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import com.notjedi.tally.core.designsystem.icon.TallyIcons
+import com.notjedi.tally.core.designsystem.theme.TallyShapes
+import com.notjedi.tally.core.designsystem.theme.TallyTheme
+
+enum class SegmentedStyle {
+    /** Selected segment is a white raised card (method picker, Plan tabs). */
+    Raised,
+
+    /** Selected segment is ink (Expense / Income / Transfer, Your share / Gross). */
+    Inverse,
+}
+
+/** Segmented control. [fill] stretches segments equally across the width. */
+@Composable
+fun SegmentedControl(
+    options: List<String>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    style: SegmentedStyle = SegmentedStyle.Raised,
+    fill: Boolean = true,
+) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    Row(
+        modifier = modifier
+            .clip(TallyShapes.Control)
+            .background(c.border.copy(alpha = 0.7f))
+            .padding(if (fill) 4.dp else 3.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (fill) 4.dp else 2.dp),
+    ) {
+        options.forEachIndexed { i, label ->
+            val selected = i == selectedIndex
+            val bg = when {
+                !selected -> Color.Transparent
+                style == SegmentedStyle.Raised -> c.surface
+                else -> c.inverseSurface
+            }
+            val fg = when {
+                !selected -> c.contentSecondary
+                style == SegmentedStyle.Raised -> c.content
+                else -> c.onInverseSurface
+            }
+            Box(
+                modifier = Modifier
+                    .then(if (fill) Modifier.weight(1f) else Modifier)
+                    .then(if (selected && style == SegmentedStyle.Raised) Modifier.shadow(2.dp, TallyShapes.ControlInner) else Modifier)
+                    .clip(TallyShapes.ControlInner)
+                    .background(bg)
+                    .clickable { onSelect(i) }
+                    .padding(horizontal = if (fill) 0.dp else 13.dp, vertical = if (fill) 10.dp else 9.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(label, style = if (selected) t.labelSmall else t.captionStrong.copy(fontSize = t.labelSmall.fontSize), color = fg)
+            }
+        }
+    }
+}
+
+/** Filter chip with an optional count badge. */
+@Composable
+fun TallyFilterChip(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    count: Int? = null,
+    countContainer: Color = TallyTheme.colors.splitContainer,
+    countContent: Color = TallyTheme.colors.splitStrong,
+    icon: ImageVector? = null,
+) {
+    val c = TallyTheme.colors
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(if (selected) c.inverseSurface else c.surface)
+            .then(if (selected) Modifier else Modifier.border(1.dp, c.border, CircleShape))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val fg = if (selected) c.onInverseSurface else c.content
+        if (icon != null) Icon(icon, null, Modifier.size(14.dp), tint = if (selected) c.accent else fg)
+        Text(text, style = TallyTheme.typography.captionStrong.copy(fontSize = TallyTheme.typography.labelSmall.fontSize), color = fg)
+        if (count != null) {
+            TallyPill(count.toString(), countContainer, countContent, padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 1.dp))
+        }
+    }
+}
+
+/** Pill switch. Ink when on (lilac inside split surfaces). */
+@Composable
+fun TallySwitch(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    checkedColor: Color = TallyTheme.colors.content,
+) {
+    val c = TallyTheme.colors
+    val knob by animateDpAsState(if (checked) 21.dp else 3.dp, label = "knob")
+    Box(
+        modifier = modifier
+            .size(width = 44.dp, height = 26.dp)
+            .clip(CircleShape)
+            .background(if (checked) checkedColor else c.border)
+            .clickable { onCheckedChange(!checked) },
+    ) {
+        Box(
+            Modifier
+                .offset(x = knob, y = 3.dp)
+                .size(20.dp)
+                .clip(CircleShape)
+                .background(if (checked) c.background else c.surface),
+        )
+    }
+}
+
+/** Search field: "Search merchant, note or ₹ amount". */
+@Composable
+fun TallySearchField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    onMic: (() -> Unit)? = null,
+) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(TallyShapes.Field)
+            .background(c.surface)
+            .border(1.dp, c.border, TallyShapes.Field)
+            .padding(horizontal = 14.dp, vertical = 13.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(TallyIcons.Search, null, Modifier.size(18.dp), tint = c.contentTertiary)
+        Box(Modifier.weight(1f)) {
+            if (value.isEmpty()) Text(placeholder, style = t.bodySmall.copy(fontSize = t.body.fontSize), color = c.contentTertiary)
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                singleLine = true,
+                textStyle = t.body.copy(color = c.content),
+                cursorBrush = SolidColor(c.content),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (onMic != null) {
+            Icon(TallyIcons.Mic, "Voice search", Modifier.size(18.dp).clickable(onClick = onMic), tint = c.contentTertiary)
+        }
+    }
+}
+
+sealed interface KeypadKey {
+    data class Digit(val value: Char) : KeypadKey
+    data class Operator(val symbol: Char) : KeypadKey
+    data object Delete : KeypadKey
+    data object Done : KeypadKey
+}
+
+private val KeypadRows: List<List<KeypadKey>> = listOf(
+    listOf(KeypadKey.Digit('1'), KeypadKey.Digit('2'), KeypadKey.Digit('3'), KeypadKey.Operator('+')),
+    listOf(KeypadKey.Digit('4'), KeypadKey.Digit('5'), KeypadKey.Digit('6'), KeypadKey.Operator('−')),
+    listOf(KeypadKey.Digit('7'), KeypadKey.Digit('8'), KeypadKey.Digit('9'), KeypadKey.Operator('×')),
+    listOf(KeypadKey.Digit('.'), KeypadKey.Digit('0'), KeypadKey.Delete, KeypadKey.Done),
+)
+
+/** Calculator keypad from "Add transaction". */
+@Composable
+fun TallyKeypad(onKey: (KeypadKey) -> Unit, modifier: Modifier = Modifier) {
+    val c = TallyTheme.colors
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        KeypadRows.forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { key ->
+                    val bg = when (key) {
+                        KeypadKey.Done -> c.accent
+                        is KeypadKey.Operator -> c.border
+                        else -> c.surface
+                    }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(60.dp)
+                            .then(if (key is KeypadKey.Digit || key == KeypadKey.Delete) Modifier.shadow(1.dp, TallyShapes.Key) else Modifier)
+                            .clip(TallyShapes.Key)
+                            .background(bg)
+                            .clickable { onKey(key) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        when (key) {
+                            is KeypadKey.Digit -> Text(key.value.toString(), style = TallyTheme.typography.key, color = c.content)
+                            is KeypadKey.Operator -> Text(key.symbol.toString(), style = TallyTheme.typography.key, color = c.contentSecondary)
+                            KeypadKey.Delete -> Icon(TallyIcons.Backspace, "Delete", Modifier.size(22.dp), tint = c.content)
+                            KeypadKey.Done -> Icon(TallyIcons.Check, "Done", Modifier.size(26.dp), tint = c.onAccent)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Text-cursor bar shown after the entered amount. */
+@Composable
+fun AmountCaret(modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .width(3.dp)
+            .height(52.dp)
+            .clip(RoundedCornerShape(2.dp))
+            .background(TallyTheme.colors.accent),
+    )
+}
