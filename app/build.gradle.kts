@@ -33,6 +33,7 @@ dependencies {
     implementation(project(":feature:transaction"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:counterparty"))
+    implementation(project(":feature:splits"))
     implementation(project(":core:contacts"))
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.hilt.work)

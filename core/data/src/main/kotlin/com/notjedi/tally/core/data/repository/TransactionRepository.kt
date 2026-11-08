@@ -257,6 +257,7 @@ class DefaultTransactionRepository @Inject constructor(
         search = search.trim().ifEmpty { null },
         searchAmountMinor = amountRange(search, fractionDigits),
         onlySplits = onlySplits,
+        groupId = groupId,
     )
 
     private fun amountRange(text: String, digits: Int): LongRange? {

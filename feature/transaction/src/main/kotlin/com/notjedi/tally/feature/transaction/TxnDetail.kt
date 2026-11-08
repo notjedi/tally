@@ -1,6 +1,23 @@
 package com.notjedi.tally.feature.transaction
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import com.notjedi.tally.core.data.split.SplitRepository
+import com.notjedi.tally.core.designsystem.component.MeterSegment
+import com.notjedi.tally.core.designsystem.component.SegmentedMeter
+import com.notjedi.tally.core.designsystem.component.SplitPill
+import com.notjedi.tally.core.designsystem.component.TallyButton
+import com.notjedi.tally.core.designsystem.component.TallyButtonStyle
+import com.notjedi.tally.core.designsystem.component.TallyPill
+import com.notjedi.tally.core.designsystem.theme.TallyShapes
+import com.notjedi.tally.core.model.ledger.TransferDirection
+import com.notjedi.tally.core.model.split.SplitDetail
+import com.notjedi.tally.core.ui.LocalMoneyFormatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,19 +76,25 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import javax.inject.Inject
 
-data class TxnDetailUiState(val loading: Boolean = true, val item: TransactionItem? = null, val deleted: Boolean = false)
+data class TxnDetailUiState(
+    val loading: Boolean = true,
+    val item: TransactionItem? = null,
+    val deleted: Boolean = false,
+    val split: SplitDetail? = null,
+)
 
 @HiltViewModel
 class TxnDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val transactions: TransactionRepository,
     private val undo: UndoCenter,
+    splits: SplitRepository,
 ) : ViewModel() {
     private val id = TxnId(savedStateHandle.toRoute<TxnDetailRoute>().id)
     private val deleted = MutableStateFlow(false)
 
-    val state: StateFlow<TxnDetailUiState> = combine(transactions.observe(id), deleted) { item, gone ->
-        TxnDetailUiState(loading = false, item = item, deleted = gone)
+    val state: StateFlow<TxnDetailUiState> = combine(transactions.observe(id), deleted, splits.observe(id)) { item, gone, split ->
+        TxnDetailUiState(loading = false, item = item, deleted = gone, split = split)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TxnDetailUiState())
 
     fun delete() = viewModelScope.launch {
@@ -97,6 +120,8 @@ fun TxnDetailScreen(
     onDelete: () -> Unit,
     onDuplicate: () -> Unit,
     onOpenCounterparty: (String) -> Unit = {},
+    onSplit: () -> Unit = {},
+    onSettle: (personId: String) -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -131,12 +156,20 @@ fun TxnDetailScreen(
                 TransactionType.EXPENSE -> AmountText(-txn.amount, t.amountLarge)
                 TransactionType.INCOME -> AmountText(txn.amount, t.amountLarge, color = c.income, sign = SignStyle.Always)
                 TransactionType.TRANSFER -> AmountText(txn.amount, t.amountLarge, sign = SignStyle.Never)
+                TransactionType.SETTLEMENT -> AmountText(
+                    if (txn.direction == TransferDirection.IN) txn.amount else -txn.amount, t.amountLarge, color = c.splitStrong, sign = SignStyle.Always,
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 item.category?.let { MetaPill(it.name, icon = TallyIcons.Tag) }
                 item.accountName?.let { MetaPill(it, icon = TallyIcons.Bank) }
                 if (txn.excludeFromReports) MetaPill("Excluded", icon = TallyIcons.EyeOff)
             }
+        }
+
+        state.split?.let { SplitSection(it, onSplit, onSettle) }
+        if (state.split == null && txn.type == TransactionType.EXPENSE) {
+            TallyButton("Split this expense", onSplit, style = TallyButtonStyle.Secondary, icon = TallyIcons.Split, modifier = Modifier.fillMaxWidth())
         }
 
         TallyCard {
@@ -157,5 +190,81 @@ fun TxnDetailScreen(
             TallyDivider()
             SettingsRow("Source", value = "Added manually", icon = TallyIcons.Sms)
         }
+    }
+}
+
+/** Mockup 04: real cost banner + who owes what on this bill. */
+@Composable
+private fun SplitSection(split: SplitDetail, onEdit: () -> Unit, onSettle: (String) -> Unit) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    val fmt = LocalMoneyFormatter.current
+    Row(
+        Modifier.fillMaxWidth().background(c.inverseSurface, TallyShapes.Control).padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("Your real cost", style = t.caption, color = c.onInverseSurface.copy(alpha = 0.6f))
+            AmountText(split.myShare, t.amountMedium, color = c.accentOnInverse)
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text("Only this counts toward", style = t.caption, color = c.onInverseSurface.copy(alpha = 0.6f))
+            Text("your spending", style = t.labelSmall, color = c.onInverseSurface)
+        }
+    }
+    TallyCard(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SplitPill("Split · ${split.shares.size} ways")
+            Text(split.method.name.lowercase().replaceFirstChar { it.uppercase() }, style = t.caption, color = c.contentTertiary)
+            Spacer(Modifier.weight(1f))
+            Text(
+                if (split.paidByMe) "${fmt.format(split.relevantSettled)} of ${fmt.format(split.relevantTotal)} back"
+                else "Paid by ${split.paidBy.name}",
+                style = t.labelSmall,
+                color = c.content,
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        val relevant = split.relevant.filter { it.amount.isPositive }
+        if (relevant.isNotEmpty()) {
+            SegmentedMeter(relevant.map { MeterSegment(it.amount.minor.toFloat(), if (it.isSettled) c.income else c.warning) })
+        }
+        split.shares.forEach { share ->
+            val isMe = share.person.id == split.selfId
+            val tracked = share in split.relevant
+            TallyDivider()
+            Row(Modifier.fillMaxWidth().padding(vertical = 11.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                CounterpartyAvatar(share.person.name, share.person.kind, share.person.tone, share.person.photoPath, size = 38.dp)
+                Column(Modifier.weight(1f)) {
+                    Text("${if (isMe) "You" else share.person.name}  ·  ${fmt.format(share.amount)}", style = t.bodyStrong, color = c.content)
+                    Text(
+                        when {
+                            isMe && split.paidByMe -> "Your share"
+                            !tracked -> "Between them"
+                            share.isSettled -> "Settled"
+                            share.settled.isPositive -> "${fmt.format(share.settled)} paid so far"
+                            isMe -> "You owe ${split.paidBy.name}"
+                            else -> "Owes you"
+                        },
+                        style = t.caption,
+                        color = if (tracked && !share.isSettled) c.splitStrong else c.contentTertiary,
+                    )
+                }
+                when {
+                    !tracked -> Unit
+                    share.isSettled -> TallyPill("Settled", Tone.Mint, icon = TallyIcons.Check)
+                    else -> {
+                        val who = if (isMe) split.paidBy.id.value else share.person.id.value
+                        Box(Modifier.clip(CircleShape).clickable { onSettle(who) }) {
+                            TallyPill("${fmt.format(share.outstanding)} · Settle", c.inverseSurface, c.accentOnInverse, padding = PaddingValues(horizontal = 10.dp, vertical = 5.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        TallyButton("Edit split", onEdit, style = TallyButtonStyle.Secondary, icon = TallyIcons.Split, modifier = Modifier.weight(1f))
+        split.group?.let { g -> MetaPill(g.name, icon = TallyIcons.Users) }
     }
 }

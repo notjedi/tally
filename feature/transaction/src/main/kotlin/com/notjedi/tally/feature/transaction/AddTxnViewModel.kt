@@ -59,6 +59,8 @@ data class AddTxnUiState(
     val date: LocalDate = LocalDate.MIN,
     val time: LocalTime = LocalTime.MIDNIGHT,
     val excludeFromReports: Boolean = false,
+    /** Open the split editor right after saving. */
+    val splitAfterSave: Boolean = false,
     val errors: List<DraftError> = emptyList(),
     val saving: Boolean = false,
     /** Set once saved; the screen navigates back when it sees this. */
@@ -87,6 +89,7 @@ sealed interface AddTxnAction {
     data class SetDate(val date: LocalDate) : AddTxnAction
     data class SetTime(val time: LocalTime) : AddTxnAction
     data class SetExclude(val exclude: Boolean) : AddTxnAction
+    data class SetSplit(val split: Boolean) : AddTxnAction
     data object Save : AddTxnAction
 }
 
@@ -102,6 +105,7 @@ private data class Form(
     val date: LocalDate = LocalDate.MIN,
     val time: LocalTime = LocalTime.MIDNIGHT,
     val exclude: Boolean = false,
+    val split: Boolean = false,
     val errors: List<DraftError> = emptyList(),
     val saving: Boolean = false,
     val savedId: TxnId? = null,
@@ -155,6 +159,7 @@ class AddTxnViewModel @Inject constructor(
             date = f.date,
             time = f.time,
             excludeFromReports = f.exclude,
+            splitAfterSave = f.split && f.type == TransactionType.EXPENSE,
             errors = f.errors,
             saving = f.saving,
             savedId = f.savedId,
@@ -235,6 +240,7 @@ class AddTxnViewModel @Inject constructor(
             is AddTxnAction.SetDate -> form.update { it.copy(date = action.date) }
             is AddTxnAction.SetTime -> form.update { it.copy(time = action.time) }
             is AddTxnAction.SetExclude -> form.update { it.copy(exclude = action.exclude) }
+            is AddTxnAction.SetSplit -> form.update { it.copy(split = action.split) }
             AddTxnAction.Save -> save()
         }
     }

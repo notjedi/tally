@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -28,6 +29,8 @@ import com.notjedi.tally.core.data.format.MoneyStyle
 import com.notjedi.tally.core.data.format.SignStyle
 import com.notjedi.tally.core.data.repository.SettingsRepository
 import com.notjedi.tally.core.data.repository.TransactionRepository
+import com.notjedi.tally.core.data.split.SplitRepository
+import com.notjedi.tally.core.model.split.NetBalance
 import com.notjedi.tally.core.designsystem.component.DayBar
 import com.notjedi.tally.core.designsystem.component.EmptyState
 import com.notjedi.tally.core.designsystem.component.SectionHeader
@@ -73,6 +76,7 @@ data class HomeUiState(
     val summary: MonthSummary? = null,
     val today: LocalDate = LocalDate.MIN,
     val recent: List<TransactionItem> = emptyList(),
+    val net: NetBalance? = null,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -80,6 +84,7 @@ data class HomeUiState(
 class HomeViewModel @Inject constructor(
     transactions: TransactionRepository,
     settings: SettingsRepository,
+    splits: SplitRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -89,7 +94,8 @@ class HomeViewModel @Inject constructor(
         settings.settings,
         period.flatMapLatest { transactions.summary(it) },
         transactions.recent(5),
-    ) { s, summary, recent ->
+        splits.net(),
+    ) { s, summary, recent, net ->
         HomeUiState(
             loading = false,
             greeting = greeting(LocalTime.now(clock)),
@@ -97,6 +103,7 @@ class HomeViewModel @Inject constructor(
             summary = summary,
             today = LocalDate.now(clock),
             recent = recent,
+            net = net,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
@@ -136,7 +143,7 @@ fun HomeScreen(state: HomeUiState, onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit
             TallyIconButton(TallyIcons.Settings, "Settings", onSettings)
         }
 
-        state.summary?.let { HeroCard(it, state.today) }
+        state.summary?.let { HeroCard(it, state.today, state.net) }
 
         if (state.recent.isEmpty() && !state.loading) {
             EmptyState(
@@ -159,7 +166,7 @@ fun HomeScreen(state: HomeUiState, onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit
 
 /** Ink hero from mockup 01: month spend, day bars, Income · Spent · Net. */
 @Composable
-private fun HeroCard(s: MonthSummary, today: LocalDate) {
+private fun HeroCard(s: MonthSummary, today: LocalDate, net: NetBalance?) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     val fmt = LocalMoneyFormatter.current
@@ -178,15 +185,21 @@ private fun HeroCard(s: MonthSummary, today: LocalDate) {
         s.projectedSpend(today)?.let { p ->
             Text("On pace for ${fmt.format(p, MoneyStyle.Compact)} this month", style = t.caption, color = on.copy(alpha = 0.7f))
         }
-        TallyBarChart(shownDays.map { DayBar(it.spent.minor.toFloat()) }, daysInPeriod = s.period.days)
+        TallyBarChart(shownDays.map { DayBar(it.spent.minor.toFloat(), it.fronted.minor.toFloat()) }, daysInPeriod = s.period.days)
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Legend(on, "Your share")
+            if (s.fronted.isPositive) Legend(c.split, "Fronted for friends")
             Spacer(Modifier.weight(1f))
             Text("Today", style = t.captionStrong, color = c.accentOnInverse)
         }
         androidx.compose.material3.HorizontalDivider(thickness = 1.dp, color = on.copy(alpha = 0.12f))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Stat("Income", s.income, c.onInverseSurface, Modifier.weight(1f))
-            Stat("Spent", s.spent, c.onInverseSurface, Modifier.weight(1f))
+            if (net != null && (net.owedToYou.isPositive || net.youOwe.isPositive)) {
+                Stat("Owed to you", net.owedToYou, c.split, Modifier.weight(1f))
+            } else {
+                Stat("Spent", s.spent, c.onInverseSurface, Modifier.weight(1f))
+            }
             Stat("Net", s.net, c.accentOnInverse, Modifier.weight(1f), signed = true)
         }
     }
@@ -201,3 +214,10 @@ private fun Stat(label: String, value: Money, color: androidx.compose.ui.graphic
     }
 }
 
+@Composable
+private fun Legend(color: androidx.compose.ui.graphics.Color, label: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.foundation.layout.Box(Modifier.size(8.dp).background(color, androidx.compose.foundation.shape.CircleShape))
+        Text(label, style = TallyTheme.typography.caption, color = TallyTheme.colors.onInverseSurface.copy(alpha = 0.7f))
+    }
+}
