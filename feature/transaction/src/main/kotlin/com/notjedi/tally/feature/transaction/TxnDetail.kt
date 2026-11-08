@@ -96,6 +96,7 @@ fun TxnDetailScreen(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onDuplicate: () -> Unit,
+    onOpenCounterparty: (String) -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -145,7 +146,7 @@ fun TxnDetailScreen(
                 SettingsRow("To", value = item.otherAccountName ?: "Unmatched", icon = TallyIcons.Incoming)
                 TallyDivider()
             } else if (cp != null) {
-                SettingsRow(if (txn.type == TransactionType.INCOME) "From" else "Paid to", value = cp.name, icon = if (cp.kind == CounterpartyKind.PERSON) TallyIcons.Person else TallyIcons.Store)
+                SettingsRow(if (txn.type == TransactionType.INCOME) "From" else "Paid to", value = cp.name, icon = if (cp.kind == CounterpartyKind.PERSON) TallyIcons.Person else TallyIcons.Store, onClick = { onOpenCounterparty(cp.id.value) })
                 TallyDivider()
             }
             SettingsRow("When", value = txn.occurredAt.atZone(ZoneId.systemDefault()).format(whenFormat), icon = TallyIcons.Calendar)

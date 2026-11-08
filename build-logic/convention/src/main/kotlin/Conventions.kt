@@ -27,6 +27,8 @@ private const val TARGET_SDK = 36
 /** Roborazzi screenshot switches: -Proborazzi.record=true / -Proborazzi.compare=true. */
 private fun Project.configureUnitTests() {
     tasks.withType<Test>().configureEach {
+        // Some modules (e.g. core:contacts) have no unit tests yet.
+        failOnNoDiscoveredTests.set(false)
         listOf("roborazzi.record", "roborazzi.compare").forEach { key ->
             providers.gradleProperty(key).orNull?.let { systemProperty(key.replace("roborazzi.", "roborazzi.test."), it) }
         }

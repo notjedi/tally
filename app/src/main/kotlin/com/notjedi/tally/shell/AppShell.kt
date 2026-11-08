@@ -2,11 +2,9 @@ package com.notjedi.tally.shell
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -32,18 +30,19 @@ import com.notjedi.tally.core.data.repository.TransactionRepository
 import com.notjedi.tally.core.data.repository.UndoCenter
 import com.notjedi.tally.core.data.usecase.SeedDefaults
 import com.notjedi.tally.core.designsystem.component.DefaultNavItems
-import com.notjedi.tally.core.designsystem.component.SettingsRow
 import com.notjedi.tally.core.designsystem.component.TallyBottomBar
-import com.notjedi.tally.core.designsystem.component.TallyCard
 import com.notjedi.tally.core.designsystem.component.TallySnackbarHost
-import com.notjedi.tally.core.designsystem.component.TallyTopBar
-import com.notjedi.tally.core.designsystem.icon.TallyIcons
 import com.notjedi.tally.core.designsystem.theme.TallyTheme
 import com.notjedi.tally.core.model.settings.UiPrefs
 import com.notjedi.tally.core.ui.ComingSoonScreen
 import com.notjedi.tally.feature.activity.ActivityRoute
 import com.notjedi.tally.feature.activity.activityScreen
+import com.notjedi.tally.feature.counterparty.CounterpartyDetailRoute
+import com.notjedi.tally.feature.counterparty.CounterpartyListRoute
+import com.notjedi.tally.feature.counterparty.counterpartyScreens
 import com.notjedi.tally.feature.home.HomeRoute
+import com.notjedi.tally.feature.settings.SettingsRoute
+import com.notjedi.tally.feature.settings.settingsScreens
 import com.notjedi.tally.feature.home.homeScreen
 import com.notjedi.tally.feature.transaction.AddTxnRoute
 import com.notjedi.tally.feature.transaction.TxnDetailRoute
@@ -61,7 +60,6 @@ import javax.inject.Inject
 
 @Serializable data object SplitsRoute
 @Serializable data object InsightsRoute
-@Serializable data object SettingsRoute
 @Serializable data object GalleryRoute
 
 data class AppState(val ready: Boolean = false, val prefs: UiPrefs = UiPrefs())
@@ -129,8 +127,19 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
             transactionScreens(
                 onClose = { nav.popBackStack() },
                 onEdit = { nav.navigate(AddTxnRoute(editId = it)) },
+                onOpenCounterparty = { nav.navigate(CounterpartyDetailRoute(it)) },
             )
-            composable<SettingsRoute> { SettingsPlaceholder(onBack = { nav.popBackStack() }, onGallery = { nav.navigate(GalleryRoute) }) }
+            settingsScreens(
+                navigate = { nav.navigate(it) },
+                onBack = { nav.popBackStack() },
+                onPeople = { nav.navigate(CounterpartyListRoute) },
+                onGallery = { nav.navigate(GalleryRoute) },
+            )
+            counterpartyScreens(
+                onBack = { nav.popBackStack() },
+                onOpen = { nav.navigate(CounterpartyDetailRoute(it.value)) },
+                onOpenTxn = { nav.navigate(TxnDetailRoute(it.value)) },
+            )
             composable<GalleryRoute> { DesignSystemGallery(dark = TallyTheme.colors.isDark, onToggleTheme = {}) }
         }
 
@@ -147,16 +156,5 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
             snackbar,
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = if (tabIndex >= 0) 88.dp else 16.dp),
         )
-    }
-}
-
-/** Settings arrive in step 10; until then this only links to the design-system gallery. */
-@Composable
-private fun SettingsPlaceholder(onBack: () -> Unit, onGallery: () -> Unit) {
-    Column(Modifier.fillMaxSize().background(TallyTheme.colors.background).statusBarsPadding().padding(horizontal = 20.dp)) {
-        TallyTopBar("Settings", onBack = onBack)
-        TallyCard {
-            SettingsRow("Design system", subtitle = "Tokens and components", icon = TallyIcons.Grid, onClick = onGallery)
-        }
     }
 }

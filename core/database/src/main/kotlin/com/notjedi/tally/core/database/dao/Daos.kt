@@ -16,6 +16,7 @@ import com.notjedi.tally.core.database.entity.AccountWithBalanceRow
 import com.notjedi.tally.core.database.entity.CategoryEntity
 import com.notjedi.tally.core.database.entity.CounterpartyAliasEntity
 import com.notjedi.tally.core.database.entity.CounterpartyEntity
+import com.notjedi.tally.core.database.entity.CounterpartyTotalsRow
 import com.notjedi.tally.core.database.entity.CounterpartyWithAliasesRow
 import com.notjedi.tally.core.database.entity.DayTotalRow
 import com.notjedi.tally.core.database.entity.IdAmount
@@ -209,6 +210,9 @@ interface TxnDao {
     @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class])
     suspend fun rows(query: SupportSQLiteQuery): List<TxnRow>
 
+    @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class])
+    fun observeRows(query: SupportSQLiteQuery): Flow<List<TxnRow>>
+
     /** Spend and income per day. Transfers and excluded rows never count. */
     @Query(
         """
@@ -237,6 +241,19 @@ interface TxnDao {
 
     @Query("SELECT COUNT(*) FROM txn WHERE counterparty_id = :counterpartyId")
     suspend fun countForCounterparty(counterpartyId: String): Int
+
+    /** Paid to / received from one counterparty, optionally within a date range. */
+    @Query(
+        """
+        SELECT COALESCE(SUM(CASE WHEN type = 'EXPENSE' THEN amount_minor END), 0) AS spent,
+               COALESCE(SUM(CASE WHEN type = 'INCOME' THEN amount_minor END), 0) AS income,
+               COUNT(*) AS count
+        FROM txn
+        WHERE counterparty_id = :counterpartyId
+          AND (:from IS NULL OR local_date >= :from) AND (:to IS NULL OR local_date <= :to)
+        """,
+    )
+    fun observeCounterpartyTotals(counterpartyId: String, from: String?, to: String?): Flow<CounterpartyTotalsRow>
 
     @Query("SELECT COUNT(*) FROM txn WHERE account_id = :accountId")
     suspend fun countForAccount(accountId: String): Int

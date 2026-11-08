@@ -41,6 +41,8 @@ import java.time.Clock
 import java.time.LocalDate
 import javax.inject.Inject
 
+data class CounterpartyTotals(val paid: Money, val received: Money, val count: Int)
+
 sealed interface SaveResult {
     data class Saved(val id: TxnId) : SaveResult
     data class Invalid(val errors: List<DraftError>) : SaveResult
@@ -52,8 +54,14 @@ class DeletedTransaction internal constructor(internal val rows: List<TxnEntity>
 interface TransactionRepository {
     fun activity(filter: ActivityFilter): Flow<PagingData<TransactionItem>>
     fun recent(limit: Int): Flow<List<TransactionItem>>
+
+    /** A short, non-paged list (e.g. a person's latest transactions). */
+    fun list(filter: ActivityFilter, limit: Int): Flow<List<TransactionItem>>
     fun observe(id: TxnId): Flow<TransactionItem?>
     fun summary(period: Period): Flow<MonthSummary>
+
+    /** Totals with one person/merchant: [period] null means all time. */
+    fun counterpartyTotals(id: CounterpartyId, period: Period?): Flow<CounterpartyTotals>
 
     /** Loads a stored row (or a transfer's OUT leg) back into an editable draft. */
     suspend fun draftFor(id: TxnId): TransactionDraft?
@@ -66,6 +74,7 @@ interface TransactionRepository {
     suspend fun restore(deleted: DeletedTransaction)
 }
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class DefaultTransactionRepository @Inject constructor(
     private val dao: TxnDao,
     private val accountDao: AccountDao,
@@ -75,7 +84,6 @@ class DefaultTransactionRepository @Inject constructor(
     private val clock: Clock,
 ) : TransactionRepository {
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     override fun activity(filter: ActivityFilter): Flow<PagingData<TransactionItem>> =
         settings.settings.flatMapLatest { s ->
             Pager(PagingConfig(pageSize = 60, enablePlaceholders = false)) {
@@ -85,6 +93,12 @@ class DefaultTransactionRepository @Inject constructor(
 
     override fun recent(limit: Int): Flow<List<TransactionItem>> =
         combine(dao.observeRecent(limit), settings.settings) { rows, s -> rows.map { it.toItem(s.baseCurrency) } }
+
+    override fun list(filter: ActivityFilter, limit: Int): Flow<List<TransactionItem>> =
+        settings.settings.flatMapLatest { s ->
+            dao.observeRows(TxnSql.activity(filter.toQuery(s.baseCurrency.fractionDigits).copy(limit = limit)))
+                .map { rows -> rows.map { it.toItem(s.baseCurrency) } }
+        }
 
     override fun observe(id: TxnId): Flow<TransactionItem?> =
         combine(dao.observeRow(id.value), settings.settings) { row, s -> row?.toItem(s.baseCurrency) }
@@ -97,6 +111,11 @@ class DefaultTransactionRepository @Inject constructor(
                 rows.map { DayTotal(LocalDate.parse(it.localDate), Money(it.spent, cur), Money(it.income, cur)) },
                 Money.zero(cur),
             )
+        }
+
+    override fun counterpartyTotals(id: CounterpartyId, period: Period?): Flow<CounterpartyTotals> =
+        combine(dao.observeCounterpartyTotals(id.value, period?.start?.toString(), period?.endInclusive?.toString()), settings.settings) { r, s ->
+            CounterpartyTotals(Money(r.spent, s.baseCurrency), Money(r.income, s.baseCurrency), r.count)
         }
 
     override suspend fun draftFor(id: TxnId): TransactionDraft? {
