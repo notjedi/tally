@@ -48,6 +48,32 @@ fun TransactionRow(
     metaColor: Color = TallyTheme.colors.contentTertiary,
     onClick: (() -> Unit)? = null,
     badges: (@Composable RowScope.() -> Unit)? = null,
+) = TransactionRow(
+    title = title,
+    subtitle = subtitle,
+    amount = amount,
+    leading = { IconTile(icon, tone) },
+    modifier = modifier,
+    amountColor = amountColor,
+    meta = meta,
+    metaColor = metaColor,
+    onClick = onClick,
+    badges = badges,
+)
+
+/** Same row with a custom 44dp leading slot (e.g. a person's photo avatar). */
+@Composable
+fun TransactionRow(
+    title: String,
+    subtitle: String,
+    amount: String,
+    leading: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    amountColor: Color = TallyTheme.colors.content,
+    meta: String? = null,
+    metaColor: Color = TallyTheme.colors.contentTertiary,
+    onClick: (() -> Unit)? = null,
+    badges: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -59,7 +85,7 @@ fun TransactionRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconTile(icon, tone)
+        leading()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(title, style = t.bodyStrong, color = c.content, maxLines = 1)
             Text(subtitle, style = t.caption, color = c.contentTertiary, maxLines = 1)

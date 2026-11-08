@@ -1,0 +1,310 @@
+package com.notjedi.tally.feature.activity
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.insertSeparators
+import androidx.paging.map
+import com.notjedi.tally.core.data.format.SignStyle
+import com.notjedi.tally.core.data.repository.SettingsRepository
+import com.notjedi.tally.core.data.repository.TransactionRepository
+import com.notjedi.tally.core.data.repository.UndoCenter
+import com.notjedi.tally.core.designsystem.component.EmptyState
+import com.notjedi.tally.core.designsystem.component.GroupLabel
+import com.notjedi.tally.core.designsystem.component.TallyFilterChip
+import com.notjedi.tally.core.designsystem.component.TallySearchField
+import com.notjedi.tally.core.designsystem.component.TallyTopBar
+import com.notjedi.tally.core.designsystem.icon.TallyIcons
+import com.notjedi.tally.core.designsystem.theme.TallyTheme
+import com.notjedi.tally.core.model.ledger.ActivityFilter
+import com.notjedi.tally.core.model.ledger.MonthSummary
+import com.notjedi.tally.core.model.ledger.TransactionItem
+import com.notjedi.tally.core.model.ledger.TransactionType
+import com.notjedi.tally.core.model.ledger.TxnId
+import com.notjedi.tally.core.model.period.Period
+import com.notjedi.tally.core.ui.AmountText
+import com.notjedi.tally.core.ui.LocalMoneyFormatter
+import com.notjedi.tally.core.ui.TransactionItemRow
+import com.notjedi.tally.core.ui.dayLabel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import java.time.Clock
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import javax.inject.Inject
+
+@Serializable
+data object ActivityRoute
+
+// ---------------------------------------------------------------- state
+
+enum class TypeChip(val label: String, val types: Set<TransactionType>) {
+    All("All", emptySet()),
+    Expenses("Expenses", setOf(TransactionType.EXPENSE)),
+    Income("Income", setOf(TransactionType.INCOME)),
+    Transfers("Transfers", setOf(TransactionType.TRANSFER)),
+}
+
+sealed interface ActivityRow {
+    data class Header(val date: LocalDate, val label: String) : ActivityRow
+    data class Txn(val item: TransactionItem) : ActivityRow
+}
+
+data class ActivityUiState(
+    val search: String = "",
+    val chip: TypeChip = TypeChip.All,
+    val period: Period? = null,
+    val summary: MonthSummary? = null,
+    val today: LocalDate = LocalDate.MIN,
+)
+
+sealed interface ActivityAction {
+    data class Search(val text: String) : ActivityAction
+    data class Chip(val chip: TypeChip) : ActivityAction
+    data object PreviousMonth : ActivityAction
+    data object NextMonth : ActivityAction
+    data class Delete(val id: TxnId) : ActivityAction
+}
+
+@OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+@HiltViewModel
+class ActivityViewModel @Inject constructor(
+    private val transactions: TransactionRepository,
+    settings: SettingsRepository,
+    private val undo: UndoCenter,
+    private val clock: Clock,
+) : ViewModel() {
+
+    private val search = MutableStateFlow("")
+    private val chip = MutableStateFlow(TypeChip.All)
+    private val period = MutableStateFlow<Period?>(null)
+
+    init {
+        viewModelScope.launch {
+            settings.settings.collect { s ->
+                period.update { current ->
+                    // Re-anchor when the month start setting changes; otherwise keep the month you're browsing.
+                    if (current == null || current.startDay != s.monthStartDay) Period.containing(LocalDate.now(clock), s.monthStartDay) else current
+                }
+            }
+        }
+    }
+
+    private val summary = period.filterNotNull().flatMapLatest { transactions.summary(it) }
+
+    val state: StateFlow<ActivityUiState> = combine(search, chip, period, summary) { q, c, p, s ->
+        ActivityUiState(q, c, p, s, LocalDate.now(clock))
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ActivityUiState())
+
+    val rows: Flow<PagingData<ActivityRow>> =
+        combine(search.debounce(250), chip, period.filterNotNull()) { q, c, p ->
+            ActivityFilter(types = c.types, from = p.start, to = p.endInclusive, search = q)
+        }.flatMapLatest { filter ->
+            val today = LocalDate.now(clock)
+            transactions.activity(filter).map { page ->
+                page.map<TransactionItem, ActivityRow> { ActivityRow.Txn(it) }
+                    .insertSeparators { before, after ->
+                        val a = (after as? ActivityRow.Txn)?.item?.transaction?.localDate ?: return@insertSeparators null
+                        val b = (before as? ActivityRow.Txn)?.item?.transaction?.localDate
+                        if (a != b) ActivityRow.Header(a, dayLabel(a, today)) else null
+                    }
+            }
+        }.cachedIn(viewModelScope)
+
+    fun onAction(action: ActivityAction) {
+        when (action) {
+            is ActivityAction.Search -> search.value = action.text
+            is ActivityAction.Chip -> chip.value = action.chip
+            ActivityAction.PreviousMonth -> period.update { it?.previous() }
+            ActivityAction.NextMonth -> period.update { it?.next() }
+            is ActivityAction.Delete -> viewModelScope.launch {
+                transactions.delete(action.id)?.let { undo.deleted("Transaction deleted", it) }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- navigation
+
+fun NavGraphBuilder.activityScreen(onOpen: (TxnId) -> Unit) {
+    composable<ActivityRoute> {
+        val vm: ActivityViewModel = hiltViewModel()
+        val state by vm.state.collectAsStateWithLifecycle()
+        ActivityScreen(state, vm.rows.collectAsLazyPagingItems(), vm::onAction, onOpen)
+    }
+}
+
+// ---------------------------------------------------------------- UI
+
+private val monthFormat = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
+
+@Composable
+fun ActivityScreen(
+    state: ActivityUiState,
+    rows: LazyPagingItems<ActivityRow>,
+    onAction: (ActivityAction) -> Unit,
+    onOpen: (TxnId) -> Unit,
+) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    val byDate = state.summary?.days?.associateBy { it.date }.orEmpty()
+
+    LazyColumn(
+        Modifier.fillMaxSize().background(c.background).statusBarsPadding(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 140.dp),
+    ) {
+        item { TallyTopBar("Activity", large = true) }
+        item {
+            TallySearchField(state.search, { onAction(ActivityAction.Search(it)) }, "Search merchant, note or ₹ amount")
+            Spacer(Modifier.height(12.dp))
+        }
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(TypeChip.entries) { chip ->
+                    TallyFilterChip(chip.label, chip == state.chip, { onAction(ActivityAction.Chip(chip)) })
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+        item { MonthHeader(state, onAction) }
+
+        if (rows.itemCount == 0) {
+            item {
+                Spacer(Modifier.height(12.dp))
+                EmptyState(
+                    title = if (state.search.isNotBlank() || state.chip != TypeChip.All) "Nothing matches" else "Nothing this month",
+                    body = if (state.search.isNotBlank() || state.chip != TypeChip.All) "Try a different search or filter." else "Tap + to log an expense.",
+                    icon = TallyIcons.Search,
+                )
+            }
+        }
+
+        // Day groups: header, then rows on one card per day.
+        for (i in 0 until rows.itemCount) {
+            when (val row = rows.peek(i)) {
+                is ActivityRow.Header -> item(key = "h-${row.date}") {
+                    val day = byDate[row.date]
+                    val net = day?.let { it.income - it.spent }
+                    Spacer(Modifier.height(14.dp))
+                    GroupLabel(row.label, trailing = net?.takeIf { !it.isZero }?.let { LocalMoneyFormatter.current.format(it, sign = SignStyle.Always) })
+                    Spacer(Modifier.height(8.dp))
+                }
+                is ActivityRow.Txn -> item(key = row.item.id.value) {
+                    val current = rows[i] as? ActivityRow.Txn ?: return@item
+                    val first = rows.peek(i - 1) !is ActivityRow.Txn
+                    val last = i + 1 >= rows.itemCount || rows.peek(i + 1) !is ActivityRow.Txn
+                    SwipeRow(current.item, first, last, onOpen = { onOpen(current.item.id) }, onDelete = { onAction(ActivityAction.Delete(current.item.id)) })
+                }
+                null -> Unit
+            }
+        }
+    }
+}
+
+@Composable
+private fun MonthHeader(state: ActivityUiState, onAction: (ActivityAction) -> Unit) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    val p = state.period ?: return
+    Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(TallyIcons.Back, "Previous month", Modifier.size(28.dp).clip(CircleShape).clickable { onAction(ActivityAction.PreviousMonth) }.padding(5.dp), tint = c.contentSecondary)
+        Text(p.label.format(monthFormat), style = t.titleMedium, color = c.content, modifier = Modifier.padding(horizontal = 6.dp))
+        Icon(
+            TallyIcons.ChevronRight,
+            "Next month",
+            Modifier.size(28.dp).clip(CircleShape).clickable(enabled = state.today !in p) { onAction(ActivityAction.NextMonth) }.padding(5.dp),
+            tint = if (state.today in p) c.border else c.contentSecondary,
+        )
+        Spacer(Modifier.weight(1f))
+        state.summary?.let { s ->
+            AmountText(-s.spent, t.labelSmall)
+            Text("  ·  ", style = t.labelSmall, color = c.contentTertiary)
+            AmountText(s.income, t.labelSmall, color = c.income, sign = SignStyle.Always)
+        }
+    }
+}
+
+/** A row inside the day's card. Swipe left to delete (undo comes from the snackbar). */
+@Composable
+private fun SwipeRow(item: TransactionItem, first: Boolean, last: Boolean, onOpen: () -> Unit, onDelete: () -> Unit) {
+    val c = TallyTheme.colors
+    val swipe = rememberSwipeToDismissBoxState(
+        confirmValueChange = { v -> if (v == SwipeToDismissBoxValue.EndToStart) onDelete(); v == SwipeToDismissBoxValue.EndToStart },
+    )
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(
+        topStart = if (first) 24.dp else 0.dp, topEnd = if (first) 24.dp else 0.dp,
+        bottomStart = if (last) 24.dp else 0.dp, bottomEnd = if (last) 24.dp else 0.dp,
+    )
+    Box(Modifier.fillMaxWidth().clip(shape).background(c.surface)) {
+        SwipeToDismissBox(
+            state = swipe,
+            enableDismissFromStartToEnd = false,
+            backgroundContent = {
+                Box(Modifier.fillMaxSize().background(c.expense).padding(horizontal = 24.dp), contentAlignment = Alignment.CenterEnd) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(TallyIcons.Trash, null, Modifier.size(18.dp), tint = c.onInverseSurface)
+                        Text("Delete", style = TallyTheme.typography.micro, color = c.onInverseSurface)
+                    }
+                }
+            },
+        ) {
+            Column(Modifier.background(c.surface).padding(horizontal = 16.dp)) {
+                TransactionItemRow(item, onClick = onOpen)
+                if (!last) androidx.compose.material3.HorizontalDivider(thickness = 1.dp, color = c.border)
+            }
+        }
+    }
+    if (last) Spacer(Modifier.height(2.dp))
+}
+

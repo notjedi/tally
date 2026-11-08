@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.tally.android.application)
     alias(libs.plugins.tally.android.compose)
+    alias(libs.plugins.tally.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -9,7 +11,7 @@ android {
     defaultConfig {
         applicationId = "com.notjedi.tally"
         versionCode = 1
-        versionName = "0.0.1"
+        versionName = "0.1.0"
     }
 
     buildTypes {
@@ -21,9 +23,23 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:model"))
+    implementation(project(":core:data"))
+    implementation(project(":core:database"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:ui"))
+    implementation(project(":feature:home"))
+    implementation(project(":feature:activity"))
+    implementation(project(":feature:transaction"))
+
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
