@@ -14,7 +14,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w412dp-h3000dp-xhdpi")
+@Config(sdk = [35], qualifiers = "w412dp-h3900dp-xhdpi")
 class GalleryScreenshotTest {
 
     @Test

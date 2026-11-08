@@ -31,7 +31,7 @@ These PNGs are low-resolution previews. The Figma file is the source of truth.
 - `theme/Dimens.kt` — radii and spacing
 - `theme/TallyTheme.kt` — `TallyTheme { }`, also maps to Material 3
 - `icon/TallyIcons.kt` — stroke icon set
-- `component/` — pills, tiles, avatars, buttons, cards, transaction row, segmented control, chips, switch, search field, keypad, meters, tally ticks, budget ring, day bar chart, bottom bar
+- `component/` — pills, tiles, avatars, buttons, cards, transaction row, segmented control, chips, switch, search field, keypad, meters, tally ticks, budget ring, day bar chart, bottom bar, Ask Tally chat (card + full-screen: bubbles, answer, suggestions, thinking dots, input bar)
 
 Design rules:
 

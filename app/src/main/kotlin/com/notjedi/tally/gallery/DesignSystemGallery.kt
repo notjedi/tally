@@ -37,6 +37,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.notjedi.tally.core.designsystem.component.AmountCaret
+import com.notjedi.tally.core.designsystem.component.AskTallyCard
+import com.notjedi.tally.core.designsystem.component.AskTallyHeader
+import com.notjedi.tally.core.designsystem.component.AssistantMessage
+import com.notjedi.tally.core.designsystem.component.ChatInputBar
+import com.notjedi.tally.core.designsystem.component.ChatSuggestion
+import com.notjedi.tally.core.designsystem.component.ChatSurface
+import com.notjedi.tally.core.designsystem.component.ThinkingIndicator
+import com.notjedi.tally.core.designsystem.component.UserMessage
 import com.notjedi.tally.core.designsystem.component.AvatarSpec
 import com.notjedi.tally.core.designsystem.component.AvatarStack
 import com.notjedi.tally.core.designsystem.component.BudgetRing
@@ -95,6 +103,7 @@ fun DesignSystemGallery(dark: Boolean, onToggleTheme: () -> Unit) {
             rows()
             inputs()
             charts()
+            askTally()
             keypad()
         }
         TallyBottomBar(
@@ -323,6 +332,47 @@ private fun LazyListScope.charts() = section("Data") {
                 TickProgress(1f, c.expense)
                 ProgressTrack(0.41f, c.info)
             }
+        }
+    }
+}
+
+private fun LazyListScope.askTally() = section("Ask Tally") {
+    var cardInput by remember { mutableStateOf("") }
+    var screenInput by remember { mutableStateOf("") }
+    val c = TallyTheme.colors
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // Inline card, as on the Insights screen.
+        AskTallyCard(cardInput, { cardInput = it }, onSend = {}) {
+            UserMessage("What did food delivery really cost me?")
+            AssistantMessage(
+                headline = "₹6,240",
+                headlineCaption = "your share · 18 orders",
+                body = "Swiggy and Zomato came to ₹9,420 gross — friends covered ₹3,180 through 5 splits. That’s up 22% on October.",
+                suggestions = listOf(ChatSuggestion("Show orders"), ChatSuggestion("Cap at ₹5k/mo", action = true)),
+            )
+        }
+        // Full-screen chat variant on the page background.
+        Text("Full-screen chat", style = TallyTheme.typography.overline, color = c.contentTertiary)
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .clip(TallyShapes.Card)
+                .border(1.dp, c.border, TallyShapes.Card)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            AskTallyHeader(surface = ChatSurface.Default)
+            UserMessage("Who still owes me for Goa?", surface = ChatSurface.Default)
+            AssistantMessage(
+                surface = ChatSurface.Default,
+                headline = "₹2,220",
+                headlineCaption = "from 2 people",
+                body = "Meera owes ₹1,800 for the villa and Rahul owes ₹420 for the airport cab. Arjun is settled.",
+                suggestions = listOf(ChatSuggestion("Remind both", action = true, icon = TallyIcons.Bell), ChatSuggestion("Open Goa trip")),
+            )
+            UserMessage("How much did I spend on cabs this month?", surface = ChatSurface.Default)
+            ThinkingIndicator(surface = ChatSurface.Default)
+            ChatInputBar(screenInput, { screenInput = it }, onSend = {}, surface = ChatSurface.Default)
         }
     }
 }
