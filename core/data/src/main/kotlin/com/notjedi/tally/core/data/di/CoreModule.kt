@@ -61,4 +61,6 @@ interface RepositoryModule {
     @Binds fun categories(impl: DefaultCategoryRepository): CategoryRepository
     @Binds fun counterparties(impl: DefaultCounterpartyRepository): CounterpartyRepository
     @Binds fun transactions(impl: DefaultTransactionRepository): TransactionRepository
+    @Binds fun splits(impl: com.notjedi.tally.core.data.split.DefaultSplitRepository): com.notjedi.tally.core.data.split.SplitRepository
+    @Binds fun groups(impl: com.notjedi.tally.core.data.split.DefaultGroupRepository): com.notjedi.tally.core.data.split.GroupRepository
 }

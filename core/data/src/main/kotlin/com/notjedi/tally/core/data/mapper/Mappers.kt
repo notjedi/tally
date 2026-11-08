@@ -23,6 +23,7 @@ import com.notjedi.tally.core.model.ledger.CategoryId
 import com.notjedi.tally.core.model.ledger.CategoryKind
 import com.notjedi.tally.core.model.ledger.CategorySummary
 import com.notjedi.tally.core.model.ledger.CounterpartySummary
+import com.notjedi.tally.core.model.ledger.SplitSummary
 import com.notjedi.tally.core.model.ledger.ToneKey
 import com.notjedi.tally.core.model.ledger.Transaction
 import com.notjedi.tally.core.model.ledger.TransactionItem
@@ -193,8 +194,19 @@ internal fun Transaction.toEntity(createdAt: Long, now: Long) = TxnEntity(
 )
 
 /** Account-less rows (someone else paid) use the base currency. */
-internal fun TxnRow.toItem(base: CurrencyUnit) = TransactionItem(
-    transaction = txn.toModel(currency(accountCurrency, base)),
+internal fun TxnRow.toItem(base: CurrencyUnit): TransactionItem = itemIn(currency(accountCurrency, base))
+
+private fun TxnRow.itemIn(cur: CurrencyUnit) = TransactionItem(
+    split = splitId?.let {
+        SplitSummary(
+            people = splitCount,
+            myShare = Money(myShareMinor ?: 0, cur),
+            // Invariant: a split you paid has your account; someone else's has none.
+            paidByMe = txn.accountId != null,
+            open = Money(splitOpenMinor ?: 0, cur),
+        )
+    },
+    transaction = txn.toModel(cur),
     accountName = accountName,
     otherAccountId = otherAccountId?.let(::AccountId),
     otherAccountName = otherAccountName,

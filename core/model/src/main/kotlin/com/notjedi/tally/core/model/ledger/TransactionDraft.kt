@@ -22,6 +22,8 @@ data class TransactionDraft(
     val excludeFromReports: Boolean = false,
     /** Set when editing: the row (or the OUT leg of a transfer). */
     val editing: TxnId? = null,
+    /** A split expense someone else paid: it has no account of yours. */
+    val paidByOther: Boolean = false,
 )
 
 enum class DraftError {
@@ -44,7 +46,7 @@ fun TransactionDraft.validate(): List<DraftError> = buildList {
         amount == null -> add(DraftError.AmountMissing)
         !amount.isPositive -> add(DraftError.AmountNotPositive)
     }
-    if (accountId == null) add(DraftError.AccountMissing)
+    if (accountId == null && !paidByOther) add(DraftError.AccountMissing)
     if (type == TransactionType.TRANSFER) {
         if (toAccountId == null) add(DraftError.ToAccountMissing)
         else if (toAccountId == accountId) add(DraftError.SameAccount)
@@ -57,5 +59,5 @@ fun TransactionDraft.validate(): List<DraftError> = buildList {
 fun TransactionType.categoryKind(): CategoryKind? = when (this) {
     TransactionType.EXPENSE -> CategoryKind.EXPENSE
     TransactionType.INCOME -> CategoryKind.INCOME
-    TransactionType.TRANSFER -> null
+    TransactionType.TRANSFER, TransactionType.SETTLEMENT -> null
 }

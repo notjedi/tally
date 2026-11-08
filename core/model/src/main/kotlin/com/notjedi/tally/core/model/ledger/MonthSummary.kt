@@ -6,7 +6,8 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.LocalDate
 
-data class DayTotal(val date: LocalDate, val spent: Money, val income: Money)
+/** [spent] is your share only; [fronted] is what you paid for friends that day. */
+data class DayTotal(val date: LocalDate, val spent: Money, val income: Money, val fronted: Money = Money.zero(spent.currency))
 
 /** Totals for one [Period]. Transfers and "exclude from reports" rows are never counted. */
 data class MonthSummary(
@@ -17,6 +18,9 @@ data class MonthSummary(
     val days: List<DayTotal>,
 ) {
     val net: Money get() = income - spent
+
+    /** Paid on behalf of friends this period (on splits you paid). */
+    val fronted: Money get() = days.fold(Money.zero(spent.currency)) { acc, d -> acc + d.fronted }
 
     /**
      * Straight-line projection of month-end spend, or null when [today] is outside the period
