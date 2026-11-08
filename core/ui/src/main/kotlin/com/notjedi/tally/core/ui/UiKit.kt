@@ -1,0 +1,213 @@
+package com.notjedi.tally.core.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.notjedi.tally.core.data.format.MoneyFormatter
+import com.notjedi.tally.core.data.format.MoneyStyle
+import com.notjedi.tally.core.data.format.SignStyle
+import com.notjedi.tally.core.designsystem.component.EmptyState
+import com.notjedi.tally.core.designsystem.component.IconTile
+import com.notjedi.tally.core.designsystem.component.MonogramTile
+import com.notjedi.tally.core.designsystem.component.TallyAvatar
+import com.notjedi.tally.core.designsystem.component.TallyPill
+import com.notjedi.tally.core.designsystem.component.TransactionRow
+import com.notjedi.tally.core.designsystem.icon.TallyIcons
+import com.notjedi.tally.core.designsystem.theme.TallyTheme
+import com.notjedi.tally.core.designsystem.theme.Tone
+import com.notjedi.tally.core.designsystem.theme.tone
+import com.notjedi.tally.core.model.counterparty.CounterpartyKind
+import com.notjedi.tally.core.model.counterparty.initialsOf
+import com.notjedi.tally.core.model.ledger.AccountType
+import com.notjedi.tally.core.model.ledger.ToneKey
+import com.notjedi.tally.core.model.ledger.TransactionItem
+import com.notjedi.tally.core.model.ledger.TransactionType
+import com.notjedi.tally.core.model.money.Money
+import java.io.File
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+// ---------------------------------------------------------------- locals
+
+/** Formatter shared by every screen. The app provides the Hilt instance; previews get a default. */
+val LocalMoneyFormatter = staticCompositionLocalOf { MoneyFormatter() }
+
+/** "Show person photos" setting. When false every person shows initials. */
+val LocalShowPersonPhotos = compositionLocalOf { true }
+
+// ---------------------------------------------------------------- model → design system
+
+fun ToneKey.toTone(): Tone = when (this) {
+    ToneKey.Sun -> Tone.Sun
+    ToneKey.Sky -> Tone.Sky
+    ToneKey.Tomato -> Tone.Tomato
+    ToneKey.Mint -> Tone.Mint
+    ToneKey.Lilac -> Tone.Lilac
+    ToneKey.Rose -> Tone.Rose
+    ToneKey.Neutral -> Tone.Neutral
+}
+
+fun Tone.toKey(): ToneKey = ToneKey.valueOf(name)
+
+/** Category icon keys stored in the DB → icons. Order is the picker order. */
+val CategoryIcons: List<Pair<String, ImageVector>> = with(TallyIcons) {
+    listOf(
+        "food" to Food, "groceries" to Groceries, "transport" to Car, "shopping" to Shopping, "bills" to Bills,
+        "home" to House, "entertainment" to Tv, "health" to Health, "travel" to Travel, "education" to Education,
+        "personal_care" to PersonalCare, "gifts" to Gift, "fees" to Percent, "salary" to Briefcase, "refund" to Undo,
+        "interest" to TrendUp, "music" to Music, "cloud" to Cloud, "card" to Card, "other" to Grid,
+    )
+}
+
+private val categoryIconMap = CategoryIcons.toMap()
+
+fun categoryIcon(key: String?): ImageVector = categoryIconMap[key] ?: TallyIcons.Grid
+
+fun accountIcon(type: AccountType): ImageVector = when (type) {
+    AccountType.BANK -> TallyIcons.Bank
+    AccountType.CARD -> TallyIcons.Card
+    AccountType.CASH -> TallyIcons.Cash
+    AccountType.WALLET -> TallyIcons.Wallet
+}
+
+// ---------------------------------------------------------------- money
+
+@Composable
+fun AmountText(
+    money: Money,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    color: Color = TallyTheme.colors.content,
+    moneyStyle: MoneyStyle = MoneyStyle.Auto,
+    sign: SignStyle = SignStyle.Auto,
+) {
+    Text(LocalMoneyFormatter.current.format(money, moneyStyle, sign), style = style, color = color, modifier = modifier, maxLines = 1)
+}
+
+// ---------------------------------------------------------------- avatars
+
+/**
+ * People: photo (if allowed and cached) else initials on their tone. Merchants: monogram tile
+ * (a built-in logo slots in here in Phase 7). The only place that reads "Show person photos".
+ */
+@Composable
+fun CounterpartyAvatar(
+    name: String,
+    kind: CounterpartyKind,
+    tone: ToneKey,
+    photoPath: String?,
+    modifier: Modifier = Modifier,
+    size: Dp = 44.dp,
+) {
+    val t = tone.toTone()
+    when (kind) {
+        CounterpartyKind.MERCHANT -> MonogramTile(initialsOf(name), t, modifier, size)
+        CounterpartyKind.PERSON -> {
+            val showPhoto = LocalShowPersonPhotos.current && photoPath != null && File(photoPath).exists()
+            if (showPhoto) {
+                AsyncImage(
+                    model = File(photoPath!!),
+                    contentDescription = name,
+                    contentScale = ContentScale.Crop,
+                    modifier = modifier.size(size).clip(CircleShape),
+                )
+            } else {
+                TallyAvatar(initialsOf(name), TallyTheme.colors.tone(t).container, modifier, size)
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- dates
+
+private val dayLong = DateTimeFormatter.ofPattern("EEE d MMM", Locale.ENGLISH)
+private val dayShort = DateTimeFormatter.ofPattern("EEE d", Locale.ENGLISH)
+
+/** "Today · Tue 24", "Yesterday · Mon 23", "Sat 21 Nov". */
+fun dayLabel(date: LocalDate, today: LocalDate): String = when (date) {
+    today -> "Today · ${date.format(dayShort)}"
+    today.minusDays(1) -> "Yesterday · ${date.format(dayShort)}"
+    else -> date.format(dayLong)
+}
+
+// ---------------------------------------------------------------- transaction row
+
+/**
+ * A ledger row with Tally's formatting rules:
+ * expense −₹ in ink, income +₹ in mint, transfer unsigned with "HDFC → Cash".
+ * People show their avatar; everything else shows the category tile.
+ */
+@Composable
+fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: Modifier = Modifier) {
+    val c = TallyTheme.colors
+    val fmt = LocalMoneyFormatter.current
+    val txn = item.transaction
+    val cp = item.counterparty
+    val (amount, color) = when (txn.type) {
+        TransactionType.EXPENSE -> fmt.format(-txn.amount) to c.content
+        TransactionType.INCOME -> fmt.format(txn.amount, sign = SignStyle.Always) to c.income
+        TransactionType.TRANSFER -> fmt.format(txn.amount, sign = SignStyle.Never) to c.contentSecondary
+    }
+    val subtitle = when (txn.type) {
+        TransactionType.TRANSFER -> "Transfer"
+        else -> listOfNotNull(
+            // When the title already is the category, don't repeat it.
+            item.category?.name?.takeIf { cp != null },
+            item.accountName ?: "Paid by someone else",
+        ).joinToString(" · ")
+    }
+    TransactionRow(
+        title = item.title,
+        subtitle = subtitle,
+        amount = amount,
+        amountColor = color,
+        modifier = modifier,
+        onClick = onClick,
+        leading = {
+            when {
+                txn.type == TransactionType.TRANSFER -> IconTile(TallyIcons.Transfer, Tone.Neutral)
+                cp != null && cp.kind == CounterpartyKind.PERSON ->
+                    CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath)
+                item.category != null -> IconTile(categoryIcon(item.category!!.icon), item.category!!.tone.toTone())
+                cp != null -> CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath)
+                else -> IconTile(TallyIcons.Grid, Tone.Neutral)
+            }
+        },
+        badges = txn.note?.takeIf { cp != null || item.category == null }?.let { note ->
+            { TallyPill(note, c.background, c.contentSecondary) }
+        },
+    )
+}
+
+// ---------------------------------------------------------------- placeholders
+
+/** Splits and Insights tabs until their phases ship. */
+@Composable
+fun ComingSoonScreen(title: String, body: String, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxSize().padding(20.dp), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            EmptyState(title = title, body = body, icon = TallyIcons.Sparkle)
+            Text("Coming soon", style = TallyTheme.typography.overline, color = TallyTheme.colors.contentTertiary, textAlign = TextAlign.Center)
+        }
+    }
+}

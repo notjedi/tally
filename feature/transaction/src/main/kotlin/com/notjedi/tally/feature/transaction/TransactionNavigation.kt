@@ -1,0 +1,34 @@
+package com.notjedi.tally.feature.transaction
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import kotlinx.serialization.Serializable
+
+/** New transaction ([editId] null) or edit. [type] preselects Expense/Income/Transfer. */
+@Serializable
+data class AddTxnRoute(val editId: String? = null, val type: String? = null)
+
+@Serializable
+data class TxnDetailRoute(val id: String)
+
+fun NavGraphBuilder.transactionScreens(
+    onClose: () -> Unit,
+    onEdit: (id: String) -> Unit,
+) {
+    composable<AddTxnRoute> {
+        val vm: AddTxnViewModel = hiltViewModel()
+        val state by vm.state.collectAsStateWithLifecycle()
+        LaunchedEffect(state.savedId) { if (state.savedId != null) onClose() }
+        AddTxnScreen(state, vm::onAction, onClose)
+    }
+    composable<TxnDetailRoute> {
+        val vm: TxnDetailViewModel = hiltViewModel()
+        val state by vm.state.collectAsStateWithLifecycle()
+        LaunchedEffect(state.deleted) { if (state.deleted) onClose() }
+        TxnDetailScreen(state, onBack = onClose, onEdit = { state.item?.let { onEdit(it.id.value) } }, onDelete = vm::delete, onDuplicate = vm::duplicate)
+    }
+}
