@@ -219,3 +219,5 @@ data class CounterpartyWithAliasesRow(
 )
 
 data class IdAmount(val id: String, @ColumnInfo(name = "amount_minor") val amountMinor: Long)
+
+data class CounterpartyTotalsRow(val spent: Long, val income: Long, val count: Int)

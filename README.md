@@ -4,7 +4,15 @@ An Android expense tracker that treats splits as first-class: mark a transaction
 
 Kotlin · Jetpack Compose · Material 3 foundations with a custom theme.
 
-**Status: Phase 0** — project setup and design system only. The app opens a living style guide; no features yet.
+**Status: Phase 1 (core ledger) complete.**
+
+- Log expenses, income and transfers with a calculator keypad.
+- Browse Activity by day, with search and filters.
+- Home shows the month at a glance.
+- Manage accounts, categories, people and shops.
+- Optional contacts sync, with a switch to hide person photos.
+
+Splits arrive in Phase 2.
 
 ## Mockups
 
@@ -20,8 +28,20 @@ These PNGs are low-resolution previews. The Figma file is the source of truth.
 ## Modules
 
 ```
-:app                 Phase 0: hosts the design-system gallery
-:core:designsystem   tokens, fonts, icons, components
+:app                   Hilt, navigation, tab shell, undo snackbar, first-run seeding
+:core:model            pure Kotlin: Money, keypad maths, periods, drafts, aliases
+:core:database         Room schema, DAOs, full-text search, balance view
+:core:data             repositories, use cases, formatter, contacts sync logic
+:core:contacts         Android contacts reader, avatar store, weekly sync worker
+:core:designsystem     tokens, fonts, icons, components
+:core:ui               model-aware UI helpers (amounts, avatars, rows)
+:core:testing          sample data for tests and previews
+:feature:home          month hero, recent
+:feature:activity      paged list by day, search, filters
+:feature:transaction   add/edit keypad screen, detail
+:feature:settings      currency, month start, accounts, categories, contacts
+:feature:counterparty  people & shops, identifiers, merge, contact link
+build-logic/           convention plugins
 ```
 
 `core/designsystem`:

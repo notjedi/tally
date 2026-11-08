@@ -141,12 +141,14 @@ internal fun CounterpartyPickerSheet(
     onQuery: (String) -> Unit,
     onPick: (Counterparty?) -> Unit,
     onCreate: (String, CounterpartyKind) -> Unit,
+    onPickContact: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     TallyBottomSheet(onDismiss, title = title) {
         TallySearchField(query, onQuery, "Search people, shops or UPI ID")
+        TallyFilterChip("Pick from contacts", selected = false, onClick = onPickContact, icon = TallyIcons.Users)
         val name = query.trim()
         if (name.isNotEmpty() && results.none { it.name.equals(name, ignoreCase = true) }) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

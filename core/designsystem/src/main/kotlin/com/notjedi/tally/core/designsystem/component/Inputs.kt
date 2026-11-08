@@ -247,3 +247,45 @@ fun AmountCaret(modifier: Modifier = Modifier) {
             .background(TallyTheme.colors.accent),
     )
 }
+
+/** Labelled single-line field in a card ("Name", "Opening balance"). */
+@Composable
+fun TallyTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    placeholder: String = "",
+    keyboardOptions: androidx.compose.foundation.text.KeyboardOptions = androidx.compose.foundation.text.KeyboardOptions.Default,
+    prefix: String? = null,
+    isError: Boolean = false,
+) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(TallyShapes.Field)
+            .background(c.surface)
+            .border(1.dp, if (isError) c.expense else c.border, TallyShapes.Field)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(label, style = t.caption, color = if (isError) c.expense else c.contentTertiary)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (prefix != null) Text(prefix, style = t.bodyStrong, color = c.contentSecondary, modifier = Modifier.padding(end = 4.dp))
+            Box(Modifier.weight(1f)) {
+                if (value.isEmpty() && placeholder.isNotEmpty()) Text(placeholder, style = t.body, color = c.contentTertiary)
+                BasicTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    singleLine = true,
+                    textStyle = t.bodyStrong.copy(color = c.content),
+                    cursorBrush = SolidColor(c.content),
+                    keyboardOptions = keyboardOptions,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}

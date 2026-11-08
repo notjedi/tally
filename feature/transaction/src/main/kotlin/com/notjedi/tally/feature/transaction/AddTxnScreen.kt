@@ -61,7 +61,7 @@ private enum class Sheet { Category, Account, ToAccount, Counterparty, Date }
 private val types = listOf(TransactionType.EXPENSE, TransactionType.INCOME, TransactionType.TRANSFER)
 
 @Composable
-fun AddTxnScreen(state: AddTxnUiState, onAction: (AddTxnAction) -> Unit, onClose: () -> Unit) {
+fun AddTxnScreen(state: AddTxnUiState, onAction: (AddTxnAction) -> Unit, onClose: () -> Unit, onPickContact: () -> Unit = {}) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     var sheet by remember { mutableStateOf<Sheet?>(null) }
@@ -197,6 +197,7 @@ fun AddTxnScreen(state: AddTxnUiState, onAction: (AddTxnAction) -> Unit, onClose
             onQuery = { onAction(AddTxnAction.CounterpartyQuery(it)) },
             onPick = { onAction(AddTxnAction.PickCounterparty(it)); sheet = null },
             onCreate = { name, kind -> onAction(AddTxnAction.CreateCounterparty(name, kind)); sheet = null },
+            onPickContact = { sheet = null; onPickContact() },
             onDismiss = { sheet = null },
         )
         Sheet.Date -> DatePickerSheet(state.date, state.time, { d, tm -> onAction(AddTxnAction.SetDate(d)); onAction(AddTxnAction.SetTime(tm)); sheet = null }, { sheet = null })

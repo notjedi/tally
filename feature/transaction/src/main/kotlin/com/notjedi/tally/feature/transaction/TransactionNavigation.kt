@@ -18,17 +18,21 @@ data class TxnDetailRoute(val id: String)
 fun NavGraphBuilder.transactionScreens(
     onClose: () -> Unit,
     onEdit: (id: String) -> Unit,
+    onOpenCounterparty: (id: String) -> Unit = {},
 ) {
     composable<AddTxnRoute> {
         val vm: AddTxnViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
         LaunchedEffect(state.savedId) { if (state.savedId != null) onClose() }
-        AddTxnScreen(state, vm::onAction, onClose)
+        val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickContact()) { uri ->
+            uri?.let { vm.onAction(AddTxnAction.ImportContact(it.toString())) }
+        }
+        AddTxnScreen(state, vm::onAction, onClose, onPickContact = { picker.launch(null) })
     }
     composable<TxnDetailRoute> {
         val vm: TxnDetailViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
         LaunchedEffect(state.deleted) { if (state.deleted) onClose() }
-        TxnDetailScreen(state, onBack = onClose, onEdit = { state.item?.let { onEdit(it.id.value) } }, onDelete = vm::delete, onDuplicate = vm::duplicate)
+        TxnDetailScreen(state, onBack = onClose, onEdit = { state.item?.let { onEdit(it.id.value) } }, onDelete = vm::delete, onDuplicate = vm::duplicate, onOpenCounterparty = onOpenCounterparty)
     }
 }

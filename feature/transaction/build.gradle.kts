@@ -5,3 +5,7 @@ plugins {
 android {
     namespace = "com.notjedi.tally.feature.transaction"
 }
+
+dependencies {
+    implementation(libs.androidx.activity.compose)
+}

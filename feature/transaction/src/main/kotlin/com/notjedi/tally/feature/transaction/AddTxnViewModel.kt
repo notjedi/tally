@@ -82,6 +82,7 @@ sealed interface AddTxnAction {
     data class PickCounterparty(val counterparty: Counterparty?) : AddTxnAction
     data class CreateCounterparty(val name: String, val kind: CounterpartyKind) : AddTxnAction
     data class CounterpartyQuery(val query: String) : AddTxnAction
+    data class ImportContact(val uri: String) : AddTxnAction
     data class SetNote(val note: String) : AddTxnAction
     data class SetDate(val date: LocalDate) : AddTxnAction
     data class SetTime(val time: LocalTime) : AddTxnAction
@@ -117,6 +118,7 @@ class AddTxnViewModel @Inject constructor(
     categories: CategoryRepository,
     private val counterparties: CounterpartyRepository,
     private val settings: SettingsRepository,
+    private val importContact: com.notjedi.tally.core.data.contacts.ImportContact,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -225,6 +227,10 @@ class AddTxnViewModel @Inject constructor(
                 query.value = ""
             }
             is AddTxnAction.CounterpartyQuery -> query.value = action.query
+            is AddTxnAction.ImportContact -> viewModelScope.launch {
+                val id = importContact(action.uri) ?: return@launch
+                onAction(AddTxnAction.PickCounterparty(counterparties.get(id)))
+            }
             is AddTxnAction.SetNote -> form.update { it.copy(note = action.note) }
             is AddTxnAction.SetDate -> form.update { it.copy(date = action.date) }
             is AddTxnAction.SetTime -> form.update { it.copy(time = action.time) }
