@@ -142,13 +142,14 @@ fun ContactsSettingsScreen(
     ) {
         TallyTopBar("Contacts", onBack = onBack)
         Text(
-            "Sync refreshes names, numbers and photos for people you've linked to a contact. " +
-                "It never reads the rest of your address book, and everything stays on this phone.",
+            "Sync adds everyone in your contacts who has a phone number as a person, and keeps their " +
+                "names, numbers and photos up to date. Names or photos you change in Tally are never overwritten. " +
+                "Everything stays on this phone.",
             style = t.bodySmall,
             color = c.contentSecondary,
         )
         TallyCard {
-            SettingsRow("Sync linked contacts", icon = TallyIcons.Repeat, trailing = { TallySwitch(p.contactsSyncEnabled, onToggle) })
+            SettingsRow("Sync contacts", icon = TallyIcons.Repeat, trailing = { TallySwitch(p.contactsSyncEnabled, onToggle) })
             if (p.contactsSyncEnabled) {
                 TallyDivider()
                 SettingsRow("Every week", icon = TallyIcons.Calendar, subtitle = "Runs in the background", trailing = { TallySwitch(p.contactsWeeklySync, onWeekly) })
@@ -168,7 +169,17 @@ fun ContactsSettingsScreen(
         }
         state.result?.let { r ->
             TallyCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
-                Text("Updated ${r.updated} of ${r.checked} · ${r.newPhotos} new photos" + if (r.unlinked > 0) " · ${r.unlinked} unlinked" else "", style = t.bodyStrong, color = c.content)
+                Text(
+                    listOfNotNull(
+                        "${r.imported} added",
+                        "${r.updated} updated",
+                        "${r.newPhotos} new photos",
+                        if (r.unlinked > 0) "${r.unlinked} unlinked" else null,
+                    ).joinToString(" · "),
+                    style = t.bodyStrong,
+                    color = c.content,
+                )
+                Text("${r.checked} contacts with a phone number", style = t.caption, color = c.contentTertiary)
                 r.conflicts.forEach { Text(it, style = t.caption, color = c.warningStrong, modifier = Modifier.padding(top = 4.dp)) }
             }
         }

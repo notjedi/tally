@@ -36,6 +36,9 @@ interface ContactsSource {
 
     /** Finds a previously linked contact again. Null if it was deleted. Needs READ_CONTACTS. */
     suspend fun lookup(lookupKey: String, contactId: Long?): ContactData?
+
+    /** Every contact that has at least one phone number, with thumbnails. Needs READ_CONTACTS. */
+    suspend fun listWithPhones(): List<ContactData>
 }
 
 /** App-private avatar files. */
@@ -76,30 +79,30 @@ class ImportContact @Inject constructor(
                 dao.update(cp.copy(contactLookupKey = contact.lookupKey, contactId = contact.contactId, contactLinked = true, updatedAt = now))
                 cp.id
             }
-            else -> {
-                val newId = UUID.randomUUID().toString()
-                dao.insert(
-                    CounterpartyEntity(
-                        id = newId, kind = CounterpartyKind.PERSON.name, name = contact.name, nameSource = FieldSource.CONTACT.name,
-                        tone = toneFor(contact.name).name, photoPath = null, photoHash = null, photoSource = null,
-                        contactLookupKey = contact.lookupKey, contactId = contact.contactId, contactLinked = true,
-                        isSelf = false, defaultCategoryId = null, logoKey = null, isBuiltin = false,
-                        archivedAt = null, createdAt = now, updatedAt = now,
-                    ),
-                )
-                newId
-            }
+            else -> insertPersonFrom(dao, contact, now)
         }
         applyContact(dao, photos, id, contact, showPhotos, now)
         return CounterpartyId(id)
     }
 }
 
-data class SyncResult(val checked: Int, val updated: Int, val newPhotos: Int, val unlinked: Int, val conflicts: List<String>)
+data class SyncResult(
+    val checked: Int,
+    val updated: Int,
+    val newPhotos: Int,
+    val unlinked: Int,
+    val conflicts: List<String>,
+    val imported: Int = 0,
+)
 
 /**
- * Refreshes people already linked to contacts. Never reads unlinked contacts.
- * Your edits win: names/photos you changed in Tally (source USER) are never overwritten.
+ * Brings your phone contacts into Tally and keeps them fresh.
+ *
+ * - Every contact with a phone number becomes a person, unless one of its numbers already belongs to a
+ *   person in Tally — then that person gets linked instead of duplicated.
+ * - Already-linked people are refreshed. Your edits win: names/photos you changed in Tally (source USER)
+ *   are never overwritten.
+ * - A linked contact that disappears from the phone is unlinked; the person and their history stay.
  */
 class SyncContacts @Inject constructor(
     private val source: ContactsSource,
@@ -114,9 +117,36 @@ class SyncContacts @Inject constructor(
         var updated = 0
         var photosAdded = 0
         var unlinked = 0
+        var imported = 0
         val conflicts = mutableListOf<String>()
-        val linked = dao.linkedToContacts()
-        linked.forEach { cp ->
+        val seen = mutableSetOf<String>()
+
+        val contacts = source.listWithPhones()
+        for (contact in contacts) {
+            seen += contact.lookupKey
+            val now = clock.millis()
+            val linked = dao.byContactLookupKey(contact.lookupKey)
+            val id = when {
+                linked != null -> linked.id
+                else -> {
+                    val match = personOwningAPhoneOf(contact)
+                    if (match != null) {
+                        dao.update(match.copy(contactLookupKey = contact.lookupKey, contactId = contact.contactId, contactLinked = true, updatedAt = now))
+                        match.id
+                    } else {
+                        imported++
+                        insertPersonFrom(dao, contact, now)
+                    }
+                }
+            }
+            val r = applyContact(dao, photos, id, contact, showPhotos, now)
+            if (linked != null && r.changed) updated++
+            if (r.newPhoto) photosAdded++
+            conflicts += r.conflicts.map { "${contact.name}: $it" }
+        }
+
+        // Linked people whose contact wasn't listed: re-resolve (lookup keys can change), else unlink.
+        dao.linkedToContacts().filter { it.contactLookupKey !in seen }.forEach { cp ->
             val now = clock.millis()
             val contact = source.lookup(cp.contactLookupKey!!, cp.contactId)
             if (contact == null) {
@@ -124,16 +154,38 @@ class SyncContacts @Inject constructor(
                     dao.update(cp.copy(contactLinked = false, updatedAt = now))
                     unlinked++
                 }
-                return@forEach
+            } else {
+                val r = applyContact(dao, photos, cp.id, contact, showPhotos, now)
+                if (r.changed) updated++
+                if (r.newPhoto) photosAdded++
             }
-            val r = applyContact(dao, photos, cp.id, contact, showPhotos, now)
-            if (r.changed) updated++
-            if (r.newPhoto) photosAdded++
-            conflicts += r.conflicts.map { "${contact.name}: $it" }
         }
+
         settings.setContactsLastSynced(clock.millis())
-        return SyncResult(linked.size, updated, photosAdded, unlinked, conflicts)
+        return SyncResult(contacts.size, updated, photosAdded, unlinked, conflicts, imported)
     }
+
+    /** An unlinked person in Tally who already has one of this contact's numbers. */
+    private suspend fun personOwningAPhoneOf(contact: ContactData): CounterpartyEntity? =
+        contact.phones
+            .mapNotNull { AliasNormalizer.normalize(AliasKind.PHONE, it) }
+            .firstNotNullOfOrNull { v -> dao.aliasByValue(AliasKind.PHONE.name, v)?.let { dao.byId(it.counterpartyId) } }
+            ?.takeIf { it.kind == CounterpartyKind.PERSON.name && it.contactLookupKey == null && !it.isSelf }
+}
+
+/** New person whose name comes from (and keeps following) the contact. */
+internal suspend fun insertPersonFrom(dao: CounterpartyDao, contact: ContactData, now: Long): String {
+    val newId = UUID.randomUUID().toString()
+    dao.insert(
+        CounterpartyEntity(
+            id = newId, kind = CounterpartyKind.PERSON.name, name = contact.name, nameSource = FieldSource.CONTACT.name,
+            tone = toneFor(contact.name).name, photoPath = null, photoHash = null, photoSource = null,
+            contactLookupKey = contact.lookupKey, contactId = contact.contactId, contactLinked = true,
+            isSelf = false, defaultCategoryId = null, logoKey = null, isBuiltin = false,
+            archivedAt = null, createdAt = now, updatedAt = now,
+        ),
+    )
+    return newId
 }
 
 internal data class ApplyResult(val changed: Boolean, val newPhoto: Boolean, val conflicts: List<String>)
