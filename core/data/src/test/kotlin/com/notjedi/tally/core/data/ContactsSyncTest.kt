@@ -45,6 +45,7 @@ class ContactsSyncTest {
         override fun hasPermission() = permission
         override suspend fun readPicked(uri: String) = contacts[uri]
         override suspend fun lookup(lookupKey: String, contactId: Long?) = contacts[lookupKey]
+        override suspend fun listWithPhones() = contacts.values.filter { it.phones.isNotEmpty() }
     }
 
     private class FakePhotos : PhotoStore {
@@ -131,6 +132,29 @@ class ContactsSyncTest {
         settings.setShowPersonPhotos(false)
         val id = import("k1")!!
         assertNull(people.get(id)!!.photoPath)
+    }
+
+    @Test
+    fun `first sync imports every contact that has a phone number`() = runTest {
+        source.contacts["k2"] = ContactData("k2", 2, "Meera Shah", listOf("90000 00001"), null)
+        source.contacts["k3"] = ContactData("k3", 3, "No Phone", emptyList(), null)
+        val r = sync()
+        assertEquals(2, r.imported)
+        val names = people.observeAll(CounterpartyKind.PERSON).first().map { it.name }.sorted()
+        assertEquals(listOf("Arjun Kumar", "Meera Shah"), names)
+        // Running again imports nobody new.
+        assertEquals(0, sync().imported)
+    }
+
+    @Test
+    fun `sync links an existing person by phone instead of duplicating`() = runTest {
+        val arjun = people.create("Arjun", CounterpartyKind.PERSON)
+        people.addAlias(arjun, AliasKind.PHONE, "+91 98450 12345")
+        val r = sync()
+        assertEquals(0, r.imported)
+        assertEquals(1, people.observeAll(CounterpartyKind.PERSON).first().size)
+        assertEquals("k1", people.get(arjun)!!.contact!!.lookupKey)
+        assertEquals("Arjun", people.get(arjun)!!.name) // your name wins
     }
 
     @Test

@@ -48,6 +48,34 @@ class AndroidContactsSource @Inject constructor(
         read(resolved)
     }
 
+    /**
+     * Two bulk queries (all phone rows, then all contacts with a number) instead of one query per contact.
+     * Photos are read only for contacts that have one, using the same full photo as the picker so the
+     * stored hash matches and unchanged photos are skipped.
+     */
+    override suspend fun listWithPhones(): List<ContactData> = withContext(io) {
+        val phonesById = HashMap<Long, MutableList<String>>()
+        resolver.query(Phone.CONTENT_URI, arrayOf(Phone.CONTACT_ID, Phone.NUMBER), null, null, null)?.use { c ->
+            while (c.moveToNext()) {
+                val number = c.getString(1) ?: continue
+                phonesById.getOrPut(c.getLong(0)) { mutableListOf() } += number
+            }
+        }
+        val projection = arrayOf(Contacts._ID, Contacts.LOOKUP_KEY, Contacts.DISPLAY_NAME_PRIMARY, Contacts.PHOTO_ID)
+        resolver.query(Contacts.CONTENT_URI, projection, "${Contacts.HAS_PHONE_NUMBER} = 1", null, null)?.use { c ->
+            buildList {
+                while (c.moveToNext()) {
+                    val id = c.getLong(0)
+                    val key = c.getString(1) ?: continue
+                    val phones = phonesById[id]?.distinct().orEmpty()
+                    if (phones.isEmpty()) continue
+                    val hasPhoto = !c.isNull(3) && c.getLong(3) > 0
+                    add(ContactData(key, id, c.getString(2).orEmpty(), phones, if (hasPhoto) photo(id) else null))
+                }
+            }
+        }.orEmpty()
+    }
+
     private fun read(contactUri: Uri): ContactData? {
         val projection = arrayOf(Contacts._ID, Contacts.LOOKUP_KEY, Contacts.DISPLAY_NAME_PRIMARY)
         val (id, key, name) = resolver.query(contactUri, projection, null, null, null)?.use { c ->

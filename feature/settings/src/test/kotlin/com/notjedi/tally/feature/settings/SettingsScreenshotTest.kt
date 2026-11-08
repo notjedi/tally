@@ -46,7 +46,7 @@ class SettingsScreenshotTest {
             ContactsSettingsScreen(
                 ContactsUiState(
                     prefs = UiPrefs(contactsSyncEnabled = true, contactsLastSyncedAtMillis = 1_795_000_000_000),
-                    result = SyncResult(14, 3, 2, 1, listOf("Meera: +91 90000 00001 already belongs to someone else")),
+                    result = SyncResult(214, 3, 41, 1, listOf("Meera: +91 90000 00001 already belongs to someone else"), imported = 186),
                 ),
                 {}, {}, {}, {},
             )
