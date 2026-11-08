@@ -21,4 +21,6 @@ object DatabaseModule {
     @Provides fun categoryDao(db: TallyDatabase) = db.categoryDao()
     @Provides fun counterpartyDao(db: TallyDatabase) = db.counterpartyDao()
     @Provides fun txnDao(db: TallyDatabase) = db.txnDao()
+    @Provides fun splitDao(db: TallyDatabase) = db.splitDao()
+    @Provides fun groupDao(db: TallyDatabase) = db.groupDao()
 }

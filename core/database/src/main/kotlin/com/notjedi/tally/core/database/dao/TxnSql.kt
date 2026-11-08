@@ -13,6 +13,8 @@ data class TxnQueryFilter(
     val toDate: String? = null,
     /** Free text typed into search. */
     val search: String? = null,
+    /** Only split transactions. */
+    val onlySplits: Boolean = false,
     /** Amount range to match when the search text looks like a number. */
     val searchAmountMinor: LongRange? = null,
     val limit: Int? = null,
@@ -30,13 +32,19 @@ object TxnSql {
                c.name AS category_name, c.icon AS category_icon, c.tone AS category_tone,
                a.name AS account_name, a.currency AS account_currency,
                cp.name AS cp_name, cp.kind AS cp_kind, cp.tone AS cp_tone, cp.photo_path AS cp_photo_path,
-               ol.account_id AS other_account_id, oa.name AS other_account_name
+               ol.account_id AS other_account_id, oa.name AS other_account_name,
+               sp.id AS split_id, sp.paid_by_counterparty_id AS split_paid_by,
+               (SELECT COUNT(*) FROM split_share x WHERE x.split_id = sp.id) AS split_count,
+               (SELECT x.amount_minor FROM split_share x
+                 WHERE x.split_id = sp.id AND x.counterparty_id = (SELECT self_counterparty_id FROM settings WHERE id = 1)) AS my_share_minor,
+               (SELECT SUM(d.amount_minor) FROM my_debt d WHERE d.split_id = sp.id) AS split_open_minor
         FROM txn t
         LEFT JOIN category c ON c.id = t.category_id
         LEFT JOIN account a ON a.id = t.account_id
         LEFT JOIN counterparty cp ON cp.id = t.counterparty_id
         LEFT JOIN txn ol ON ol.transfer_id = t.transfer_id AND ol.id <> t.id
         LEFT JOIN account oa ON oa.id = ol.account_id
+        LEFT JOIN split sp ON sp.txn_id = t.id
     """
 
     const val HIDE_IN_LEG_OF_PAIR = "NOT (t.type = 'TRANSFER' AND t.direction = 'IN' AND ol.id IS NOT NULL)"
@@ -62,6 +70,7 @@ object TxnSql {
             args.addAll(filter.categoryIds)
         }
         filter.counterpartyId?.let { where += "t.counterparty_id = ?"; args += it }
+        if (filter.onlySplits) where += "sp.id IS NOT NULL"
         filter.fromDate?.let { where += "t.local_date >= ?"; args += it }
         filter.toDate?.let { where += "t.local_date <= ?"; args += it }
 

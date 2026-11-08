@@ -16,3 +16,8 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.paging.testing)
 }
+
+android {
+    // MigrationTestHelper reads exported schemas as test assets.
+    sourceSets.getByName("test").assets.srcDir("$projectDir/schemas")
+}

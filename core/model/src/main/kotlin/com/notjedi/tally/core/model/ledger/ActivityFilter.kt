@@ -13,6 +13,7 @@ data class ActivityFilter(
     val from: LocalDate? = null,
     val to: LocalDate? = null,
     val search: String = "",
+    val onlySplits: Boolean = false,
 ) {
     val isEmpty get() = this == ActivityFilter()
 }

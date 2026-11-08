@@ -13,6 +13,9 @@ import androidx.room.Upsert
 import androidx.sqlite.db.SupportSQLiteQuery
 import com.notjedi.tally.core.database.entity.AccountEntity
 import com.notjedi.tally.core.database.entity.AccountWithBalanceRow
+import com.notjedi.tally.core.database.entity.AllocationEntity
+import com.notjedi.tally.core.database.entity.SplitEntity
+import com.notjedi.tally.core.database.entity.SplitShareEntity
 import com.notjedi.tally.core.database.entity.CategoryEntity
 import com.notjedi.tally.core.database.entity.CounterpartyAliasEntity
 import com.notjedi.tally.core.database.entity.CounterpartyEntity
@@ -204,22 +207,23 @@ interface TxnDao {
     @Query(TxnSql.SELECT_ROW + " WHERE " + TxnSql.HIDE_IN_LEG_OF_PAIR + " " + TxnSql.ORDER + " LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<TxnRow>>
 
-    @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class])
+    @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class, SplitEntity::class, SplitShareEntity::class, AllocationEntity::class])
     fun pagingSource(query: SupportSQLiteQuery): PagingSource<Int, TxnRow>
 
-    @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class])
+    @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class, SplitEntity::class, SplitShareEntity::class, AllocationEntity::class])
     suspend fun rows(query: SupportSQLiteQuery): List<TxnRow>
 
-    @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class])
+    @RawQuery(observedEntities = [TxnEntity::class, AccountEntity::class, CategoryEntity::class, CounterpartyEntity::class, SplitEntity::class, SplitShareEntity::class, AllocationEntity::class])
     fun observeRows(query: SupportSQLiteQuery): Flow<List<TxnRow>>
 
-    /** Spend and income per day. Transfers and excluded rows never count. */
+    /** Your-share spend, income and amount fronted for friends, per day. Transfers, settlements and excluded rows never count. */
     @Query(
         """
         SELECT local_date,
-               SUM(CASE WHEN type = 'EXPENSE' THEN amount_minor ELSE 0 END) AS spent,
-               SUM(CASE WHEN type = 'INCOME' THEN amount_minor ELSE 0 END) AS income
-        FROM txn
+               SUM(CASE WHEN type = 'EXPENSE' THEN effective_minor ELSE 0 END) AS spent,
+               SUM(CASE WHEN type = 'INCOME' THEN effective_minor ELSE 0 END) AS income,
+               SUM(CASE WHEN type = 'EXPENSE' THEN fronted_minor ELSE 0 END) AS fronted
+        FROM txn_effective
         WHERE local_date BETWEEN :from AND :to
           AND type IN ('EXPENSE', 'INCOME') AND exclude_from_reports = 0
         GROUP BY local_date

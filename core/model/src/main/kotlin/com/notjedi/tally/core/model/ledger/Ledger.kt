@@ -52,9 +52,16 @@ data class Category(
     val archived: Boolean = false,
 )
 
-enum class TransactionType { EXPENSE, INCOME, TRANSFER }
+enum class TransactionType {
+    EXPENSE,
+    INCOME,
+    TRANSFER,
 
-/** Which leg of a transfer a row is. Only set for [TransactionType.TRANSFER]. */
+    /** Paying back / being paid back for a split. Never spend or income. Uses [TransferDirection] IN/OUT. */
+    SETTLEMENT,
+}
+
+/** Which way money moved. Set for [TransactionType.TRANSFER] legs and [TransactionType.SETTLEMENT] rows. */
 enum class TransferDirection { OUT, IN }
 
 enum class TransactionSource { MANUAL, SMS, NOTIFICATION, IMPORT }
@@ -89,6 +96,7 @@ data class TransactionItem(
     val otherAccountName: String?,
     val category: CategorySummary?,
     val counterparty: CounterpartySummary?,
+    val split: SplitSummary? = null,
 ) {
     val id get() = transaction.id
     val type get() = transaction.type
@@ -101,6 +109,15 @@ data class TransactionItem(
                 ?: transaction.note
                 ?: ""
 }
+
+/** What a list row needs to know about a split. */
+data class SplitSummary(
+    val people: Int,
+    val myShare: Money,
+    val paidByMe: Boolean,
+    /** Open debt on this split involving you: positive = owed to you, negative = you owe. */
+    val open: Money,
+)
 
 data class CategorySummary(val id: CategoryId, val name: String, val icon: String, val tone: ToneKey)
 

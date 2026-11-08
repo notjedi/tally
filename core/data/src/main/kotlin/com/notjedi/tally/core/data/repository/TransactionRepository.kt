@@ -9,10 +9,15 @@ import com.notjedi.tally.core.data.mapper.toItem
 import com.notjedi.tally.core.database.DatabaseTransactionRunner
 import com.notjedi.tally.core.database.dao.AccountDao
 import com.notjedi.tally.core.database.dao.CategoryDao
+import com.notjedi.tally.core.database.dao.SplitDao
 import com.notjedi.tally.core.database.dao.TxnDao
 import com.notjedi.tally.core.database.dao.TxnQueryFilter
 import com.notjedi.tally.core.database.dao.TxnSql
+import com.notjedi.tally.core.database.entity.AllocationEntity
+import com.notjedi.tally.core.database.entity.SplitEntity
+import com.notjedi.tally.core.database.entity.SplitShareEntity
 import com.notjedi.tally.core.database.entity.TxnEntity
+import com.notjedi.tally.core.data.split.resplit
 import com.notjedi.tally.core.model.counterparty.CounterpartyId
 import com.notjedi.tally.core.model.ledger.AccountId
 import com.notjedi.tally.core.model.ledger.ActivityFilter
@@ -49,7 +54,14 @@ sealed interface SaveResult {
 }
 
 /** Handed back by [TransactionRepository.delete] so the UI can offer Undo. Opaque on purpose. */
-class DeletedTransaction internal constructor(internal val rows: List<TxnEntity>)
+class DeletedTransaction internal constructor(
+    internal val rows: List<TxnEntity>,
+    internal val splits: List<SplitEntity> = emptyList(),
+    internal val shares: List<SplitShareEntity> = emptyList(),
+    internal val allocations: List<AllocationEntity> = emptyList(),
+    /** Allocations paid by a deleted settlement (they cascade away); Undo re-inserts them. */
+    internal val paymentAllocations: List<AllocationEntity> = emptyList(),
+)
 
 interface TransactionRepository {
     fun activity(filter: ActivityFilter): Flow<PagingData<TransactionItem>>
@@ -77,6 +89,7 @@ interface TransactionRepository {
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultTransactionRepository @Inject constructor(
     private val dao: TxnDao,
+    private val splitDao: SplitDao,
     private val accountDao: AccountDao,
     private val categoryDao: CategoryDao,
     private val settings: SettingsRepository,
@@ -108,7 +121,7 @@ class DefaultTransactionRepository @Inject constructor(
             val cur = s.baseCurrency
             MonthSummary.of(
                 period,
-                rows.map { DayTotal(LocalDate.parse(it.localDate), Money(it.spent, cur), Money(it.income, cur)) },
+                rows.map { DayTotal(LocalDate.parse(it.localDate), Money(it.spent, cur), Money(it.income, cur), Money(it.fronted, cur)) },
                 Money.zero(cur),
             )
         }
@@ -136,6 +149,7 @@ class DefaultTransactionRepository @Inject constructor(
             zone = clock.zone,
             excludeFromReports = out.excludeFromReports,
             editing = TxnId(out.id),
+            paidByOther = out.accountId == null && splitDao.byTxn(out.id) != null,
         )
     }
 
@@ -164,8 +178,20 @@ class DefaultTransactionRepository @Inject constructor(
         val createdAt = previous.minOfOrNull { it.createdAt } ?: now
 
         val rows = buildRows(draft, previous).map { it.toEntity(createdAt, now) }
-        if (previous.isNotEmpty()) dao.delete(previous)
-        dao.insert(rows)
+        val single = previous.size == 1 && rows.size == 1
+        if (single) {
+            // Update in place so a split (and its settlements) attached to this row survives the edit.
+            dao.update(rows)
+            val split = splitDao.byTxn(rows[0].id)
+            when {
+                split == null -> Unit
+                draft.type != TransactionType.EXPENSE -> splitDao.deleteByTxn(rows[0].id)
+                previous[0].amountMinor != rows[0].amountMinor -> resplit(splitDao, rows[0].id, draft.amount!!, now)
+            }
+        } else {
+            if (previous.isNotEmpty()) dao.delete(previous)
+            dao.insert(rows)
+        }
         return SaveResult.Saved(TxnId(rows.first().id))
     }
 
@@ -202,11 +228,23 @@ class DefaultTransactionRepository @Inject constructor(
     private suspend fun deleteInTx(id: TxnId): DeletedTransaction? {
         val row = dao.byId(id.value) ?: return null
         val rows = row.transferId?.let { dao.byTransferId(it) } ?: listOf(row)
+        // Capture everything that cascades with the rows so Undo can bring it all back.
+        val splits = rows.mapNotNull { splitDao.byTxn(it.id) }
+        val shares = splits.flatMap { splitDao.sharesOf(it.id) }
+        val allocations = splits.flatMap { splitDao.allocationsOf(it.id) }
+        val paymentAllocations = rows.flatMap { splitDao.allocationsByPayment(it.id) }
+            .filter { a -> allocations.none { it.id == a.id } }
         dao.delete(rows)
-        return DeletedTransaction(rows)
+        return DeletedTransaction(rows, splits, shares, allocations, paymentAllocations)
     }
 
-    override suspend fun restore(deleted: DeletedTransaction) = tx { dao.insert(deleted.rows) }
+    override suspend fun restore(deleted: DeletedTransaction) = tx {
+        dao.insert(deleted.rows)
+        deleted.splits.forEach { splitDao.insert(it) }
+        if (deleted.shares.isNotEmpty()) splitDao.insertShares(deleted.shares)
+        if (deleted.allocations.isNotEmpty()) splitDao.insertAllocations(deleted.allocations)
+        if (deleted.paymentAllocations.isNotEmpty()) splitDao.insertAllocations(deleted.paymentAllocations)
+    }
 
     /** Turns typed search into SQL filters. "₹3,840" or "38.4" also matches amounts within ±1 major unit. */
     private fun ActivityFilter.toQuery(fractionDigits: Int) = TxnQueryFilter(
@@ -218,6 +256,7 @@ class DefaultTransactionRepository @Inject constructor(
         toDate = to?.toString(),
         search = search.trim().ifEmpty { null },
         searchAmountMinor = amountRange(search, fractionDigits),
+        onlySplits = onlySplits,
     )
 
     private fun amountRange(text: String, digits: Int): LongRange? {

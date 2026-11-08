@@ -1,6 +1,7 @@
 package com.notjedi.tally.core.database
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -9,9 +10,19 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.notjedi.tally.core.database.dao.AccountDao
 import com.notjedi.tally.core.database.dao.CategoryDao
 import com.notjedi.tally.core.database.dao.CounterpartyDao
+import com.notjedi.tally.core.database.dao.GroupDao
+import com.notjedi.tally.core.database.dao.SplitDao
 import com.notjedi.tally.core.database.dao.SettingsDao
 import com.notjedi.tally.core.database.dao.TxnDao
 import com.notjedi.tally.core.database.entity.AccountBalanceView
+import com.notjedi.tally.core.database.entity.AllocationEntity
+import com.notjedi.tally.core.database.entity.GroupMemberEntity
+import com.notjedi.tally.core.database.entity.MyDebtView
+import com.notjedi.tally.core.database.entity.ShareOutstandingView
+import com.notjedi.tally.core.database.entity.SplitEntity
+import com.notjedi.tally.core.database.entity.SplitGroupEntity
+import com.notjedi.tally.core.database.entity.SplitShareEntity
+import com.notjedi.tally.core.database.entity.TxnEffectiveView
 import com.notjedi.tally.core.database.entity.AccountEntity
 import com.notjedi.tally.core.database.entity.CategoryEntity
 import com.notjedi.tally.core.database.entity.CounterpartyAliasEntity
@@ -31,10 +42,16 @@ import com.notjedi.tally.core.database.entity.TxnFts
         TxnEntity::class,
         TxnFts::class,
         CounterpartyFts::class,
+        SplitGroupEntity::class,
+        GroupMemberEntity::class,
+        SplitEntity::class,
+        SplitShareEntity::class,
+        AllocationEntity::class,
     ],
-    views = [AccountBalanceView::class],
-    version = 1,
+    views = [AccountBalanceView::class, TxnEffectiveView::class, ShareOutstandingView::class, MyDebtView::class],
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class TallyDatabase : RoomDatabase() {
     abstract fun settingsDao(): SettingsDao
@@ -42,6 +59,8 @@ abstract class TallyDatabase : RoomDatabase() {
     abstract fun categoryDao(): CategoryDao
     abstract fun counterpartyDao(): CounterpartyDao
     abstract fun txnDao(): TxnDao
+    abstract fun splitDao(): SplitDao
+    abstract fun groupDao(): GroupDao
 
     companion object {
         const val NAME = "tally.db"
