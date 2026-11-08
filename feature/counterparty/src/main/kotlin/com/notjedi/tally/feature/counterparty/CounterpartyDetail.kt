@@ -70,6 +70,7 @@ import com.notjedi.tally.core.model.ledger.Category
 import com.notjedi.tally.core.model.ledger.CategoryKind
 import com.notjedi.tally.core.model.ledger.TransactionItem
 import com.notjedi.tally.core.model.ledger.TxnId
+import com.notjedi.tally.core.model.money.Money
 import com.notjedi.tally.core.model.period.Period
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
@@ -112,7 +113,11 @@ data class CounterpartyDetailUiState(
     val prompt: Prompt? = null,
     val message: String? = null,
     val gone: Boolean = false,
+    /** Net with this person across splits: positive = they owe you. */
+    val balance: Money? = null,
 )
+
+private data class Extras(val prompt: Prompt?, val message: String?, val gone: Boolean, val balance: Money?)
 
 /** Implemented by [CounterpartyDetailViewModel]; return values are ignored by the UI. */
 interface CounterpartyDetailActions {
@@ -137,6 +142,7 @@ class CounterpartyDetailViewModel @Inject constructor(
     settings: SettingsRepository,
     private val merge: MergeCounterparties,
     private val importContact: ImportContact,
+    splits: com.notjedi.tally.core.data.split.SplitRepository,
     clock: Clock,
 ) : ViewModel(), CounterpartyDetailActions {
     val id = CounterpartyId(savedStateHandle.toRoute<CounterpartyDetailRoute>().id)
@@ -154,9 +160,9 @@ class CounterpartyDetailViewModel @Inject constructor(
         combine(detail, monthTotals, transactions.counterpartyTotals(id, null)) { d, m, a -> Triple(d, m, a) },
         recent,
         combine(sameKind, categories.observe(CategoryKind.EXPENSE)) { s, cats -> s to cats },
-        combine(prompt, message, gone) { p, m, g -> Triple(p, m, g) },
-    ) { (d, m, a), r, (s, cats), (p, msg, g) ->
-        CounterpartyDetailUiState(d, m, a, r, s.filter { it.id != id }, cats, p, msg, g)
+        combine(prompt, message, gone, splits.balances()) { p, m, g, b -> Extras(p, m, g, b.firstOrNull { it.person.id == id }?.balance) },
+    ) { (d, m, a), r, (s, cats), x ->
+        CounterpartyDetailUiState(d, m, a, r, s.filter { it.id != id }, cats, x.prompt, x.message, x.gone, x.balance)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CounterpartyDetailUiState())
 
     override fun save(updated: Counterparty): Job = viewModelScope.launch { repo.update(updated) }
@@ -242,6 +248,7 @@ fun CounterpartyDetailScreen(
     onBack: () -> Unit,
     onOpenTxn: (TxnId) -> Unit,
     onPickContact: () -> Unit,
+    onSettle: () -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -278,6 +285,19 @@ fun CounterpartyDetailScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 TotalTile("This month", state.month, Modifier.weight(1f))
                 TotalTile("All time", state.allTime, Modifier.weight(1f))
+            }
+        }
+        state.balance?.takeIf { !it.isZero }?.let { bal ->
+            item {
+                TallyCard(contentPadding = PaddingValues(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(if (bal.isPositive) "${cp.name} owes you" else "You owe ${cp.name}", style = t.caption, color = c.contentTertiary)
+                            AmountText(bal.abs(), t.amountMedium, color = if (bal.isPositive) c.splitStrong else c.expense)
+                        }
+                        TallyButton("Settle up", onSettle, icon = TallyIcons.Link)
+                    }
+                }
             }
         }
         state.message?.let { msg -> item { Text(msg, style = t.captionStrong, color = c.warningStrong) } }

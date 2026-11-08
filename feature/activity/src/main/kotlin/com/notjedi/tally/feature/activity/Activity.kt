@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -89,8 +90,9 @@ data object ActivityRoute
 
 // ---------------------------------------------------------------- state
 
-enum class TypeChip(val label: String, val types: Set<TransactionType>) {
+enum class TypeChip(val label: String, val types: Set<TransactionType>, val onlySplits: Boolean = false) {
     All("All", emptySet()),
+    Splits("Splits", emptySet(), onlySplits = true),
     Expenses("Expenses", setOf(TransactionType.EXPENSE)),
     Income("Income", setOf(TransactionType.INCOME)),
     Transfers("Transfers", setOf(TransactionType.TRANSFER)),
@@ -149,7 +151,7 @@ class ActivityViewModel @Inject constructor(
 
     val rows: Flow<PagingData<ActivityRow>> =
         combine(search.debounce(250), chip, period.filterNotNull()) { q, c, p ->
-            ActivityFilter(types = c.types, from = p.start, to = p.endInclusive, search = q)
+            ActivityFilter(types = c.types, from = p.start, to = p.endInclusive, search = q, onlySplits = c.onlySplits)
         }.flatMapLatest { filter ->
             val today = LocalDate.now(clock)
             transactions.activity(filter).map { page ->
@@ -177,11 +179,11 @@ class ActivityViewModel @Inject constructor(
 
 // ---------------------------------------------------------------- navigation
 
-fun NavGraphBuilder.activityScreen(onOpen: (TxnId) -> Unit) {
+fun NavGraphBuilder.activityScreen(onOpen: (TxnId) -> Unit, onSplit: (TxnId) -> Unit = {}) {
     composable<ActivityRoute> {
         val vm: ActivityViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
-        ActivityScreen(state, vm.rows.collectAsLazyPagingItems(), vm::onAction, onOpen)
+        ActivityScreen(state, vm.rows.collectAsLazyPagingItems(), vm::onAction, onOpen, onSplit)
     }
 }
 
@@ -195,6 +197,7 @@ fun ActivityScreen(
     rows: LazyPagingItems<ActivityRow>,
     onAction: (ActivityAction) -> Unit,
     onOpen: (TxnId) -> Unit,
+    onSplit: (TxnId) -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -244,7 +247,7 @@ fun ActivityScreen(
                     val current = rows[i] as? ActivityRow.Txn ?: return@item
                     val first = rows.peek(i - 1) !is ActivityRow.Txn
                     val last = i + 1 >= rows.itemCount || rows.peek(i + 1) !is ActivityRow.Txn
-                    SwipeRow(current.item, first, last, onOpen = { onOpen(current.item.id) }, onDelete = { onAction(ActivityAction.Delete(current.item.id)) })
+                    SwipeRow(current.item, first, last, onOpen = { onOpen(current.item.id) }, onDelete = { onAction(ActivityAction.Delete(current.item.id)) }, onSplit = { onSplit(current.item.id) })
                 }
                 null -> Unit
             }
@@ -277,10 +280,18 @@ private fun MonthHeader(state: ActivityUiState, onAction: (ActivityAction) -> Un
 
 /** A row inside the day's card. Swipe left to delete (undo comes from the snackbar). */
 @Composable
-private fun SwipeRow(item: TransactionItem, first: Boolean, last: Boolean, onOpen: () -> Unit, onDelete: () -> Unit) {
+private fun SwipeRow(item: TransactionItem, first: Boolean, last: Boolean, onOpen: () -> Unit, onDelete: () -> Unit, onSplit: () -> Unit) {
     val c = TallyTheme.colors
+    val canSplit = item.type == TransactionType.EXPENSE
     val swipe = rememberSwipeToDismissBoxState(
-        confirmValueChange = { v -> if (v == SwipeToDismissBoxValue.EndToStart) onDelete(); v == SwipeToDismissBoxValue.EndToStart },
+        confirmValueChange = { v ->
+            when (v) {
+                SwipeToDismissBoxValue.EndToStart -> { onDelete(); true }
+                // Swipe right opens the split editor; the row springs back.
+                SwipeToDismissBoxValue.StartToEnd -> { onSplit(); false }
+                else -> false
+            }
+        },
     )
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(
         topStart = if (first) 24.dp else 0.dp, topEnd = if (first) 24.dp else 0.dp,
@@ -289,12 +300,16 @@ private fun SwipeRow(item: TransactionItem, first: Boolean, last: Boolean, onOpe
     Box(Modifier.fillMaxWidth().clip(shape).background(c.surface)) {
         SwipeToDismissBox(
             state = swipe,
-            enableDismissFromStartToEnd = false,
+            enableDismissFromStartToEnd = canSplit,
             backgroundContent = {
-                Box(Modifier.fillMaxSize().background(c.expense).padding(horizontal = 24.dp), contentAlignment = Alignment.CenterEnd) {
+                val toSplit = swipe.dismissDirection == SwipeToDismissBoxValue.StartToEnd
+                Box(
+                    Modifier.fillMaxSize().background(if (toSplit) c.split else c.expense).padding(horizontal = 24.dp),
+                    contentAlignment = if (toSplit) Alignment.CenterStart else Alignment.CenterEnd,
+                ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(TallyIcons.Trash, null, Modifier.size(18.dp), tint = c.onInverseSurface)
-                        Text("Delete", style = TallyTheme.typography.micro, color = c.onInverseSurface)
+                        Icon(if (toSplit) TallyIcons.Split else TallyIcons.Trash, null, Modifier.size(18.dp), tint = Color.White)
+                        Text(if (toSplit) "Split" else "Delete", style = TallyTheme.typography.micro, color = Color.White)
                     }
                 }
             },

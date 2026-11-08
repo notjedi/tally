@@ -139,6 +139,22 @@ fun AddTxnScreen(state: AddTxnUiState, onAction: (AddTxnAction) -> Unit, onClose
             CounterpartyField(state) { sheet = Sheet.Counterparty }
         }
 
+        if (state.type == TransactionType.EXPENSE && !state.editing) {
+            Spacer(Modifier.height(12.dp))
+            Row(
+                Modifier.fillMaxWidth().clip(TallyShapes.Card).background(c.splitContainer).padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                com.notjedi.tally.core.designsystem.component.IconTile(TallyIcons.Split, c.split, c.onInverseSurface.takeIf { !c.isDark } ?: c.background, size = 38.dp, iconSize = 18.dp)
+                Column(Modifier.weight(1f)) {
+                    Text("Split this", style = t.label, color = c.splitInk)
+                    Text("Pick people and how to divide it next", style = t.caption, color = c.splitStrong)
+                }
+                TallySwitch(state.splitAfterSave, { onAction(AddTxnAction.SetSplit(it)) }, checkedColor = c.splitStrong)
+            }
+        }
+
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {

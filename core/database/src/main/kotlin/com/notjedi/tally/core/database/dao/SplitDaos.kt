@@ -98,6 +98,10 @@ interface SplitDao {
     )
     suspend fun openShares(personId: String, theyOwe: Boolean): List<OpenShareRow>
 
+    /** Your net with each group (positive = the group owes you). */
+    @Query("SELECT group_id AS person_id, SUM(amount_minor) AS balance_minor, COUNT(*) AS open_count FROM my_debt WHERE group_id IS NOT NULL GROUP BY group_id")
+    fun observeGroupNets(): Flow<List<PersonBalanceRow>>
+
     @Query("SELECT COALESCE(SUM(t.amount_minor), 0) FROM split s JOIN txn t ON t.id = s.txn_id WHERE s.group_id = :groupId")
     fun observeGroupSpend(groupId: String): Flow<Long>
 

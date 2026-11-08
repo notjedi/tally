@@ -14,6 +14,7 @@ import com.notjedi.tally.core.model.ledger.CategorySummary
 import com.notjedi.tally.core.model.ledger.CounterpartySummary
 import com.notjedi.tally.core.model.ledger.DayTotal
 import com.notjedi.tally.core.model.ledger.MonthSummary
+import com.notjedi.tally.core.model.ledger.SplitSummary
 import com.notjedi.tally.core.model.ledger.ToneKey
 import com.notjedi.tally.core.model.ledger.Transaction
 import com.notjedi.tally.core.model.ledger.TransactionItem
@@ -56,8 +57,9 @@ object SampleData {
     private fun txn(
         id: String, type: TransactionType, amount: String, date: LocalDate, hour: Int,
         account: Account? = hdfc, category: Category? = null, cp: Counterparty? = null, note: String? = null,
-        direction: TransferDirection? = null, other: Account? = null,
+        direction: TransferDirection? = null, other: Account? = null, split: SplitSummary? = null,
     ) = TransactionItem(
+        split = split,
         transaction = Transaction(
             id = TxnId(id), type = type, direction = direction, accountId = account?.id, amount = rs(amount),
             transferId = if (type == TransactionType.TRANSFER) TransferId("t-$id") else null,
@@ -72,7 +74,7 @@ object SampleData {
     )
 
     val items = listOf(
-        txn("t1", TransactionType.EXPENSE, "3840", today, 21, category = food, cp = toit, note = "Friday night"),
+        txn("t1", TransactionType.EXPENSE, "3840", today, 21, category = food, cp = toit, note = "Friday night", split = SplitSummary(4, rs("960"), true, rs("2880"))),
         txn("t2", TransactionType.INCOME, "2400", today, 19, category = salary, cp = arjun),
         txn("t3", TransactionType.EXPENSE, "238", today, 9, category = transport),
         txn("t4", TransactionType.EXPENSE, "1186", today.minusDays(1), 20, category = groceries, cp = zepto),
@@ -87,8 +89,12 @@ object SampleData {
         val spentByDay = listOf(1200, 2400, 900, 1600, 3100, 450, 1300, 1800, 1000, 2500, 700, 2000, 1250, 2900, 1600, 800, 1450, 2350, 1000, 1900, 3300, 1350, 2606, 4078)
         val totals = spentByDay.mapIndexed { i, v ->
             val d = period.start.plusDays(i.toLong())
-            DayTotal(d, rs(v.toString()), if (i == 0) rs("124000") else rs("0"))
+            DayTotal(d, rs(v.toString()), if (i == 0) rs("124000") else rs("0"), rs(listOf(0, 1400, 0, 0, 2200, 0, 0, 1000, 0, 0, 0, 1800, 0, 0, 0, 0, 800, 0, 0, 1600, 2600, 0, 0, 2880)[i].toString()))
         }
         MonthSummary.of(period, totals, Money.zero(inr))
     }
+
+    val meera = Counterparty(CounterpartyId("meera"), CounterpartyKind.PERSON, "Meera Shah", tone = ToneKey.Sun)
+    val rahul = Counterparty(CounterpartyId("rahul"), CounterpartyKind.PERSON, "Rahul V", tone = ToneKey.Mint)
+    val me = Counterparty(CounterpartyId("me"), CounterpartyKind.PERSON, "Me", tone = ToneKey.Lilac, isSelf = true)
 }

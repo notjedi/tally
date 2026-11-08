@@ -42,6 +42,12 @@ import com.notjedi.tally.feature.counterparty.CounterpartyListRoute
 import com.notjedi.tally.feature.counterparty.counterpartyScreens
 import com.notjedi.tally.feature.home.HomeRoute
 import com.notjedi.tally.feature.settings.SettingsRoute
+import com.notjedi.tally.feature.splits.GroupRoute
+import com.notjedi.tally.feature.splits.SettleUpRoute
+import com.notjedi.tally.feature.splits.SplitEditorRoute
+import com.notjedi.tally.feature.splits.SplitsHubRoute
+import com.notjedi.tally.feature.splits.splitEditorScreen
+import com.notjedi.tally.feature.splits.splitsScreens
 import com.notjedi.tally.feature.settings.settingsScreens
 import com.notjedi.tally.feature.home.homeScreen
 import com.notjedi.tally.feature.transaction.AddTxnRoute
@@ -58,7 +64,6 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import javax.inject.Inject
 
-@Serializable data object SplitsRoute
 @Serializable data object InsightsRoute
 @Serializable data object GalleryRoute
 
@@ -86,7 +91,7 @@ class ShellViewModel @Inject constructor(val undo: UndoCenter, private val trans
     fun restore(e: UndoCenter.Event) = viewModelScope.launch { transactions.restore(e.deleted) }
 }
 
-private val tabs = listOf<Any>(HomeRoute, ActivityRoute, SplitsRoute, InsightsRoute)
+private val tabs = listOf<Any>(HomeRoute, ActivityRoute, SplitsHubRoute, InsightsRoute)
 
 @Composable
 fun TallyAppShell(nav: NavHostController = rememberNavController()) {
@@ -117,10 +122,18 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onAdd = { nav.navigate(AddTxnRoute()) },
                 onSettings = { nav.navigate(SettingsRoute) },
             )
-            activityScreen(onOpen = { nav.navigate(TxnDetailRoute(it.value)) })
-            composable<SplitsRoute> {
-                ComingSoonScreen("Splits", "Split bills with friends, track who owes what, and settle up. Arrives in Phase 2.")
-            }
+            activityScreen(
+                onOpen = { nav.navigate(TxnDetailRoute(it.value)) },
+                onSplit = { nav.navigate(SplitEditorRoute(it.value)) },
+            )
+            splitEditorScreen(onClose = { nav.popBackStack() })
+            splitsScreens(
+                onBack = { nav.popBackStack() },
+                onOpenGroup = { nav.navigate(GroupRoute(it)) },
+                onOpenPerson = { nav.navigate(CounterpartyDetailRoute(it)) },
+                onOpenTxn = { nav.navigate(TxnDetailRoute(it)) },
+                onSettle = { nav.navigate(SettleUpRoute(it)) },
+            )
             composable<InsightsRoute> {
                 ComingSoonScreen("Insights", "Your-share analytics and Ask Tally, the on-device assistant. Arrives in Phase 6.")
             }
@@ -128,6 +141,10 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onClose = { nav.popBackStack() },
                 onEdit = { nav.navigate(AddTxnRoute(editId = it)) },
                 onOpenCounterparty = { nav.navigate(CounterpartyDetailRoute(it)) },
+                onSplit = { nav.navigate(SplitEditorRoute(it)) },
+                onSettle = { nav.navigate(SettleUpRoute(it)) },
+                // "Split this" on Add: replace the Add screen with the editor.
+                onSplitNew = { id -> nav.navigate(SplitEditorRoute(id)) { popUpTo<AddTxnRoute> { inclusive = true } } },
             )
             settingsScreens(
                 navigate = { nav.navigate(it) },
@@ -139,6 +156,7 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onBack = { nav.popBackStack() },
                 onOpen = { nav.navigate(CounterpartyDetailRoute(it.value)) },
                 onOpenTxn = { nav.navigate(TxnDetailRoute(it.value)) },
+                onSettle = { nav.navigate(SettleUpRoute(it.value)) },
             )
             composable<GalleryRoute> { DesignSystemGallery(dark = TallyTheme.colors.isDark, onToggleTheme = {}) }
         }

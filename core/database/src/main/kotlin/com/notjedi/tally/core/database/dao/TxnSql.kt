@@ -15,6 +15,7 @@ data class TxnQueryFilter(
     val search: String? = null,
     /** Only split transactions. */
     val onlySplits: Boolean = false,
+    val groupId: String? = null,
     /** Amount range to match when the search text looks like a number. */
     val searchAmountMinor: LongRange? = null,
     val limit: Int? = null,
@@ -71,6 +72,7 @@ object TxnSql {
         }
         filter.counterpartyId?.let { where += "t.counterparty_id = ?"; args += it }
         if (filter.onlySplits) where += "sp.id IS NOT NULL"
+        filter.groupId?.let { where += "sp.group_id = ?"; args += it }
         filter.fromDate?.let { where += "t.local_date >= ?"; args += it }
         filter.toDate?.let { where += "t.local_date <= ?"; args += it }
 

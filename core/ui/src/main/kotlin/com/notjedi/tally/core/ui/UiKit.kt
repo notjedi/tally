@@ -29,6 +29,7 @@ import com.notjedi.tally.core.designsystem.component.EmptyState
 import com.notjedi.tally.core.designsystem.component.IconTile
 import com.notjedi.tally.core.designsystem.component.MonogramTile
 import com.notjedi.tally.core.designsystem.component.TallyAvatar
+import com.notjedi.tally.core.designsystem.component.SplitPill
 import com.notjedi.tally.core.designsystem.component.TallyPill
 import com.notjedi.tally.core.designsystem.component.TransactionRow
 import com.notjedi.tally.core.designsystem.icon.TallyIcons
@@ -41,6 +42,7 @@ import com.notjedi.tally.core.model.ledger.AccountType
 import com.notjedi.tally.core.model.ledger.ToneKey
 import com.notjedi.tally.core.model.ledger.TransactionItem
 import com.notjedi.tally.core.model.ledger.TransactionType
+import com.notjedi.tally.core.model.ledger.TransferDirection
 import com.notjedi.tally.core.model.money.Money
 import java.io.File
 import java.time.LocalDate
@@ -163,24 +165,37 @@ fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: 
     val fmt = LocalMoneyFormatter.current
     val txn = item.transaction
     val cp = item.counterparty
+    val split = item.split
+    val settlementIn = txn.type == TransactionType.SETTLEMENT && txn.direction == TransferDirection.IN
     val (amount, color) = when (txn.type) {
         TransactionType.EXPENSE -> fmt.format(-txn.amount) to c.content
         TransactionType.INCOME -> fmt.format(txn.amount, sign = SignStyle.Always) to c.income
         TransactionType.TRANSFER -> fmt.format(txn.amount, sign = SignStyle.Never) to c.contentSecondary
+        TransactionType.SETTLEMENT -> fmt.format(if (settlementIn) txn.amount else -txn.amount, sign = SignStyle.Always) to c.splitStrong
     }
     val subtitle = when (txn.type) {
         TransactionType.TRANSFER -> "Transfer"
+        TransactionType.SETTLEMENT -> listOfNotNull(if (settlementIn) "Paid you back" else "You paid back", item.accountName).joinToString(" · ")
         else -> listOfNotNull(
             // When the title already is the category, don't repeat it.
             item.category?.name?.takeIf { cp != null },
-            item.accountName ?: "Paid by someone else",
+            item.accountName ?: "Paid by a friend",
         ).joinToString(" · ")
+    }
+    // Split rows: who still owes what on this bill.
+    val (meta, metaColor) = when {
+        split == null -> null to c.contentTertiary
+        split.open.isPositive -> "${fmt.format(split.open)} owed" to c.splitStrong
+        split.open.isNegative -> "You owe ${fmt.format(split.open.abs())}" to c.expense
+        else -> "Settled" to c.income
     }
     TransactionRow(
         title = item.title,
         subtitle = subtitle,
         amount = amount,
         amountColor = color,
+        meta = meta,
+        metaColor = metaColor,
         modifier = modifier,
         onClick = onClick,
         leading = {
@@ -193,8 +208,17 @@ fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: 
                 else -> IconTile(TallyIcons.Grid, Tone.Neutral)
             }
         },
-        badges = txn.note?.takeIf { cp != null || item.category == null }?.let { note ->
-            { TallyPill(note, c.background, c.contentSecondary) }
+        badges = when {
+            split != null -> {
+                {
+                    SplitPill("Split · ${split.people}")
+                    TallyPill("Your share ${fmt.format(split.myShare)}", c.background, c.contentSecondary)
+                }
+            }
+            txn.note != null && (cp != null || item.category == null) -> {
+                { TallyPill(txn.note!!, c.background, c.contentSecondary) }
+            }
+            else -> null
         },
     )
 }

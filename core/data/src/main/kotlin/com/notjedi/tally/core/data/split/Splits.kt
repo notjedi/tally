@@ -82,6 +82,9 @@ interface SplitRepository {
     fun balances(): Flow<List<PersonBalance>>
     fun net(): Flow<NetBalance>
     fun groupBalances(groupId: GroupId): Flow<List<PersonBalance>>
+
+    /** Your net with each group: positive = owed to you. */
+    fun groupNets(): Flow<Map<GroupId, Money>>
     suspend fun prefill(txnId: TxnId): SplitPrefill
     suspend fun selfId(): CounterpartyId
 }
@@ -200,6 +203,9 @@ class DefaultSplitRepository @Inject constructor(
                 PersonBalance(p, Money(r.balanceMinor, s.baseCurrency), r.openCount)
             }
         }
+
+    override fun groupNets(): Flow<Map<GroupId, Money>> =
+        combine(dao.observeGroupNets(), settings.settings) { rows, s -> rows.associate { GroupId(it.personId) to Money(it.balanceMinor, s.baseCurrency) } }
 
     override suspend fun prefill(txnId: TxnId): SplitPrefill {
         val self = selfId()

@@ -14,6 +14,8 @@ data class ActivityFilter(
     val to: LocalDate? = null,
     val search: String = "",
     val onlySplits: Boolean = false,
+    /** Split group id (core:model keeps it as a string to avoid a package cycle). */
+    val groupId: String? = null,
 ) {
     val isEmpty get() = this == ActivityFilter()
 }

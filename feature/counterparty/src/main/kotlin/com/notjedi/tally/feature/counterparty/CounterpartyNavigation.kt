@@ -15,6 +15,7 @@ fun NavGraphBuilder.counterpartyScreens(
     onBack: () -> Unit,
     onOpen: (CounterpartyId) -> Unit,
     onOpenTxn: (TxnId) -> Unit,
+    onSettle: (CounterpartyId) -> Unit = {},
 ) {
     composable<CounterpartyListRoute> {
         val vm: CounterpartyListViewModel = hiltViewModel()
@@ -31,6 +32,6 @@ fun NavGraphBuilder.counterpartyScreens(
         val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickContact()) { uri ->
             uri?.let { vm.linkContact(it.toString()) }
         }
-        CounterpartyDetailScreen(state, vm, onBack, onOpenTxn, onPickContact = { picker.launch(null) })
+        CounterpartyDetailScreen(state, vm, onBack, onOpenTxn, onPickContact = { picker.launch(null) }, onSettle = { onSettle(vm.id) })
     }
 }
