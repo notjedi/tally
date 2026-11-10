@@ -41,6 +41,7 @@ interface SettingsRepository {
     suspend fun setContactsSyncEnabled(enabled: Boolean)
     suspend fun setContactsWeeklySync(enabled: Boolean)
     suspend fun setContactsLastSynced(atMillis: Long)
+    suspend fun setAppLock(enabled: Boolean)
 }
 
 /** Period containing [Clock]'s today for the current settings. */
@@ -62,6 +63,7 @@ class DefaultSettingsRepository @Inject constructor(
             contactsSyncEnabled = p[CONTACTS_SYNC] ?: false,
             contactsWeeklySync = p[CONTACTS_WEEKLY] ?: true,
             contactsLastSyncedAtMillis = p[CONTACTS_LAST],
+            appLock = p[APP_LOCK] ?: false,
         )
     }.distinctUntilChanged()
 
@@ -86,6 +88,7 @@ class DefaultSettingsRepository @Inject constructor(
     override suspend fun setContactsSyncEnabled(enabled: Boolean) { store.edit { it[CONTACTS_SYNC] = enabled } }
     override suspend fun setContactsWeeklySync(enabled: Boolean) { store.edit { it[CONTACTS_WEEKLY] = enabled } }
     override suspend fun setContactsLastSynced(atMillis: Long) { store.edit { it[CONTACTS_LAST] = atMillis } }
+    override suspend fun setAppLock(enabled: Boolean) { store.edit { it[APP_LOCK] = enabled } }
 
     companion object {
         val DEFAULTS = Settings(CurrencyUnit.INR, 1, DayOfWeek.MONDAY, null, null, null)
@@ -95,5 +98,6 @@ class DefaultSettingsRepository @Inject constructor(
         private val CONTACTS_SYNC = booleanPreferencesKey("contacts_sync_enabled")
         private val CONTACTS_WEEKLY = booleanPreferencesKey("contacts_weekly_sync")
         private val CONTACTS_LAST = longPreferencesKey("contacts_last_synced_at")
+        private val APP_LOCK = booleanPreferencesKey("app_lock")
     }
 }
