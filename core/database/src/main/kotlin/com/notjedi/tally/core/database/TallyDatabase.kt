@@ -8,6 +8,7 @@ import androidx.room.RoomDatabase
 import androidx.room.withTransaction
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.notjedi.tally.core.database.dao.AccountDao
+import com.notjedi.tally.core.database.dao.AttributionDao
 import com.notjedi.tally.core.database.dao.CategoryDao
 import com.notjedi.tally.core.database.dao.CounterpartyDao
 import com.notjedi.tally.core.database.dao.GroupDao
@@ -49,7 +50,7 @@ import com.notjedi.tally.core.database.entity.TxnFts
         AllocationEntity::class,
     ],
     views = [AccountBalanceView::class, TxnEffectiveView::class, ShareOutstandingView::class, MyDebtView::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
     autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
@@ -61,13 +62,14 @@ abstract class TallyDatabase : RoomDatabase() {
     abstract fun txnDao(): TxnDao
     abstract fun splitDao(): SplitDao
     abstract fun groupDao(): GroupDao
+    abstract fun attributionDao(): AttributionDao
 
     companion object {
         const val NAME = "tally.db"
 
         /**
          * The only way to build the database, so the app and tests behave the same.
-         * Never uses destructive migration fallback: a missing migration must fail loudly.
+         * Pre-release: from v3 on there are no hand-written migrations; an upgrade without one clears the data.
          */
         fun build(context: Context, inMemory: Boolean = false): TallyDatabase {
             val builder = if (inMemory) {
@@ -83,6 +85,7 @@ abstract class TallyDatabase : RoomDatabase() {
                         }
                     },
                 )
+                .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
         }
     }

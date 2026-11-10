@@ -154,6 +154,8 @@ data class TxnEntity(
     @ColumnInfo(name = "exclude_from_reports") val excludeFromReports: Boolean,
     @ColumnInfo(name = "created_at") val createdAt: Long,
     @ColumnInfo(name = "updated_at") val updatedAt: Long,
+    /** Review state for money with a person (Phase 3): null = not reviewed, see [AttributionState]. */
+    val attribution: String? = null,
 )
 
 /** Full-text index over transaction notes. Kept in sync by Room triggers. */
@@ -314,7 +316,8 @@ data class AllocationEntity(
 )
 
 /**
- * What each transaction costs you: your share if it's split, else the full amount.
+ * What each transaction costs you: your share if it's split, else the full amount,
+ * minus whatever part of it settles splits (Phase 3 attribution) — that part isn't income or spend.
  * [frontedMinor] = what you paid for others on splits you paid.
  */
 @DatabaseView(
@@ -322,7 +325,8 @@ data class AllocationEntity(
     value = """
         SELECT t.id AS id, t.local_date AS local_date, t.type AS type, t.category_id AS category_id,
                t.exclude_from_reports AS exclude_from_reports, t.amount_minor AS gross_minor,
-               CASE WHEN s.id IS NULL THEN t.amount_minor ELSE COALESCE(me.amount_minor, 0) END AS effective_minor,
+               MAX(0, CASE WHEN s.id IS NULL THEN t.amount_minor ELSE COALESCE(me.amount_minor, 0) END
+                      - COALESCE((SELECT SUM(al.amount_minor) FROM allocation al WHERE al.txn_id = t.id), 0)) AS effective_minor,
                CASE WHEN s.id IS NOT NULL AND s.paid_by_counterparty_id = st.self_counterparty_id
                     THEN t.amount_minor - COALESCE(me.amount_minor, 0) ELSE 0 END AS fronted_minor
         FROM txn t
@@ -416,4 +420,52 @@ data class GroupWithMembers(
     @Embedded val group: SplitGroupEntity,
     @Relation(parentColumn = "id", entityColumn = "group_id")
     val members: List<GroupMemberEntity>,
+)
+
+// ================================================================ Schema v3: attribution
+
+/** An open (or settled) share with what a list row needs. [thisMinor] = what the txn being attributed already put on it. */
+data class ShareLineRow(
+    @ColumnInfo(name = "share_id") val shareId: String,
+    @ColumnInfo(name = "split_id") val splitId: String,
+    @ColumnInfo(name = "txn_id") val txnId: String,
+    val note: String?,
+    @ColumnInfo(name = "cp_name") val counterpartyName: String?,
+    @ColumnInfo(name = "category_name") val categoryName: String?,
+    @ColumnInfo(name = "category_icon") val categoryIcon: String?,
+    @ColumnInfo(name = "category_tone") val categoryTone: String?,
+    @ColumnInfo(name = "group_name") val groupName: String?,
+    @ColumnInfo(name = "local_date") val localDate: String,
+    @ColumnInfo(name = "amount_minor") val amountMinor: Long,
+    /** Still owed, not counting [thisMinor]. */
+    @ColumnInfo(name = "left_minor") val leftMinor: Long,
+    @ColumnInfo(name = "this_minor") val thisMinor: Long,
+)
+
+/** Money with a person that may pay back splits. */
+data class CandidateRow(
+    val id: String,
+    val type: String,
+    @ColumnInfo(name = "amount_minor") val amountMinor: Long,
+    @ColumnInfo(name = "counterparty_id") val counterpartyId: String,
+    @ColumnInfo(name = "local_date") val localDate: String,
+    @ColumnInfo(name = "occurred_at") val occurredAt: Long,
+    @ColumnInfo(name = "account_name") val accountName: String?,
+    val attribution: String?,
+    @ColumnInfo(name = "allocated_minor") val allocatedMinor: Long,
+    /** Net with the person: + they owe you. */
+    @ColumnInfo(name = "balance_minor") val balanceMinor: Long,
+)
+
+/** One allocation paid by a transaction, with the split it settled. */
+data class PaidShareRow(
+    @ColumnInfo(name = "share_id") val shareId: String,
+    @ColumnInfo(name = "amount_minor") val amountMinor: Long,
+    @ColumnInfo(name = "split_txn_id") val splitTxnId: String,
+    val note: String?,
+    @ColumnInfo(name = "cp_name") val counterpartyName: String?,
+    @ColumnInfo(name = "category_name") val categoryName: String?,
+    @ColumnInfo(name = "category_icon") val categoryIcon: String?,
+    @ColumnInfo(name = "category_tone") val categoryTone: String?,
+    @ColumnInfo(name = "local_date") val localDate: String,
 )

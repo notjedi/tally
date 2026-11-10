@@ -23,4 +23,5 @@ object DatabaseModule {
     @Provides fun txnDao(db: TallyDatabase) = db.txnDao()
     @Provides fun splitDao(db: TallyDatabase) = db.splitDao()
     @Provides fun groupDao(db: TallyDatabase) = db.groupDao()
+    @Provides fun attributionDao(db: TallyDatabase) = db.attributionDao()
 }

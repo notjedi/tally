@@ -105,4 +105,30 @@ class SplitViewsTest {
         assertNull(db.splitDao().byTxn("dinner"))
         assertEquals(1, db.splitDao().count())
     }
+
+    @Test
+    fun `income that pays back a split stops counting as income, only the rest counts`() = runTest {
+        val credit = txn("credit", "hdfc", 15_000, "2026-11-22").copy(type = "INCOME", categoryId = null, counterpartyId = "arjun")
+        db.txnDao().insert(listOf(credit))
+        assertEquals(15_000L, db.txnDao().observeDayTotals("2026-11-22", "2026-11-22").first().single().income)
+        // Arjun owes you net −₹200 (you owe him) → not a candidate for "they owe you" yet.
+        assertEquals(emptyList<String>(), db.attributionDao().observeCandidates("2026-01-01", null, false).first().map { it.id })
+
+        db.splitDao().insertAllocations(listOf(AllocationEntity("p1", "s1-arjun", "credit", 10_000, "PAYMENT", 0)))
+        assertEquals(5_000L, db.txnDao().observeDayTotals("2026-11-22", "2026-11-22").first().single().income)
+        val lines = db.attributionDao().shareLines("arjun", theyOwe = true, exclude = "credit")
+        assertEquals(10_000L to 10_000L, lines.single().leftMinor to lines.single().thisMinor)
+        assertEquals(0L, db.attributionDao().shareLines("arjun", theyOwe = true, exclude = "").single().leftMinor)
+        assertEquals(listOf("s1-arjun"), db.attributionDao().observePaidBy("credit").first().map { it.shareId })
+    }
+
+    @Test
+    fun `queue holds unreviewed income from people who owe you`() = runTest {
+        db.txnDao().insert(listOf(txn("m", "hdfc", 10_000, "2026-11-22").copy(type = "INCOME", categoryId = null, counterpartyId = "meera")))
+        val dao = db.attributionDao()
+        assertEquals(listOf("m"), dao.observeCandidates("2026-11-01", null, false).first().map { it.id })
+        assertEquals(emptyList<String>(), dao.observeCandidates("2026-11-23", null, false).first().map { it.id })
+        dao.setState("m", "DISMISSED", 1)
+        assertEquals(emptyList<String>(), dao.observeCandidates("2026-11-01", null, false).first().map { it.id })
+    }
 }
