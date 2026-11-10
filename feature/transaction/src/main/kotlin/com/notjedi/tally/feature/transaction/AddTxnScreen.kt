@@ -135,12 +135,13 @@ fun AddTxnScreen(
             Spacer(Modifier.width(44.dp))
         }
 
-        // Amount
-        AmountDisplay(state)
-
         // Note. The hint shows only while the field is empty and not being typed in. Closing the
         // keyboard (Back) also leaves the field, so the hint comes back.
         var noteFocused by remember { mutableStateOf(false) }
+
+        // Amount. Its caret hides while you type a note, so there's only one cursor on screen.
+        AmountDisplay(state, caretVisible = !noteFocused)
+
         val imeVisible = WindowInsets.isImeVisible
         LaunchedEffect(imeVisible) { if (!imeVisible) focus.clearFocus() }
         BasicTextField(
@@ -274,7 +275,7 @@ fun AddTxnScreen(
 }
 
 @Composable
-private fun AmountDisplay(state: AddTxnUiState) {
+private fun AmountDisplay(state: AddTxnUiState, caretVisible: Boolean = true) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     val fmt = LocalMoneyFormatter.current
@@ -312,7 +313,7 @@ private fun AmountDisplay(state: AddTxnUiState) {
                 maxLines = 1,
             )
             Spacer(Modifier.width(4.dp))
-            AmountCaret()
+            AmountCaret(visible = caretVisible, restartKey = state.expression)
         }
         val live = (state.result as? AmountResult.Valid)?.money
         val hasOp = state.expression.any { it == '+' || it == '−' || it == '×' }

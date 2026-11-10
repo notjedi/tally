@@ -7,9 +7,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,22 +23,30 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.notjedi.tally.core.designsystem.icon.TallyIcons
 import com.notjedi.tally.core.designsystem.theme.TallyShapes
 import com.notjedi.tally.core.designsystem.theme.TallyTheme
+import kotlinx.coroutines.delay
 
 enum class SegmentedStyle {
     /** Selected segment is a white raised card (method picker, Plan tabs). */
@@ -152,6 +163,7 @@ fun TallySwitch(
 }
 
 /** Search field: "Search merchant, note or ₹ amount". */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TallySearchField(
     value: String,
@@ -163,6 +175,21 @@ fun TallySearchField(
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
+
+    // Closing the keyboard (Back) also leaves the field, so the cursor stops blinking. Only once
+    // the keyboard has been up: right after the field takes focus it hasn't opened yet.
+    val focus = LocalFocusManager.current
+    var focused by remember { mutableStateOf(false) }
+    var keyboardShown by remember { mutableStateOf(false) }
+    val imeVisible = WindowInsets.isImeVisible
+    LaunchedEffect(focused, imeVisible) {
+        when {
+            !focused -> keyboardShown = false
+            imeVisible -> keyboardShown = true
+            keyboardShown -> focus.clearFocus()
+        }
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -182,7 +209,10 @@ fun TallySearchField(
                 singleLine = true,
                 textStyle = t.body.copy(color = c.content),
                 cursorBrush = SolidColor(c.content),
-                modifier = Modifier.fillMaxWidth().then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                    .onFocusChanged { focused = it.isFocused },
             )
         }
         if (onMic != null) {
@@ -246,17 +276,32 @@ fun TallyKeypad(onKey: (KeypadKey) -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** Text-cursor bar shown after the entered amount. */
+/**
+ * Text-cursor bar shown after the entered amount. Blinks like Android's own cursor (500ms on,
+ * 500ms off) and turns solid again each time [restartKey] changes, so it stays lit while you type.
+ * [visible] false hides it without moving the amount, e.g. while another field has the keyboard.
+ */
 @Composable
-fun AmountCaret(modifier: Modifier = Modifier) {
+fun AmountCaret(modifier: Modifier = Modifier, visible: Boolean = true, restartKey: Any? = null) {
+    var lit by remember { mutableStateOf(true) }
+    LaunchedEffect(visible, restartKey) {
+        lit = visible
+        while (visible) {
+            delay(CARET_BLINK_MS)
+            lit = !lit
+        }
+    }
     Box(
         modifier
+            .graphicsLayer { alpha = if (lit) 1f else 0f }
             .width(3.dp)
             .height(52.dp)
             .clip(RoundedCornerShape(2.dp))
             .background(TallyTheme.colors.accent),
     )
 }
+
+private const val CARET_BLINK_MS = 500L
 
 /** Labelled single-line field in a card ("Name", "Opening balance"). */
 @Composable
