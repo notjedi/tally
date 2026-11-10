@@ -118,18 +118,25 @@ class HomeViewModel @Inject constructor(
     }
 }
 
-fun NavGraphBuilder.homeScreen(onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit, onAdd: () -> Unit, onSettings: () -> Unit) {
+fun NavGraphBuilder.homeScreen(onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit, onAdd: () -> Unit, onSettings: () -> Unit, onSearch: () -> Unit = onSeeAll) {
     composable<HomeRoute> {
         val vm: HomeViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
-        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings) }
+        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings, onSearch) }
     }
 }
 
 private val monthFormat = DateTimeFormatter.ofPattern("MMMM", Locale.ENGLISH)
 
 @Composable
-fun HomeScreen(state: HomeUiState, onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit, onAdd: () -> Unit, onSettings: () -> Unit) {
+fun HomeScreen(
+    state: HomeUiState,
+    onOpen: (TxnId) -> Unit,
+    onSeeAll: () -> Unit,
+    onAdd: () -> Unit,
+    onSettings: () -> Unit,
+    onSearch: () -> Unit = onSeeAll,
+) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     Column(
@@ -143,7 +150,7 @@ fun HomeScreen(state: HomeUiState, onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit
                 Text("${state.greeting},".takeIf { state.name != null } ?: state.greeting, style = t.greeting, color = c.contentSecondary)
                 Text(state.name ?: "Tally", style = t.titleLarge, color = c.content)
             }
-            TallyIconButton(TallyIcons.Search, "Search", onSeeAll)
+            TallyIconButton(TallyIcons.Search, "Search", onSearch)
             TallyIconButton(TallyIcons.Settings, "Settings", onSettings)
         }
 

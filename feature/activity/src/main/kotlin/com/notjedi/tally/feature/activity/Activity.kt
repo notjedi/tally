@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SwipeToDismissBox
@@ -25,12 +26,15 @@ import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
@@ -126,6 +130,9 @@ sealed interface ActivityAction {
     data object PreviousMonth : ActivityAction
     data object NextMonth : ActivityAction
     data class Delete(val id: TxnId) : ActivityAction
+
+    /** The search field took the focus [ActivityViewModel.searchRequested] asked for. */
+    data object SearchFocused : ActivityAction
 }
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
@@ -140,6 +147,14 @@ class ActivityViewModel @Inject constructor(
     private val search = MutableStateFlow("")
     private val chip = MutableStateFlow(TypeChip.All)
     private val period = MutableStateFlow<Period?>(null)
+    private val _searchRequested = MutableStateFlow(false)
+
+    /** Home's search button: open Activity with the search field focused and the keyboard up. */
+    val searchRequested: StateFlow<Boolean> = _searchRequested
+
+    fun requestSearch() {
+        _searchRequested.value = true
+    }
 
     init {
         viewModelScope.launch {
@@ -180,6 +195,7 @@ class ActivityViewModel @Inject constructor(
             is ActivityAction.Chip -> chip.value = action.chip
             ActivityAction.PreviousMonth -> period.update { it?.previous() }
             ActivityAction.NextMonth -> period.update { it?.next() }
+            ActivityAction.SearchFocused -> _searchRequested.value = false
             is ActivityAction.Delete -> viewModelScope.launch {
                 transactions.delete(action.id)?.let { undo.deleted("Transaction deleted", it) }
             }
@@ -194,7 +210,10 @@ fun NavGraphBuilder.activityScreen(owner: ViewModelStoreOwner, onOpen: (TxnId) -
     composable<ActivityRoute> {
         val vm = activityViewModel(owner)
         val state by vm.state.collectAsStateWithLifecycle()
-        ProvideNavAnimation { ActivityScreen(state, vm.rows.collectAsLazyPagingItems(), vm::onAction, onOpen, onSplit) }
+        val focusSearch by vm.searchRequested.collectAsStateWithLifecycle()
+        ProvideNavAnimation {
+            ActivityScreen(state, vm.rows.collectAsLazyPagingItems(), vm::onAction, onOpen, onSplit, focusSearch = focusSearch)
+        }
     }
 }
 
@@ -216,6 +235,13 @@ fun PreloadActivity(owner: ViewModelStoreOwner) {
     vm.state.collectAsStateWithLifecycle()
 }
 
+/** Call from the app shell. The returned function makes Activity's search field take focus when the tab opens. */
+@Composable
+fun rememberSearchActivity(owner: ViewModelStoreOwner): () -> Unit {
+    val vm = activityViewModel(owner)
+    return remember(vm) { vm::requestSearch }
+}
+
 // ---------------------------------------------------------------- UI
 
 private val monthFormat = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
@@ -227,18 +253,36 @@ fun ActivityScreen(
     onAction: (ActivityAction) -> Unit,
     onOpen: (TxnId) -> Unit,
     onSplit: (TxnId) -> Unit = {},
+    focusSearch: Boolean = false,
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     val byDate = state.summary?.days?.associateBy { it.date }.orEmpty()
+    val list = rememberLazyListState()
+    val searchFocus = remember { FocusRequester() }
+
+    // From Home's search button: bring the field into view, then focus it (this opens the keyboard).
+    LaunchedEffect(focusSearch) {
+        if (!focusSearch) return@LaunchedEffect
+        list.scrollToItem(0)
+        withFrameNanos {}
+        runCatching { searchFocus.requestFocus() }
+        onAction(ActivityAction.SearchFocused)
+    }
 
     LazyColumn(
         Modifier.fillMaxSize().background(c.background).statusBarsPadding(),
+        state = list,
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 140.dp),
     ) {
         item { TallyTopBar("Activity", large = true) }
         item {
-            TallySearchField(state.search, { onAction(ActivityAction.Search(it)) }, "Search merchant, note or ₹ amount")
+            TallySearchField(
+                state.search,
+                { onAction(ActivityAction.Search(it)) },
+                "Search merchant, note or ₹ amount",
+                focusRequester = searchFocus,
+            )
             Spacer(Modifier.height(12.dp))
         }
         item {

@@ -65,6 +65,7 @@ import com.notjedi.tally.core.ui.ComingSoonScreen
 import com.notjedi.tally.feature.activity.ActivityRoute
 import com.notjedi.tally.feature.activity.PreloadActivity
 import com.notjedi.tally.feature.activity.activityScreen
+import com.notjedi.tally.feature.activity.rememberSearchActivity
 import com.notjedi.tally.feature.counterparty.CounterpartyDetailRoute
 import com.notjedi.tally.feature.counterparty.CounterpartyListRoute
 import com.notjedi.tally.feature.counterparty.counterpartyScreens
@@ -139,6 +140,7 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
 
     val activity = LocalActivity.current as ViewModelStoreOwner
     PreloadActivity(activity)
+    val searchActivity = rememberSearchActivity(activity)
 
     val entry by nav.currentBackStackEntryAsState()
     val dest = entry?.destination
@@ -166,6 +168,10 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onSeeAll = { selectTab(1) },
                 onAdd = { nav.navigate(AddTxnRoute()) },
                 onSettings = { nav.navigate(SettingsRoute) },
+                onSearch = {
+                    searchActivity()
+                    selectTab(1)
+                },
             )
             activityScreen(
                 owner = activity,
