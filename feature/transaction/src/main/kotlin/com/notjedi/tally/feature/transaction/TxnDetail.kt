@@ -82,6 +82,8 @@ data class TxnDetailUiState(
     val item: TransactionItem? = null,
     val deleted: Boolean = false,
     val split: SplitDetail? = null,
+    /** Splits this money pays back (Phase 3). */
+    val paid: List<com.notjedi.tally.core.model.split.PaidShare> = emptyList(),
 )
 
 @HiltViewModel
@@ -90,13 +92,16 @@ class TxnDetailViewModel @Inject constructor(
     private val transactions: TransactionRepository,
     private val undo: UndoCenter,
     splits: SplitRepository,
+    private val attribution: com.notjedi.tally.core.data.split.AttributionRepository,
 ) : ViewModel() {
     private val id = TxnId(savedStateHandle.toRoute<TxnDetailRoute>().id)
     private val deleted = MutableStateFlow(false)
 
-    val state: StateFlow<TxnDetailUiState> = combine(transactions.observe(id), deleted, splits.observe(id)) { item, gone, split ->
-        TxnDetailUiState(loading = false, item = item, deleted = gone, split = split)
+    val state: StateFlow<TxnDetailUiState> = combine(transactions.observe(id), deleted, splits.observe(id), attribution.paidBy(id)) { item, gone, split, paid ->
+        TxnDetailUiState(loading = false, item = item, deleted = gone, split = split, paid = paid)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TxnDetailUiState())
+
+    fun undoAttribution() = viewModelScope.launch { attribution.undo(id) }
 
     fun delete() = viewModelScope.launch {
         val removed = transactions.delete(id) ?: return@launch
@@ -124,6 +129,9 @@ fun TxnDetailScreen(
     onSplit: () -> Unit = {},
     onSettle: (personId: String) -> Unit = {},
     sharedKey: String? = null,
+    onAttribute: () -> Unit = {},
+    onUndoAttribution: () -> Unit = {},
+    onOpenSplit: (txnId: String) -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -170,6 +178,16 @@ fun TxnDetailScreen(
         }
 
         state.split?.let { SplitSection(it, onSplit, onSettle) }
+        if (state.paid.isNotEmpty()) {
+            PaidSection(state.paid, onAttribute, onUndoAttribution, onOpenSplit)
+        } else if (state.split == null && cp?.kind == CounterpartyKind.PERSON &&
+            (txn.type == TransactionType.INCOME || txn.type == TransactionType.EXPENSE)
+        ) {
+            TallyButton(
+                if (txn.type == TransactionType.INCOME) "This pays back a split" else "This pays back what I owe",
+                onAttribute, style = TallyButtonStyle.Secondary, icon = TallyIcons.Link, modifier = Modifier.fillMaxWidth(),
+            )
+        }
         if (state.split == null && txn.type == TransactionType.EXPENSE) {
             TallyButton("Split this expense", onSplit, style = TallyButtonStyle.Secondary, icon = TallyIcons.Split, modifier = Modifier.fillMaxWidth())
         }
@@ -268,5 +286,45 @@ private fun SplitSection(split: SplitDetail, onEdit: () -> Unit, onSettle: (Stri
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         TallyButton("Edit split", onEdit, style = TallyButtonStyle.Secondary, icon = TallyIcons.Split, modifier = Modifier.weight(1f))
         split.group?.let { g -> MetaPill(g.name, icon = TallyIcons.Users) }
+    }
+}
+
+/** "Settles 2 splits": what this money paid back, each split tappable. */
+@Composable
+private fun PaidSection(paid: List<com.notjedi.tally.core.model.split.PaidShare>, onEdit: () -> Unit, onUndo: () -> Unit, onOpen: (String) -> Unit) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    val fmt = LocalMoneyFormatter.current
+    val total = paid.fold(com.notjedi.tally.core.model.money.Money.zero(paid.first().amount.currency)) { a, p -> a + p.amount }
+    Column(
+        Modifier.fillMaxWidth().clip(TallyShapes.Card).background(c.splitContainer).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "Settles ${paid.size} ${if (paid.size == 1) "split" else "splits"}",
+                style = t.label, color = c.splitInk, modifier = Modifier.weight(1f),
+            )
+            Text(fmt.format(total), style = t.label, color = c.splitStrong)
+        }
+        Text("This part isn't counted as income or spend.", style = t.caption, color = c.splitStrong)
+        paid.forEach { p ->
+            Row(
+                Modifier.fillMaxWidth().clip(TallyShapes.ControlInner).background(c.surface).clickable { onOpen(p.splitTxnId.value) }.padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconTile(categoryIcon(p.icon), p.tone.toTone(), size = 32.dp, iconSize = 15.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(p.title, style = t.bodyStrong, color = c.content, maxLines = 1)
+                    Text(p.date.format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)), style = t.caption, color = c.contentTertiary)
+                }
+                Text(fmt.format(p.amount), style = t.label, color = c.content)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TallyButton("Undo", onUndo, style = TallyButtonStyle.Secondary, modifier = Modifier.weight(1f))
+            TallyButton("Edit", onEdit, icon = TallyIcons.Edit, modifier = Modifier.weight(1f))
+        }
     }
 }

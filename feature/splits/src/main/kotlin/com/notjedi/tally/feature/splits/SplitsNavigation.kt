@@ -25,6 +25,9 @@ fun NavGraphBuilder.splitsScreens(
     onOpenPerson: (String) -> Unit,
     onOpenTxn: (String) -> Unit,
     onSettle: (String) -> Unit,
+    onOpenPending: (String) -> Unit,
+    onOpenQueue: () -> Unit,
+    onAttribute: (String) -> Unit,
 ) {
     composable<SplitsHubRoute> {
         val vm: SplitsHubViewModel = hiltViewModel()
@@ -33,8 +36,37 @@ fun NavGraphBuilder.splitsScreens(
             state,
             onSaveGroup = vm::saveGroup,
             onOpenGroup = { onOpenGroup(it.value) },
-            onOpenPerson = { onOpenPerson(it.value) },
+            onOpenPerson = { onOpenPending(it.value) },
             onSettle = { onSettle(it.value) },
+            onOpenQueue = onOpenQueue,
+        )
+    }
+    composable<AttributeRoute> {
+        val vm: AttributeViewModel = hiltViewModel()
+        val state by vm.state.collectAsStateWithLifecycle()
+        LaunchedEffect(state.done) { if (state.done) onBack() }
+        AttributeScreen(state, vm::onAction, onLater = onBack)
+    }
+    composable<SettlementQueueRoute> {
+        val vm: SettlementQueueViewModel = hiltViewModel()
+        val state by vm.state.collectAsStateWithLifecycle()
+        SettlementQueueScreen(
+            state, onBack,
+            onAttribute = { onAttribute(it.value) },
+            onDismiss = vm::dismiss,
+            onOpenPerson = { onOpenPending(it.value) },
+        )
+    }
+    composable<PendingRoute> {
+        val vm: PendingViewModel = hiltViewModel()
+        val state by vm.state.collectAsStateWithLifecycle()
+        PendingScreen(
+            state, onBack,
+            onOpenTxn = { onOpenTxn(it.value) },
+            onAttribute = { onAttribute(it.value) },
+            onSettle = { onSettle(it.value) },
+            onRemind = rememberRemind(state.phone),
+            onProfile = { onOpenPerson(it.value) },
         )
     }
     composable<GroupRoute> {

@@ -84,6 +84,7 @@ data class SplitsHubUiState(
     val groupNets: Map<GroupId, Money> = emptyMap(),
     val members: Map<CounterpartyId, Counterparty> = emptyMap(),
     val allPeople: List<Counterparty> = emptyList(),
+    val queue: List<com.notjedi.tally.core.model.split.QueueItem> = emptyList(),
 )
 
 @HiltViewModel
@@ -91,14 +92,16 @@ class SplitsHubViewModel @Inject constructor(
     splits: SplitRepository,
     private val groups: GroupRepository,
     people: CounterpartyRepository,
+    attribution: com.notjedi.tally.core.data.split.AttributionRepository,
 ) : ViewModel() {
     val state: StateFlow<SplitsHubUiState> = combine(
         splits.net(),
         splits.balances(),
         combine(groups.observeAll(), splits.groupNets()) { g, n -> g to n },
         people.observeAll(CounterpartyKind.PERSON),
-    ) { net, balances, (gs, nets), everyone ->
-        SplitsHubUiState(net, balances, gs, nets, everyone.associateBy { it.id }, everyone)
+        attribution.queue(),
+    ) { net, balances, (gs, nets), everyone, queue ->
+        SplitsHubUiState(net, balances, gs, nets, everyone.associateBy { it.id }, everyone, queue)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SplitsHubUiState())
 
     fun saveGroup(group: Group) { viewModelScope.launch { groups.save(group) } }
@@ -113,6 +116,7 @@ fun SplitsHubScreen(
     onOpenGroup: (GroupId) -> Unit,
     onOpenPerson: (CounterpartyId) -> Unit,
     onSettle: (CounterpartyId) -> Unit,
+    onOpenQueue: () -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -130,6 +134,13 @@ fun SplitsHubScreen(
             TallyIconButton(TallyIcons.Plus, "New group", { editing = Group(GroupId.new(), "", "travel", ToneKey.Sky) })
         }
         state.net?.let { NetCard(it, state.people) }
+        androidx.compose.animation.AnimatedVisibility(
+            state.queue.isNotEmpty(),
+            enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+            exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+        ) { QueueBanner(state.queue, onOpenQueue) }
 
         SectionHeader("Groups", action = "New group", onAction = { editing = Group(GroupId.new(), "", "travel", ToneKey.Sky) })
         if (state.groups.isEmpty()) {

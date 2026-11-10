@@ -250,6 +250,7 @@ fun CounterpartyDetailScreen(
     onOpenTxn: (TxnId) -> Unit,
     onPickContact: () -> Unit,
     onSettle: () -> Unit = {},
+    onPending: () -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -292,9 +293,10 @@ fun CounterpartyDetailScreen(
             item {
                 TallyCard(contentPadding = PaddingValues(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
+                        Column(Modifier.weight(1f).clickable(onClick = onPending)) {
                             Text(if (bal.isPositive) "${cp.name} owes you" else "You owe ${cp.name}", style = t.caption, color = c.contentTertiary)
-                            AmountText(bal.abs(), t.amountMedium, color = if (bal.isPositive) c.splitStrong else c.expense)
+                            AmountText(bal.abs(), t.amountMedium, color = if (bal.isPositive) c.splitStrong else c.expense, rolling = true)
+                            Text("See what's pending ›", style = t.captionStrong, color = c.splitStrong)
                         }
                         TallyButton("Settle up", onSettle, icon = TallyIcons.Link)
                     }

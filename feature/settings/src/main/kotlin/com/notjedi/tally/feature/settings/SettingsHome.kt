@@ -60,6 +60,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import com.notjedi.tally.core.model.counterparty.AliasKind
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Clock
@@ -73,6 +77,9 @@ data class SettingsUiState(
     val prefs: UiPrefs = UiPrefs(),
     val accounts: List<AccountWithBalance> = emptyList(),
     val today: LocalDate = LocalDate.MIN,
+    /** Your UPI ID, put in reminder pay links. Stored as a UPI alias on "Me". */
+    val myUpi: String? = null,
+    val upiError: String? = null,
 )
 
 /** What the Settings screen can do. Implemented by [SettingsViewModel]; a no-op version drives screenshots. */
@@ -84,6 +91,7 @@ interface SettingsActions {
     fun setShowPhotos(show: Boolean)
     fun clearPhotos()
     fun setAppLock(enabled: Boolean)
+    fun setUpi(vpa: String)
 }
 
 @HiltViewModel
@@ -91,10 +99,16 @@ class SettingsViewModel @Inject constructor(
     private val repo: SettingsRepository,
     accounts: AccountRepository,
     private val photos: PhotoStore,
+    private val people: com.notjedi.tally.core.data.repository.CounterpartyRepository,
     private val clock: Clock,
 ) : ViewModel(), SettingsActions {
-    val state: StateFlow<SettingsUiState> = combine(repo.settings, repo.uiPrefs, accounts.observeAll()) { s, p, a ->
-        SettingsUiState(s, p, a, LocalDate.now(clock))
+    private val upiError = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val self = repo.settings.flatMapLatest { s -> s.selfCounterpartyId?.let { people.observe(it) } ?: flowOf(null) }
+
+    val state: StateFlow<SettingsUiState> = combine(repo.settings, repo.uiPrefs, accounts.observeAll(), self, upiError) { s, p, a, me, err ->
+        SettingsUiState(s, p, a, LocalDate.now(clock), me?.aliases?.firstOrNull { it.kind == AliasKind.UPI }?.displayValue, err)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
     override fun setName(name: String) { viewModelScope.launch { repo.setDisplayName(name) } }
@@ -104,9 +118,27 @@ class SettingsViewModel @Inject constructor(
     override fun setShowPhotos(show: Boolean) { viewModelScope.launch { repo.setShowPersonPhotos(show) } }
     override fun clearPhotos() { viewModelScope.launch { photos.clearAll() } }
     override fun setAppLock(enabled: Boolean) { viewModelScope.launch { repo.setAppLock(enabled) } }
+
+    override fun setUpi(vpa: String) {
+        viewModelScope.launch {
+            val me = repo.current().selfCounterpartyId ?: return@launch
+            val old = people.observe(me).first()?.aliases.orEmpty().filter { it.kind == AliasKind.UPI }
+            val raw = vpa.trim()
+            if (raw.isNotEmpty() && !Regex("^[\\w.\\-]{2,}@[a-zA-Z]{2,}$").matches(raw)) {
+                upiError.value = "That doesn't look like a UPI ID (name@bank)"
+                return@launch
+            }
+            old.forEach { people.removeAlias(it.id) }
+            upiError.value = when (if (raw.isEmpty()) null else people.addAlias(me, AliasKind.UPI, raw)) {
+                is com.notjedi.tally.core.data.repository.AliasResult.BelongsToOther -> "Someone else in Tally already has that UPI ID"
+                com.notjedi.tally.core.data.repository.AliasResult.Invalid -> "That doesn't look like a UPI ID (name@bank)"
+                else -> null
+            }
+        }
+    }
 }
 
-private enum class SettingsSheet { Name, MonthStart, DefaultAccount }
+private enum class SettingsSheet { Name, Upi, MonthStart, DefaultAccount }
 
 private val rangeFormat = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)
 private val monthName = DateTimeFormatter.ofPattern("MMM", Locale.ENGLISH)
@@ -137,6 +169,8 @@ fun SettingsScreen(
         GroupLabel("You")
         TallyCard {
             SettingsRow("Name", icon = TallyIcons.Person, value = s.displayName ?: "Not set", onClick = { sheet = SettingsSheet.Name })
+            TallyDivider()
+            SettingsRow("Your UPI ID", icon = TallyIcons.Link, value = state.myUpi ?: "Not set", subtitle = "For pay links in reminders", onClick = { sheet = SettingsSheet.Upi })
         }
 
         GroupLabel("Money")
@@ -196,6 +230,18 @@ fun SettingsScreen(
                 Text("Shown in the Home greeting. Stays on this phone.", style = TallyTheme.typography.bodySmall, color = c.contentSecondary)
                 TallyTextField(text, { text = it }, "Name", placeholder = "Krithic")
                 TallyButton("Save", onClick = { vm.setName(text); sheet = null }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth())
+            }
+        }
+        SettingsSheet.Upi -> {
+            var text by remember { mutableStateOf(state.myUpi.orEmpty()) }
+            TallyBottomSheet({ sheet = null }, title = "Your UPI ID") {
+                Text(
+                    "Reminders you send on WhatsApp include a pay link with this ID and the amount filled in. Stays on this phone.",
+                    style = TallyTheme.typography.bodySmall, color = c.contentSecondary,
+                )
+                TallyTextField(text, { text = it }, "UPI ID", placeholder = "you@okhdfc", isError = state.upiError != null)
+                state.upiError?.let { Text(it, style = TallyTheme.typography.captionStrong, color = c.expense) }
+                TallyButton("Save", onClick = { vm.setUpi(text); sheet = null }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth())
             }
         }
         SettingsSheet.MonthStart -> {
