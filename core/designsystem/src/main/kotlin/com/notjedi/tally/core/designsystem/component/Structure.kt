@@ -1,5 +1,6 @@
 package com.notjedi.tally.core.designsystem.component
 
+import android.os.SystemClock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -23,17 +25,23 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -80,9 +88,14 @@ fun TallyBottomSheet(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = TallyTheme.colors
+    val movement = remember { SheetMovement() }
+    val sheetState = rememberTallySheetState(skipPartiallyExpanded) { target -> !(target == SheetValue.Hidden && movement.wasJustMovingUp()) }
+    LaunchedEffect(sheetState) {
+        snapshotFlow { runCatching { sheetState.requireOffset() }.getOrNull() }.collect { movement.record(it) }
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = skipPartiallyExpanded),
+        sheetState = sheetState,
         containerColor = c.background,
         contentColor = c.content,
         scrimColor = c.scrim,
@@ -270,4 +283,50 @@ fun AliasRow(
             Icon(TallyIcons.Close, "Remove", Modifier.size(18.dp).clip(RoundedCornerShape(4.dp)).clickable(onClick = onRemove), tint = c.contentTertiary)
         }
     }
+}
+
+/**
+ * Which way the sheet was last moving. Material settles a released sheet by how far it is from
+ * where the drag started, so once you've pulled it 56dp down it closes even if you were moving
+ * back up. This lets the sheet refuse that close.
+ */
+private class SheetMovement {
+    private var last: Float? = null
+    private var movingUp = false
+    private var at = 0L
+
+    fun record(offset: Float?) {
+        val prev = last
+        last = offset
+        if (offset == null || prev == null || offset == prev) return
+        movingUp = offset < prev
+        at = SystemClock.uptimeMillis()
+    }
+
+    /** True only right after an upward move, so tapping outside or Back still closes it. */
+    fun wasJustMovingUp() = movingUp && SystemClock.uptimeMillis() - at < 150
+}
+
+/** Material's sheet state with a close-veto hook ([confirm]). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun rememberTallySheetState(skipPartiallyExpanded: Boolean, confirm: (SheetValue) -> Boolean): SheetState {
+    val density = LocalDensity.current
+    val positional = { with(density) { 56.dp.toPx() } }
+    val velocity = { with(density) { 125.dp.toPx() } }
+    return rememberSaveable(
+        skipPartiallyExpanded,
+        saver = SheetState.Saver(skipPartiallyExpanded, positional, velocity, confirmValueChange = confirm, skipHiddenState = false),
+    ) {
+        SheetState(skipPartiallyExpanded, positional, velocity, confirmValueChange = confirm)
+    }
+}
+
+/**
+ * What a screen shows while its data loads: its plain background. Screens slide in while they
+ * load, so drawing nothing would make the slide invisible and the screen pop in at the end.
+ */
+@Composable
+fun LoadingScreen() {
+    Box(Modifier.fillMaxSize().background(TallyTheme.colors.background))
 }

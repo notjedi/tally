@@ -30,7 +30,6 @@ import com.notjedi.tally.core.data.format.SignStyle
 import com.notjedi.tally.core.data.repository.SettingsRepository
 import com.notjedi.tally.core.data.repository.TransactionRepository
 import com.notjedi.tally.core.data.split.SplitRepository
-import com.notjedi.tally.core.model.split.NetBalance
 import com.notjedi.tally.core.designsystem.component.DayBar
 import com.notjedi.tally.core.designsystem.component.EmptyState
 import com.notjedi.tally.core.designsystem.component.SectionHeader
@@ -40,6 +39,10 @@ import com.notjedi.tally.core.designsystem.component.TallyDivider
 import com.notjedi.tally.core.designsystem.component.TallyIconButton
 import com.notjedi.tally.core.designsystem.component.TallyPill
 import com.notjedi.tally.core.designsystem.icon.TallyIcons
+import com.notjedi.tally.core.designsystem.motion.ProvideNavAnimation
+import com.notjedi.tally.core.designsystem.motion.SharedKeys
+import com.notjedi.tally.core.designsystem.motion.containerTransform
+import com.notjedi.tally.core.designsystem.motion.sharedRow
 import com.notjedi.tally.core.designsystem.theme.TallyShapes
 import com.notjedi.tally.core.designsystem.theme.TallyTheme
 import com.notjedi.tally.core.model.ledger.MonthSummary
@@ -47,6 +50,7 @@ import com.notjedi.tally.core.model.ledger.TransactionItem
 import com.notjedi.tally.core.model.ledger.TxnId
 import com.notjedi.tally.core.model.money.Money
 import com.notjedi.tally.core.model.period.Period
+import com.notjedi.tally.core.model.split.NetBalance
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.LocalMoneyFormatter
 import com.notjedi.tally.core.ui.TransactionItemRow
@@ -118,7 +122,7 @@ fun NavGraphBuilder.homeScreen(onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit, on
     composable<HomeRoute> {
         val vm: HomeViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
-        HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings)
+        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings) }
     }
 }
 
@@ -157,7 +161,12 @@ fun HomeScreen(state: HomeUiState, onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit
             TallyCard {
                 state.recent.forEachIndexed { i, item ->
                     if (i > 0) TallyDivider()
-                    TransactionItemRow(item, onClick = { onOpen(item.id) })
+                    TransactionItemRow(
+                        item,
+                        onClick = { onOpen(item.id) },
+                        modifier = Modifier.containerTransform(SharedKeys.txn(item.id.value, SharedKeys.FROM_HOME), TallyShapes.Control).background(c.surface)
+                            .sharedRow(SharedKeys.row(item.id.value)),
+                    )
                 }
             }
         }
@@ -181,7 +190,7 @@ private fun HeroCard(s: MonthSummary, today: LocalDate, net: NetBalance?) {
             Text("Spent in ${s.period.label.format(monthFormat)}", style = t.captionStrong, color = on.copy(alpha = 0.6f), modifier = Modifier.weight(1f))
             TallyPill("$elapsed of ${s.period.days} days", c.inverseSurfaceRaised, on, icon = TallyIcons.Calendar)
         }
-        AmountText(s.spent, t.amountHero, color = on, moneyStyle = MoneyStyle.Auto)
+        AmountText(s.spent, t.amountHero, color = on, moneyStyle = MoneyStyle.Auto, rolling = true)
         s.projectedSpend(today)?.let { p ->
             Text("On pace for ${fmt.format(p, MoneyStyle.Compact)} this month", style = t.caption, color = on.copy(alpha = 0.7f))
         }
@@ -210,7 +219,7 @@ private fun Stat(label: String, value: Money, color: androidx.compose.ui.graphic
     val t = TallyTheme.typography
     Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(label, style = t.caption, color = TallyTheme.colors.onInverseSurface.copy(alpha = 0.55f))
-        AmountText(value, t.label, color = color, sign = if (signed) SignStyle.Always else SignStyle.Auto)
+        AmountText(value, t.label, color = color, sign = if (signed) SignStyle.Always else SignStyle.Auto, rolling = true)
     }
 }
 
