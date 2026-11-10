@@ -1,6 +1,8 @@
 package com.notjedi.tally.feature.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -62,6 +65,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import java.time.Clock
 import java.time.LocalDate
@@ -81,6 +85,8 @@ data class HomeUiState(
     val today: LocalDate = LocalDate.MIN,
     val recent: List<TransactionItem> = emptyList(),
     val net: NetBalance? = null,
+    /** Newest money that looks like a repayment (the lime nudge). */
+    val nudge: com.notjedi.tally.core.model.split.QueueItem? = null,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -89,6 +95,7 @@ class HomeViewModel @Inject constructor(
     transactions: TransactionRepository,
     settings: SettingsRepository,
     splits: SplitRepository,
+    private val attribution: com.notjedi.tally.core.data.split.AttributionRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -99,7 +106,8 @@ class HomeViewModel @Inject constructor(
         period.flatMapLatest { transactions.summary(it) },
         transactions.recent(5),
         splits.net(),
-    ) { s, summary, recent, net ->
+        attribution.queue(),
+    ) { s, summary, recent, net, queue ->
         HomeUiState(
             loading = false,
             greeting = greeting(LocalTime.now(clock)),
@@ -108,8 +116,11 @@ class HomeViewModel @Inject constructor(
             today = LocalDate.now(clock),
             recent = recent,
             net = net,
+            nudge = queue.firstOrNull(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
+
+    fun dismissNudge(id: TxnId) { viewModelScope.launch { attribution.dismiss(id) } }
 
     private fun greeting(t: LocalTime) = when (t.hour) {
         in 5..11 -> "Good morning"
@@ -118,11 +129,18 @@ class HomeViewModel @Inject constructor(
     }
 }
 
-fun NavGraphBuilder.homeScreen(onOpen: (TxnId) -> Unit, onSeeAll: () -> Unit, onAdd: () -> Unit, onSettings: () -> Unit, onSearch: () -> Unit = onSeeAll) {
+fun NavGraphBuilder.homeScreen(
+    onOpen: (TxnId) -> Unit,
+    onSeeAll: () -> Unit,
+    onAdd: () -> Unit,
+    onSettings: () -> Unit,
+    onSearch: () -> Unit = onSeeAll,
+    onAttribute: (TxnId) -> Unit = {},
+) {
     composable<HomeRoute> {
         val vm: HomeViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
-        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings, onSearch) }
+        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings, onSearch, onAttribute, vm::dismissNudge) }
     }
 }
 
@@ -136,6 +154,8 @@ fun HomeScreen(
     onAdd: () -> Unit,
     onSettings: () -> Unit,
     onSearch: () -> Unit = onSeeAll,
+    onAttribute: (TxnId) -> Unit = {},
+    onDismissNudge: (TxnId) -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -155,6 +175,20 @@ fun HomeScreen(
         }
 
         state.summary?.let { HeroCard(it, state.today, state.net) }
+
+        // Collapses away once you attribute or dismiss it; the hero's Income stat rolls with it.
+        androidx.compose.animation.AnimatedVisibility(
+            state.nudge != null,
+            enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+            exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+        ) {
+            // Keep showing the last item while it animates out.
+            var last by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(state.nudge) }
+            state.nudge?.let { last = it }
+            last?.let { RepaymentNudge(it, onAttribute, onDismissNudge) }
+        }
 
         if (state.recent.isEmpty() && !state.loading) {
             EmptyState(
@@ -235,5 +269,48 @@ private fun Legend(color: androidx.compose.ui.graphics.Color, label: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.foundation.layout.Box(Modifier.size(8.dp).background(color, androidx.compose.foundation.shape.CircleShape))
         Text(label, style = TallyTheme.typography.caption, color = TallyTheme.colors.onInverseSurface.copy(alpha = 0.7f))
+    }
+}
+
+/** Lime card from mockup 01: money from someone who owes you. Nothing is matched until you pick. */
+@Composable
+private fun RepaymentNudge(item: com.notjedi.tally.core.model.split.QueueItem, onAttribute: (TxnId) -> Unit, onDismiss: (TxnId) -> Unit) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
+    val fmt = LocalMoneyFormatter.current
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val first = item.person.name.substringBefore(' ')
+    Column(
+        Modifier.fillMaxWidth().background(c.accent, TallyShapes.Card).padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            com.notjedi.tally.core.ui.CounterpartyAvatar(item.person.name, item.person.kind, item.person.tone, item.person.photoPath, size = 40.dp)
+            Column(Modifier.weight(1f)) {
+                Text(
+                    if (item.incoming) "$first sent ${fmt.format(item.amount)}" else "You paid $first ${fmt.format(item.amount)}",
+                    style = t.label, color = c.onAccent,
+                )
+                Text(
+                    if (item.incoming) "Paying back splits? Pick which ones." else "Paying back what you owe? Pick which ones.",
+                    style = t.caption, color = c.onAccent.copy(alpha = 0.75f),
+                )
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.notjedi.tally.core.designsystem.component.TallyButton(
+                "Settle splits", { onAttribute(item.txnId) }, icon = TallyIcons.Split, modifier = Modifier.weight(1.3f),
+            )
+            androidx.compose.foundation.layout.Box(
+                Modifier.weight(1f).height(48.dp).clip(TallyShapes.Control).background(c.onAccent.copy(alpha = 0.08f))
+                    .clickable {
+                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
+                        onDismiss(item.txnId)
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(if (item.incoming) "It's income" else "Just spend", style = t.labelSmall, color = c.onAccent)
+            }
+        }
     }
 }

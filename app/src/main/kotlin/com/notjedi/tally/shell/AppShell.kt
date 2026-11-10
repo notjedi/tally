@@ -73,7 +73,10 @@ import com.notjedi.tally.feature.home.HomeRoute
 import com.notjedi.tally.feature.home.homeScreen
 import com.notjedi.tally.feature.settings.SettingsRoute
 import com.notjedi.tally.feature.settings.settingsScreens
+import com.notjedi.tally.feature.splits.AttributeRoute
 import com.notjedi.tally.feature.splits.GroupRoute
+import com.notjedi.tally.feature.splits.PendingRoute
+import com.notjedi.tally.feature.splits.SettlementQueueRoute
 import com.notjedi.tally.feature.splits.SettleUpRoute
 import com.notjedi.tally.feature.splits.SplitEditorRoute
 import com.notjedi.tally.feature.splits.SplitsHubRoute
@@ -165,6 +168,7 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
         ) {
             homeScreen(
                 onOpen = { nav.navigate(TxnDetailRoute(it.value, SharedKeys.FROM_HOME)) },
+                onAttribute = { nav.navigate(AttributeRoute(it.value)) },
                 onSeeAll = { selectTab(1) },
                 onAdd = { nav.navigate(AddTxnRoute()) },
                 onSettings = { nav.navigate(SettingsRoute) },
@@ -185,6 +189,9 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onOpenPerson = { nav.navigate(CounterpartyDetailRoute(it)) },
                 onOpenTxn = { nav.navigate(TxnDetailRoute(it)) },
                 onSettle = { nav.navigate(SettleUpRoute(it)) },
+                onOpenPending = { nav.navigate(PendingRoute(it)) },
+                onOpenQueue = { nav.navigate(SettlementQueueRoute) },
+                onAttribute = { nav.navigate(AttributeRoute(it)) },
             )
             composable<InsightsRoute> {
                 ComingSoonScreen("Insights", "Your-share analytics and Ask Tally, the on-device assistant. Arrives in Phase 6.")
@@ -197,6 +204,10 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onSettle = { nav.navigate(SettleUpRoute(it)) },
                 // "Split this" on Add: replace the Add screen with the editor.
                 onSplitNew = { id -> nav.navigate(SplitEditorRoute(id)) { popUpTo<AddTxnRoute> { inclusive = true } } },
+                // Money from someone who owes you: replace Add with the Attribute screen.
+                onAttributeNew = { id -> nav.navigate(AttributeRoute(id, fresh = true)) { popUpTo<AddTxnRoute> { inclusive = true } } },
+                onAttribute = { nav.navigate(AttributeRoute(it)) },
+                onOpenSplit = { nav.navigate(TxnDetailRoute(it)) },
             )
             settingsScreens(
                 navigate = { nav.navigate(it) },
@@ -209,6 +220,7 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onOpen = { nav.navigate(CounterpartyDetailRoute(it.value)) },
                 onOpenTxn = { nav.navigate(TxnDetailRoute(it.value)) },
                 onSettle = { nav.navigate(SettleUpRoute(it.value)) },
+                onPending = { nav.navigate(PendingRoute(it.value)) },
             )
             composable<GalleryRoute> { DesignSystemGallery(dark = TallyTheme.colors.isDark, onToggleTheme = {}) }
         }

@@ -27,6 +27,7 @@ class SettingsScreenshotTest {
         override fun setShowPhotos(show: Boolean) = Unit
         override fun clearPhotos() = Unit
         override fun setAppLock(enabled: Boolean) = Unit
+        override fun setUpi(vpa: String) = Unit
     }
 
     private val state = SettingsUiState(

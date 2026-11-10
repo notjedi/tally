@@ -61,6 +61,8 @@ data class AddTxnUiState(
     val excludeFromReports: Boolean = false,
     /** Open the split editor right after saving. */
     val splitAfterSave: Boolean = false,
+    /** Open the Attribute sheet right after saving: money with someone you have open splits with. */
+    val attributeAfterSave: Boolean = false,
     val errors: List<DraftError> = emptyList(),
     val saving: Boolean = false,
     /** Set once saved; the screen navigates back when it sees this. */
@@ -111,6 +113,7 @@ private data class Form(
     val errors: List<DraftError> = emptyList(),
     val saving: Boolean = false,
     val savedId: TxnId? = null,
+    val attributeAfterSave: Boolean = false,
     val rejects: Int = 0,
     val editing: TxnId? = null,
     val ready: Boolean = false,
@@ -126,6 +129,7 @@ class AddTxnViewModel @Inject constructor(
     private val counterparties: CounterpartyRepository,
     private val settings: SettingsRepository,
     private val importContact: com.notjedi.tally.core.data.contacts.ImportContact,
+    private val attribution: com.notjedi.tally.core.data.split.AttributionRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -166,6 +170,7 @@ class AddTxnViewModel @Inject constructor(
             errors = f.errors,
             saving = f.saving,
             savedId = f.savedId,
+            attributeAfterSave = f.attributeAfterSave,
             rejects = f.rejects,
             accounts = accs,
             categories = cats,
@@ -274,7 +279,11 @@ class AddTxnViewModel @Inject constructor(
         form.update { it.copy(saving = true) }
         viewModelScope.launch {
             when (val r = transactions.save(draft)) {
-                is SaveResult.Saved -> form.update { it.copy(saving = false, savedId = r.id) }
+                is SaveResult.Saved -> {
+                    // Only for new money: an edit keeps whatever you attributed before.
+                    val ask = f.editing == null && !f.split && attribution.shouldAsk(r.id)
+                    form.update { it.copy(saving = false, savedId = r.id, attributeAfterSave = ask) }
+                }
                 is SaveResult.Invalid -> form.update { it.copy(saving = false, errors = r.errors, rejects = it.rejects + 1) }
             }
         }
