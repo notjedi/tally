@@ -23,6 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -157,6 +159,7 @@ fun TallySearchField(
     placeholder: String,
     modifier: Modifier = Modifier,
     onMic: (() -> Unit)? = null,
+    focusRequester: FocusRequester? = null,
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -179,7 +182,7 @@ fun TallySearchField(
                 singleLine = true,
                 textStyle = t.body.copy(color = c.content),
                 cursorBrush = SolidColor(c.content),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
             )
         }
         if (onMic != null) {

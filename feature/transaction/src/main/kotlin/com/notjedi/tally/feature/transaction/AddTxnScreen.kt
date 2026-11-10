@@ -4,6 +4,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -42,6 +44,10 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -88,6 +94,10 @@ fun AddTxnScreen(
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     var sheet by remember { mutableStateOf<Sheet?>(null) }
+    val focus = LocalFocusManager.current
+    // The note's place on screen, for telling taps on it from taps elsewhere.
+    var note by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var screen by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
     Column(
         Modifier
@@ -96,7 +106,19 @@ fun AddTxnScreen(
             .background(c.background)
             .statusBarsPadding()
             .navigationBarsPadding()
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = 20.dp)
+            // A touch anywhere but the note (the amount, a field, the keypad) leaves the note and
+            // closes the keyboard. Watches touches without taking them, so the tap still works.
+            .onGloballyPositioned { screen = it }
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    val n = note
+                    val s = screen
+                    val onNote = n != null && s != null && n.isAttached && s.isAttached && s.localBoundingBoxOf(n).contains(down.position)
+                    if (!onNote) focus.clearFocus()
+                }
+            },
     ) {
         // Top bar
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -119,7 +141,6 @@ fun AddTxnScreen(
         // Note. The hint shows only while the field is empty and not being typed in. Closing the
         // keyboard (Back) also leaves the field, so the hint comes back.
         var noteFocused by remember { mutableStateOf(false) }
-        val focus = LocalFocusManager.current
         val imeVisible = WindowInsets.isImeVisible
         LaunchedEffect(imeVisible) { if (!imeVisible) focus.clearFocus() }
         BasicTextField(
@@ -128,7 +149,9 @@ fun AddTxnScreen(
             singleLine = true,
             textStyle = t.bodySmall.copy(color = c.contentSecondary, textAlign = TextAlign.Center),
             cursorBrush = SolidColor(c.content),
-            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).onFocusChanged { noteFocused = it.isFocused },
+            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+                .onFocusChanged { noteFocused = it.isFocused }
+                .onGloballyPositioned { note = it },
             decorationBox = { inner ->
                 Box(contentAlignment = Alignment.Center) {
                     if (state.note.isEmpty() && !noteFocused) {
