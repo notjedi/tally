@@ -7,6 +7,9 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
 import com.notjedi.tally.core.database.entity.AllocationEntity
+import com.notjedi.tally.core.database.entity.CandidateRow
+import com.notjedi.tally.core.database.entity.PaidShareRow
+import com.notjedi.tally.core.database.entity.ShareLineRow
 import com.notjedi.tally.core.database.entity.GroupMemberEntity
 import com.notjedi.tally.core.database.entity.GroupWithMembers
 import com.notjedi.tally.core.database.entity.OpenShareRow
@@ -153,4 +156,96 @@ interface GroupDao {
 
     @Query("UPDATE split_group SET archived_at = :at, updated_at = :now WHERE id = :id")
     suspend fun setArchived(id: String, at: Long?, now: Long)
+}
+
+/** Phase 3: money with a person that pays back splits. */
+@Dao
+interface AttributionDao {
+    /**
+     * Shares between you and [personId]. [theyOwe] true: their shares on splits you paid; false: yours on theirs.
+     * [exclude] = a payment being re-attributed: its own allocations count as [ShareLineRow.thisMinor], not as settled.
+     * Oldest first.
+     */
+    @Query(SHARE_LINES)
+    suspend fun shareLines(personId: String, theyOwe: Boolean, exclude: String): List<ShareLineRow>
+
+    @Query(SHARE_LINES)
+    fun observeShareLines(personId: String, theyOwe: Boolean, exclude: String): Flow<List<ShareLineRow>>
+
+    /**
+     * Income from someone who owes you, or a payment to someone you owe, since [from].
+     * [personId] null = everyone. [includeReviewed] also returns ones you attributed or dismissed.
+     */
+    @Query(
+        """
+        SELECT * FROM (
+            SELECT t.id AS id, t.type AS type, t.amount_minor AS amount_minor, t.counterparty_id AS counterparty_id,
+                   t.local_date AS local_date, t.occurred_at AS occurred_at, a.name AS account_name, t.attribution AS attribution,
+                   COALESCE((SELECT SUM(al.amount_minor) FROM allocation al WHERE al.txn_id = t.id), 0) AS allocated_minor,
+                   COALESCE((SELECT SUM(d.amount_minor) FROM my_debt d WHERE d.person_id = t.counterparty_id), 0) AS balance_minor
+            FROM txn t
+            JOIN counterparty cp ON cp.id = t.counterparty_id AND cp.kind = 'PERSON' AND cp.is_self = 0
+            LEFT JOIN account a ON a.id = t.account_id
+            WHERE t.type IN ('INCOME', 'EXPENSE') AND t.local_date >= :from
+              AND (:personId IS NULL OR t.counterparty_id = :personId)
+              AND NOT EXISTS (SELECT 1 FROM split s WHERE s.txn_id = t.id)
+        )
+        WHERE (:includeReviewed AND allocated_minor > 0)
+           OR (attribution IS NULL AND allocated_minor < amount_minor
+               AND ((type = 'INCOME' AND balance_minor > 0) OR (type = 'EXPENSE' AND balance_minor < 0)))
+        ORDER BY local_date DESC, occurred_at DESC, id DESC
+        """,
+    )
+    fun observeCandidates(from: String, personId: String?, includeReviewed: Boolean): Flow<List<CandidateRow>>
+
+    @Query(
+        """
+        SELECT al.split_share_id AS share_id, al.amount_minor AS amount_minor, s.txn_id AS split_txn_id,
+               t.note AS note, cp.name AS cp_name, c.name AS category_name, c.icon AS category_icon, c.tone AS category_tone,
+               t.local_date AS local_date
+        FROM allocation al
+        JOIN split_share sh ON sh.id = al.split_share_id
+        JOIN split s ON s.id = sh.split_id
+        JOIN txn t ON t.id = s.txn_id
+        LEFT JOIN counterparty cp ON cp.id = t.counterparty_id
+        LEFT JOIN category c ON c.id = t.category_id
+        WHERE al.txn_id = :txnId
+        ORDER BY t.occurred_at, t.id
+        """,
+    )
+    fun observePaidBy(txnId: String): Flow<List<PaidShareRow>>
+
+    @Query("DELETE FROM allocation WHERE txn_id = :txnId")
+    suspend fun deleteByPayment(txnId: String)
+
+    @Query("DELETE FROM allocation WHERE id = :id")
+    suspend fun delete(id: String)
+
+    @Query("UPDATE allocation SET amount_minor = :amountMinor WHERE id = :id")
+    suspend fun setAmount(id: String, amountMinor: Long)
+
+    @Query("UPDATE txn SET attribution = :state, updated_at = :now WHERE id = :txnId")
+    suspend fun setState(txnId: String, state: String?, now: Long)
+
+    companion object {
+        const val SHARE_LINES = """
+            SELECT sh.id AS share_id, s.id AS split_id, t.id AS txn_id, t.note AS note, cp.name AS cp_name,
+                   c.name AS category_name, c.icon AS category_icon, c.tone AS category_tone, g.name AS group_name,
+                   t.local_date AS local_date, sh.amount_minor AS amount_minor,
+                   sh.amount_minor - COALESCE((SELECT SUM(al.amount_minor) FROM allocation al
+                       WHERE al.split_share_id = sh.id AND (al.txn_id IS NULL OR al.txn_id <> :exclude)), 0) AS left_minor,
+                   COALESCE((SELECT SUM(al.amount_minor) FROM allocation al WHERE al.split_share_id = sh.id AND al.txn_id = :exclude), 0)
+                       AS this_minor
+            FROM split_share sh
+            JOIN split s ON s.id = sh.split_id
+            JOIN txn t ON t.id = s.txn_id
+            JOIN settings st ON st.id = 1
+            LEFT JOIN counterparty cp ON cp.id = t.counterparty_id
+            LEFT JOIN category c ON c.id = t.category_id
+            LEFT JOIN split_group g ON g.id = s.group_id
+            WHERE (:theyOwe AND s.paid_by_counterparty_id = st.self_counterparty_id AND sh.counterparty_id = :personId)
+               OR (NOT :theyOwe AND s.paid_by_counterparty_id = :personId AND sh.counterparty_id = st.self_counterparty_id)
+            ORDER BY t.occurred_at, t.id
+        """
+    }
 }
