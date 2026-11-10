@@ -33,7 +33,8 @@ class ContrastTest {
         }
         check("$label onInverseSurface/inverseSurface", c.onInverseSurface, c.inverseSurface, 4.5)
         check("$label onAccent/accent", c.onAccent, c.accent, 4.5)
-        check("$label accentOnInverse/inverseSurface", c.accentOnInverse, c.inverseSurface, 3.0)
+        // Small text (Net, Today, amounts), so the full 4.5:1, not the 3:1 for large text.
+        check("$label accentOnInverse/inverseSurface", c.accentOnInverse, c.inverseSurface, 4.5)
         check("$label splitStrong/splitContainer", c.splitStrong, c.splitContainer, 4.5)
         check("$label warningStrong/warningContainer", c.warningStrong, c.warningContainer, 3.0)
     }

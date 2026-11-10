@@ -21,6 +21,9 @@ object TallyPalette {
 
     val Lime = Color(0xFFD4F25A)
     val LimeDeep = Color(0xFF6F8C0C)
+
+    /** Lime for small text on the light hero card in dark mode: 5.3:1 on NightInk (LimeDeep is only 3.3:1). */
+    val LimeInk = Color(0xFF4E6A08)
     val Tomato = Color(0xFFE5533D)
     val TomatoSoft = Color(0xFFFBE5DF)
     val Mint = Color(0xFF1E9A68)
@@ -151,7 +154,7 @@ val DarkTallyColors = with(TallyPalette) {
         accent = Lime,
         onAccent = Ink,
         accentOnSurface = Lime,
-        accentOnInverse = LimeDeep,
+        accentOnInverse = LimeInk,
         split = Lilac,
         splitStrong = LilacBright,
         splitInk = LilacBright,
