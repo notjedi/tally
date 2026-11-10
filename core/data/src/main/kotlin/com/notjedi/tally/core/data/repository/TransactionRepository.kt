@@ -90,6 +90,7 @@ interface TransactionRepository {
 class DefaultTransactionRepository @Inject constructor(
     private val dao: TxnDao,
     private val splitDao: SplitDao,
+    private val attributionDao: com.notjedi.tally.core.database.dao.AttributionDao,
     private val accountDao: AccountDao,
     private val categoryDao: CategoryDao,
     private val settings: SettingsRepository,
@@ -177,11 +178,14 @@ class DefaultTransactionRepository @Inject constructor(
         }.orEmpty()
         val createdAt = previous.minOfOrNull { it.createdAt } ?: now
 
-        val rows = buildRows(draft, previous).map { it.toEntity(createdAt, now) }
-        val single = previous.size == 1 && rows.size == 1
+        val built = buildRows(draft, previous).map { it.toEntity(createdAt, now) }
+        val single = previous.size == 1 && built.size == 1
+        // Keep the review state; reconcileAllocations resets it when the edit breaks the link.
+        val rows = if (single) listOf(built[0].copy(attribution = previous[0].attribution)) else built
         if (single) {
             // Update in place so a split (and its settlements) attached to this row survives the edit.
             dao.update(rows)
+            com.notjedi.tally.core.data.split.reconcileAllocations(splitDao, attributionDao, previous[0], rows[0], now)
             val split = splitDao.byTxn(rows[0].id)
             when {
                 split == null -> Unit

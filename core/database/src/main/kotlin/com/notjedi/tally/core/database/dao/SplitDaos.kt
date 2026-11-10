@@ -224,6 +224,9 @@ interface AttributionDao {
     @Query("UPDATE allocation SET amount_minor = :amountMinor WHERE id = :id")
     suspend fun setAmount(id: String, amountMinor: Long)
 
+    @Query("SELECT name FROM account WHERE id = :id")
+    suspend fun accountName(id: String): String?
+
     @Query("UPDATE txn SET attribution = :state, updated_at = :now WHERE id = :txnId")
     suspend fun setState(txnId: String, state: String?, now: Long)
 

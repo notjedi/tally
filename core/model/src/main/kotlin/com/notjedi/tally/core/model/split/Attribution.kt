@@ -142,3 +142,70 @@ object Remind {
 
     private fun enc(s: String) = URLEncoder.encode(s, StandardCharsets.UTF_8).replace("+", "%20")
 }
+
+// ---------------------------------------------------------------- read models
+
+/** One share between you and a person, as a list row. [left] = still owed not counting this money; [current] = this money's part. */
+data class ShareLine(
+    val shareId: String,
+    val splitTxnId: com.notjedi.tally.core.model.ledger.TxnId,
+    val title: String,
+    val groupName: String?,
+    val date: java.time.LocalDate,
+    val amount: com.notjedi.tally.core.model.money.Money,
+    val left: com.notjedi.tally.core.model.money.Money,
+    val current: com.notjedi.tally.core.model.money.Money,
+    val icon: String?,
+    val tone: com.notjedi.tally.core.model.ledger.ToneKey,
+) {
+    val ref get() = OpenShareRef(shareId, left.minor)
+}
+
+/** Everything the Attribute sheet needs. [incoming] true = money from them (pays shares they owe you). */
+data class AttributionPlan(
+    val txnId: com.notjedi.tally.core.model.ledger.TxnId,
+    val amount: com.notjedi.tally.core.model.money.Money,
+    val person: com.notjedi.tally.core.model.counterparty.Counterparty?,
+    val incoming: Boolean,
+    val accountName: String?,
+    val date: java.time.LocalDate,
+    /** Open shares (and ones this money already pays), oldest first. */
+    val shares: List<ShareLine>,
+    val state: AttributionState?,
+) {
+    val existing: List<Pick> get() = shares.filter { it.current.isPositive }.map { Pick(it.shareId, it.current.minor) }
+}
+
+/** Money with a person that may pay back splits. */
+data class QueueItem(
+    val txnId: com.notjedi.tally.core.model.ledger.TxnId,
+    val person: com.notjedi.tally.core.model.counterparty.Counterparty,
+    val amount: com.notjedi.tally.core.model.money.Money,
+    val allocated: com.notjedi.tally.core.model.money.Money,
+    val incoming: Boolean,
+    val date: java.time.LocalDate,
+    val accountName: String?,
+    val state: AttributionState?,
+) {
+    val unallocated get() = amount - allocated
+}
+
+/** Everything open with one person. [net] positive = they owe you. */
+data class PersonPending(
+    val person: com.notjedi.tally.core.model.counterparty.Counterparty,
+    val net: com.notjedi.tally.core.model.money.Money,
+    val theyOwe: List<ShareLine>,
+    val youOwe: List<ShareLine>,
+    val unattributed: List<QueueItem>,
+    val settled: List<ShareLine>,
+)
+
+/** A split this money paid (the "Settles 2 splits" card). */
+data class PaidShare(
+    val splitTxnId: com.notjedi.tally.core.model.ledger.TxnId,
+    val title: String,
+    val amount: com.notjedi.tally.core.model.money.Money,
+    val date: java.time.LocalDate,
+    val icon: String?,
+    val tone: com.notjedi.tally.core.model.ledger.ToneKey,
+)
