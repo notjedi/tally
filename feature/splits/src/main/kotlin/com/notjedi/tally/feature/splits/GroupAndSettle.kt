@@ -20,6 +20,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
@@ -36,6 +38,7 @@ import com.notjedi.tally.core.data.split.SettleUp
 import com.notjedi.tally.core.data.split.SplitRepository
 import com.notjedi.tally.core.designsystem.component.GroupLabel
 import com.notjedi.tally.core.designsystem.component.IconTile
+import com.notjedi.tally.core.designsystem.component.LoadingScreen
 import com.notjedi.tally.core.designsystem.component.TallyButton
 import com.notjedi.tally.core.designsystem.component.TallyButtonStyle
 import com.notjedi.tally.core.designsystem.component.TallyCard
@@ -124,7 +127,7 @@ fun GroupScreen(
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
-    val g = state.group ?: return
+    val g = state.group ?: return LoadingScreen()
     var editing by remember { mutableStateOf(false) }
     val net = state.balances.fold(Money.zero(state.spent?.currency ?: com.notjedi.tally.core.model.money.CurrencyUnit.INR)) { a, b -> a + b.balance }
     Column(
@@ -243,7 +246,7 @@ fun SettleUpScreen(state: SettleUiState, vm: SettleUpViewModel, onBack: () -> Un
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     val fmt = LocalMoneyFormatter.current
-    val p = state.person ?: return
+    val p = state.person ?: return LoadingScreen()
     val bal = state.balance
     Column(
         Modifier.fillMaxSize().background(c.background).statusBarsPadding().padding(horizontal = 20.dp),
@@ -275,7 +278,13 @@ fun SettleUpScreen(state: SettleUiState, vm: SettleUpViewModel, onBack: () -> Un
             }
             Text("Pays off the oldest open splits first. Settlements never count as spending or income.", style = t.caption, color = c.contentTertiary)
             state.error?.let { Text(it, style = t.captionStrong, color = c.expense) }
-            TallyButton("Record payment", vm::record, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth())
+            val haptic = LocalHapticFeedback.current
+            TallyButton(
+                "Record payment",
+                { haptic.performHapticFeedback(HapticFeedbackType.Confirm); vm.record() },
+                icon = TallyIcons.Check,
+                modifier = Modifier.fillMaxWidth(),
+            )
             TallyButton("Forget it", vm::forget, style = TallyButtonStyle.Secondary, modifier = Modifier.fillMaxWidth())
         }
     }

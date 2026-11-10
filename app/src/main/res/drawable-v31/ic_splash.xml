@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Splash icon on Android 12+: the four strokes draw in one after another, then the fifth
+  crosses them, on a lime disc drawn into the icon so the whole mark leaves together on exit.
+  Same strokes as ic_launcher_foreground. The system skips the animation when
+  "Remove animations" is on.
+-->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <!-- Lime disc, 2/3 of the canvas: exactly the circle the splash masks the icon to. -->
+            <path android:pathData="M54,18a36,36 0,1 1,0 72a36,36 0,1 1,0 -72z" android:fillColor="#D4F25A" />
+            <path android:name="s1" android:pathData="M38,38V70" android:strokeWidth="6" android:strokeColor="#16150F" android:strokeLineCap="round" android:trimPathEnd="0" />
+            <path android:name="s2" android:pathData="M48.7,38V70" android:strokeWidth="6" android:strokeColor="#16150F" android:strokeLineCap="round" android:trimPathEnd="0" />
+            <path android:name="s3" android:pathData="M59.3,38V70" android:strokeWidth="6" android:strokeColor="#16150F" android:strokeLineCap="round" android:trimPathEnd="0" />
+            <path android:name="s4" android:pathData="M70,38V70" android:strokeWidth="6" android:strokeColor="#16150F" android:strokeLineCap="round" android:trimPathEnd="0" />
+            <path android:name="s5" android:pathData="M31,64L77,44" android:strokeWidth="6" android:strokeColor="#16150F" android:strokeLineCap="round" android:trimPathEnd="0" />
+        </vector>
+    </aapt:attr>
+    <target android:name="s1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:duration="180"
+                android:startOffset="0"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="s2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:duration="180"
+                android:startOffset="130"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="s3">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:duration="180"
+                android:startOffset="260"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="s4">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:duration="180"
+                android:startOffset="390"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+    <target android:name="s5">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:duration="320"
+                android:startOffset="640"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+</animated-vector>

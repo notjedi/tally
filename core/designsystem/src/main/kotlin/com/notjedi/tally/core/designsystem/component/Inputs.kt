@@ -28,6 +28,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.notjedi.tally.core.designsystem.icon.TallyIcons
 import com.notjedi.tally.core.designsystem.theme.TallyShapes
@@ -204,6 +206,7 @@ private val KeypadRows: List<List<KeypadKey>> = listOf(
 @Composable
 fun TallyKeypad(onKey: (KeypadKey) -> Unit, modifier: Modifier = Modifier) {
     val c = TallyTheme.colors
+    val haptic = LocalHapticFeedback.current
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         KeypadRows.forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -220,7 +223,11 @@ fun TallyKeypad(onKey: (KeypadKey) -> Unit, modifier: Modifier = Modifier) {
                             .then(if (key is KeypadKey.Digit || key == KeypadKey.Delete) Modifier.shadow(1.dp, TallyShapes.Key) else Modifier)
                             .clip(TallyShapes.Key)
                             .background(bg)
-                            .clickable { onKey(key) },
+                            .clickable {
+                                // Done gets its own confirm or reject buzz from the screen.
+                                if (key != KeypadKey.Done) haptic.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                                onKey(key)
+                            },
                         contentAlignment = Alignment.Center,
                     ) {
                         when (key) {

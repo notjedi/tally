@@ -44,6 +44,7 @@ import com.notjedi.tally.core.data.usecase.MergeCounterparties
 import com.notjedi.tally.core.data.usecase.MergePreview
 import com.notjedi.tally.core.designsystem.component.AliasRow
 import com.notjedi.tally.core.designsystem.component.GroupLabel
+import com.notjedi.tally.core.designsystem.component.LoadingScreen
 import com.notjedi.tally.core.designsystem.component.SegmentedControl
 import com.notjedi.tally.core.designsystem.component.SettingsRow
 import com.notjedi.tally.core.designsystem.component.TallyBottomSheet
@@ -252,7 +253,7 @@ fun CounterpartyDetailScreen(
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
-    val d = state.detail ?: return
+    val d = state.detail ?: return LoadingScreen()
     val cp = d.counterparty
     var sheet by remember { mutableStateOf<DetailSheet?>(null) }
     var menu by remember { mutableStateOf(false) }

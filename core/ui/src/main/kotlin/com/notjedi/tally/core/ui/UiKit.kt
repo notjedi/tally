@@ -1,15 +1,31 @@
 package com.notjedi.tally.core.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.rememberTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +33,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -28,11 +46,12 @@ import com.notjedi.tally.core.data.format.SignStyle
 import com.notjedi.tally.core.designsystem.component.EmptyState
 import com.notjedi.tally.core.designsystem.component.IconTile
 import com.notjedi.tally.core.designsystem.component.MonogramTile
-import com.notjedi.tally.core.designsystem.component.TallyAvatar
 import com.notjedi.tally.core.designsystem.component.SplitPill
+import com.notjedi.tally.core.designsystem.component.TallyAvatar
 import com.notjedi.tally.core.designsystem.component.TallyPill
 import com.notjedi.tally.core.designsystem.component.TransactionRow
 import com.notjedi.tally.core.designsystem.icon.TallyIcons
+import com.notjedi.tally.core.designsystem.motion.TallyMotion
 import com.notjedi.tally.core.designsystem.theme.TallyTheme
 import com.notjedi.tally.core.designsystem.theme.Tone
 import com.notjedi.tally.core.designsystem.theme.tone
@@ -44,6 +63,7 @@ import com.notjedi.tally.core.model.ledger.TransactionItem
 import com.notjedi.tally.core.model.ledger.TransactionType
 import com.notjedi.tally.core.model.ledger.TransferDirection
 import com.notjedi.tally.core.model.money.Money
+import kotlinx.coroutines.delay
 import java.io.File
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -102,8 +122,54 @@ fun AmountText(
     color: Color = TallyTheme.colors.content,
     moneyStyle: MoneyStyle = MoneyStyle.Auto,
     sign: SignStyle = SignStyle.Auto,
+    rolling: Boolean = false,
 ) {
-    Text(LocalMoneyFormatter.current.format(money, moneyStyle, sign), style = style, color = color, modifier = modifier, maxLines = 1)
+    val text = LocalMoneyFormatter.current.format(money, moneyStyle, sign)
+    if (rolling) RollingText(text, style, color, modifier)
+    else Text(text, style = style, color = color, modifier = modifier, maxLines = 1)
+}
+
+/**
+ * Text whose characters roll like an odometer when the value changes: a digit going up slides in
+ * from below, going down from above. Characters are matched from the right, so ₹9,999 → ₹10,237
+ * keeps the units column in place. At rest it is one plain [Text], so kerning matches the design.
+ */
+@Composable
+fun RollingText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+    var from by remember { mutableStateOf(text) }
+    var rolling by remember { mutableStateOf(false) }
+    var shown by remember { mutableStateOf(text) }
+    LaunchedEffect(text) {
+        if (text == shown) return@LaunchedEffect
+        from = shown
+        shown = text
+        rolling = true
+        delay(TallyMotion.DURATION + 60L)
+        rolling = false
+    }
+    if (!rolling) {
+        Text(shown, style = style, color = color, modifier = modifier, maxLines = 1)
+        return
+    }
+    Row(modifier.clearAndSetSemantics { contentDescription = shown }) {
+        val width = maxOf(from.length, shown.length)
+        for (pos in width downTo 1) {
+            key(pos) {
+                val old = from.getOrNull(from.length - pos) ?: ' '
+                val new = shown.getOrNull(shown.length - pos) ?: ' '
+                val state = remember { MutableTransitionState(old) }
+                state.targetState = new
+                rememberTransition(state, label = "digit").AnimatedContent(
+                    transitionSpec = {
+                        val up = targetState > initialState
+                        (slideInVertically(TallyMotion.standard()) { if (up) it else -it } + fadeIn(TallyMotion.standard()))
+                            .togetherWith(slideOutVertically(TallyMotion.standard()) { if (up) -it else it } + fadeOut(TallyMotion.standard(TallyMotion.DURATION / 2)))
+                            .using(SizeTransform(clip = true) { _, _ -> TallyMotion.standard() })
+                    },
+                ) { c -> if (c != ' ') Text(c.toString(), style = style, color = color, maxLines = 1) }
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------- avatars

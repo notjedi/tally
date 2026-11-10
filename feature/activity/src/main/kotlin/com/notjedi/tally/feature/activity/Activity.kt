@@ -20,18 +20,23 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxDefaults
+import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavGraphBuilder
@@ -52,6 +57,10 @@ import com.notjedi.tally.core.designsystem.component.TallyFilterChip
 import com.notjedi.tally.core.designsystem.component.TallySearchField
 import com.notjedi.tally.core.designsystem.component.TallyTopBar
 import com.notjedi.tally.core.designsystem.icon.TallyIcons
+import com.notjedi.tally.core.designsystem.motion.ProvideNavAnimation
+import com.notjedi.tally.core.designsystem.motion.SharedKeys
+import com.notjedi.tally.core.designsystem.motion.containerTransform
+import com.notjedi.tally.core.designsystem.motion.sharedRow
 import com.notjedi.tally.core.designsystem.theme.TallyTheme
 import com.notjedi.tally.core.model.ledger.ActivityFilter
 import com.notjedi.tally.core.model.ledger.MonthSummary
@@ -150,7 +159,8 @@ class ActivityViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ActivityUiState())
 
     val rows: Flow<PagingData<ActivityRow>> =
-        combine(search.debounce(250), chip, period.filterNotNull()) { q, c, p ->
+        // Wait for typing to pause, but not for an empty search: the first page must not lag the screen.
+        combine(search.debounce { q -> if (q.isBlank()) 0L else 250L }, chip, period.filterNotNull()) { q, c, p ->
             ActivityFilter(types = c.types, from = p.start, to = p.endInclusive, search = q, onlySplits = c.onlySplits)
         }.flatMapLatest { filter ->
             val today = LocalDate.now(clock)
@@ -179,12 +189,31 @@ class ActivityViewModel @Inject constructor(
 
 // ---------------------------------------------------------------- navigation
 
-fun NavGraphBuilder.activityScreen(onOpen: (TxnId) -> Unit, onSplit: (TxnId) -> Unit = {}) {
+/** [owner]: the app's Android activity; see [PreloadActivity]. */
+fun NavGraphBuilder.activityScreen(owner: ViewModelStoreOwner, onOpen: (TxnId) -> Unit, onSplit: (TxnId) -> Unit = {}) {
     composable<ActivityRoute> {
-        val vm: ActivityViewModel = hiltViewModel()
+        val vm = activityViewModel(owner)
         val state by vm.state.collectAsStateWithLifecycle()
-        ActivityScreen(state, vm.rows.collectAsLazyPagingItems(), vm::onAction, onOpen, onSplit)
+        ProvideNavAnimation { ActivityScreen(state, vm.rows.collectAsLazyPagingItems(), vm::onAction, onOpen, onSplit) }
     }
+}
+
+/**
+ * One Activity view model for the whole app (scoped to the Android activity, not the tab), so
+ * [PreloadActivity] can load the list before the tab is first opened.
+ */
+@Composable
+private fun activityViewModel(owner: ViewModelStoreOwner): ActivityViewModel = hiltViewModel(viewModelStoreOwner = owner)
+
+/**
+ * Call once from the app shell. Loads Activity's first page and month totals at launch, so on
+ * the first switch to the tab its rows are already there to slide in from Home.
+ */
+@Composable
+fun PreloadActivity(owner: ViewModelStoreOwner) {
+    val vm = activityViewModel(owner)
+    vm.rows.collectAsLazyPagingItems()
+    vm.state.collectAsStateWithLifecycle()
 }
 
 // ---------------------------------------------------------------- UI
@@ -222,7 +251,8 @@ fun ActivityScreen(
         }
         item { MonthHeader(state, onAction) }
 
-        if (rows.itemCount == 0) {
+        // Only once paging has finished: before the first page lands the list is briefly empty too.
+        if (rows.itemCount == 0 && rows.loadState.append.endOfPaginationReached) {
             item {
                 Spacer(Modifier.height(12.dp))
                 EmptyState(
@@ -239,15 +269,17 @@ fun ActivityScreen(
                 is ActivityRow.Header -> item(key = "h-${row.date}") {
                     val day = byDate[row.date]
                     val net = day?.let { it.income - it.spent }
-                    Spacer(Modifier.height(14.dp))
-                    GroupLabel(row.label, trailing = net?.takeIf { !it.isZero }?.let { LocalMoneyFormatter.current.format(it, sign = SignStyle.Always) })
-                    Spacer(Modifier.height(8.dp))
+                    Column(Modifier.animateItem()) {
+                        Spacer(Modifier.height(14.dp))
+                        GroupLabel(row.label, trailing = net?.takeIf { !it.isZero }?.let { LocalMoneyFormatter.current.format(it, sign = SignStyle.Always) })
+                        Spacer(Modifier.height(8.dp))
+                    }
                 }
                 is ActivityRow.Txn -> item(key = row.item.id.value) {
                     val current = rows[i] as? ActivityRow.Txn ?: return@item
                     val first = rows.peek(i - 1) !is ActivityRow.Txn
                     val last = i + 1 >= rows.itemCount || rows.peek(i + 1) !is ActivityRow.Txn
-                    SwipeRow(current.item, first, last, onOpen = { onOpen(current.item.id) }, onDelete = { onAction(ActivityAction.Delete(current.item.id)) }, onSplit = { onSplit(current.item.id) })
+                    SwipeRow(current.item, first, last, onOpen = { onOpen(current.item.id) }, onDelete = { onAction(ActivityAction.Delete(current.item.id)) }, onSplit = { onSplit(current.item.id) }, modifier = Modifier.animateItem())
                 }
                 null -> Unit
             }
@@ -271,33 +303,53 @@ private fun MonthHeader(state: ActivityUiState, onAction: (ActivityAction) -> Un
         )
         Spacer(Modifier.weight(1f))
         state.summary?.let { s ->
-            AmountText(-s.spent, t.labelSmall)
+            AmountText(-s.spent, t.labelSmall, rolling = true)
             Text("  ·  ", style = t.labelSmall, color = c.contentTertiary)
-            AmountText(s.income, t.labelSmall, color = c.income, sign = SignStyle.Always)
+            AmountText(s.income, t.labelSmall, color = c.income, sign = SignStyle.Always, rolling = true)
         }
     }
 }
 
 /** A row inside the day's card. Swipe left to delete (undo comes from the snackbar). */
 @Composable
-private fun SwipeRow(item: TransactionItem, first: Boolean, last: Boolean, onOpen: () -> Unit, onDelete: () -> Unit, onSplit: () -> Unit) {
+private fun SwipeRow(
+    item: TransactionItem,
+    first: Boolean,
+    last: Boolean,
+    onOpen: () -> Unit,
+    onDelete: () -> Unit,
+    onSplit: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val c = TallyTheme.colors
     val canSplit = item.type == TransactionType.EXPENSE
-    val swipe = rememberSwipeToDismissBoxState(
-        confirmValueChange = { v ->
-            when (v) {
-                SwipeToDismissBoxValue.EndToStart -> { onDelete(); true }
-                // Swipe right opens the split editor; the row springs back.
-                SwipeToDismissBoxValue.StartToEnd -> { onSplit(); false }
-                else -> false
-            }
-        },
-    )
+    // Plain remember, not the saveable default: the list keeps saved state per row id, so after
+    // Undo a restored row would come back still swiped away (all red).
+    val delete by rememberUpdatedState(onDelete)
+    val split by rememberUpdatedState(onSplit)
+    val density = LocalDensity.current
+    val threshold = SwipeToDismissBoxDefaults.positionalThreshold
+    val swipe = remember {
+        SwipeToDismissBoxState(
+            initialValue = SwipeToDismissBoxValue.Settled,
+            density = density,
+            confirmValueChange = { v ->
+                when (v) {
+                    SwipeToDismissBoxValue.EndToStart -> { delete(); true }
+                    // Swipe right opens the split editor; the row springs back.
+                    SwipeToDismissBoxValue.StartToEnd -> { split(); false }
+                    else -> false
+                }
+            },
+            positionalThreshold = threshold,
+        )
+    }
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(
         topStart = if (first) 24.dp else 0.dp, topEnd = if (first) 24.dp else 0.dp,
         bottomStart = if (last) 24.dp else 0.dp, bottomEnd = if (last) 24.dp else 0.dp,
     )
-    Box(Modifier.fillMaxWidth().clip(shape).background(c.surface)) {
+    Column(modifier) {
+    Box(Modifier.sharedRow(SharedKeys.row(item.id.value)).containerTransform(SharedKeys.txn(item.id.value, SharedKeys.FROM_ACTIVITY), shape).fillMaxWidth().clip(shape).background(c.surface)) {
         SwipeToDismissBox(
             state = swipe,
             enableDismissFromStartToEnd = canSplit,
@@ -321,5 +373,6 @@ private fun SwipeRow(item: TransactionItem, first: Boolean, last: Boolean, onOpe
         }
     }
     if (last) Spacer(Modifier.height(2.dp))
+    }
 }
 

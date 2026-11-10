@@ -39,10 +39,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.notjedi.tally.core.designsystem.component.IconTile
+import com.notjedi.tally.core.designsystem.component.LoadingScreen
 import com.notjedi.tally.core.designsystem.component.MeterSegment
 import com.notjedi.tally.core.designsystem.component.SegmentedControl
 import com.notjedi.tally.core.designsystem.component.SegmentedMeter
@@ -75,7 +78,7 @@ fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     val fmt = LocalMoneyFormatter.current
-    val txn = state.txn ?: return
+    val txn = state.txn ?: return LoadingScreen()
     val f = state.form
     var sheet by remember { mutableStateOf<EditorSheet?>(null) }
     var menu by remember { mutableStateOf(false) }
@@ -162,6 +165,7 @@ fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit
         }
 
         // CTA
+        val haptic = LocalHapticFeedback.current
         val canSave = state.resolution is SplitResolution.Ok && !f.saving
         val owed = state.owed.takeIf { state.resolution is SplitResolution.Ok }
         Box(
@@ -169,7 +173,10 @@ fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit
         ) {
             Row(
                 Modifier.fillMaxWidth().alpha(if (canSave) 1f else 0.5f).clip(TallyShapes.Control).background(c.inverseSurface)
-                    .clickable(enabled = canSave) { onAction(SplitAction.Save) }.padding(horizontal = 20.dp, vertical = 18.dp),
+                    .clickable(enabled = canSave) {
+                        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                        onAction(SplitAction.Save)
+                    }.padding(horizontal = 20.dp, vertical = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

@@ -2,31 +2,19 @@ package com.notjedi.tally.feature.transaction
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.clip
-import com.notjedi.tally.core.data.split.SplitRepository
-import com.notjedi.tally.core.designsystem.component.MeterSegment
-import com.notjedi.tally.core.designsystem.component.SegmentedMeter
-import com.notjedi.tally.core.designsystem.component.SplitPill
-import com.notjedi.tally.core.designsystem.component.TallyButton
-import com.notjedi.tally.core.designsystem.component.TallyButtonStyle
-import com.notjedi.tally.core.designsystem.component.TallyPill
-import com.notjedi.tally.core.designsystem.theme.TallyShapes
-import com.notjedi.tally.core.model.ledger.TransferDirection
-import com.notjedi.tally.core.model.split.SplitDetail
-import com.notjedi.tally.core.ui.LocalMoneyFormatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -38,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -46,22 +35,34 @@ import androidx.navigation.toRoute
 import com.notjedi.tally.core.data.format.SignStyle
 import com.notjedi.tally.core.data.repository.TransactionRepository
 import com.notjedi.tally.core.data.repository.UndoCenter
+import com.notjedi.tally.core.data.split.SplitRepository
 import com.notjedi.tally.core.designsystem.component.IconTile
 import com.notjedi.tally.core.designsystem.component.MetaPill
+import com.notjedi.tally.core.designsystem.component.MeterSegment
+import com.notjedi.tally.core.designsystem.component.SegmentedMeter
 import com.notjedi.tally.core.designsystem.component.SettingsRow
+import com.notjedi.tally.core.designsystem.component.SplitPill
+import com.notjedi.tally.core.designsystem.component.TallyButton
+import com.notjedi.tally.core.designsystem.component.TallyButtonStyle
 import com.notjedi.tally.core.designsystem.component.TallyCard
 import com.notjedi.tally.core.designsystem.component.TallyDivider
 import com.notjedi.tally.core.designsystem.component.TallyIconButton
+import com.notjedi.tally.core.designsystem.component.TallyPill
 import com.notjedi.tally.core.designsystem.component.TallyTopBar
 import com.notjedi.tally.core.designsystem.icon.TallyIcons
+import com.notjedi.tally.core.designsystem.motion.containerTransform
+import com.notjedi.tally.core.designsystem.theme.TallyShapes
 import com.notjedi.tally.core.designsystem.theme.TallyTheme
 import com.notjedi.tally.core.designsystem.theme.Tone
 import com.notjedi.tally.core.model.counterparty.CounterpartyKind
 import com.notjedi.tally.core.model.ledger.TransactionItem
 import com.notjedi.tally.core.model.ledger.TransactionType
+import com.notjedi.tally.core.model.ledger.TransferDirection
 import com.notjedi.tally.core.model.ledger.TxnId
+import com.notjedi.tally.core.model.split.SplitDetail
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
+import com.notjedi.tally.core.ui.LocalMoneyFormatter
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -122,12 +123,13 @@ fun TxnDetailScreen(
     onOpenCounterparty: (String) -> Unit = {},
     onSplit: () -> Unit = {},
     onSettle: (personId: String) -> Unit = {},
+    sharedKey: String? = null,
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     var menu by remember { mutableStateOf(false) }
     Column(
-        Modifier.fillMaxSize().background(c.background).statusBarsPadding().padding(horizontal = 20.dp).verticalScroll(rememberScrollState()),
+        Modifier.then(if (sharedKey != null) Modifier.containerTransform(sharedKey, TallyShapes.Card) else Modifier).fillMaxSize().background(c.background).statusBarsPadding().padding(horizontal = 20.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         TallyTopBar(title = "", onBack = onBack) {

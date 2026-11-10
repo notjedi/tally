@@ -34,6 +34,7 @@ import com.notjedi.tally.core.data.contacts.PhotoStore
 import com.notjedi.tally.core.data.repository.AccountRepository
 import com.notjedi.tally.core.data.repository.SettingsRepository
 import com.notjedi.tally.core.designsystem.component.GroupLabel
+import com.notjedi.tally.core.designsystem.component.LoadingScreen
 import com.notjedi.tally.core.designsystem.component.SegmentedControl
 import com.notjedi.tally.core.designsystem.component.SettingsRow
 import com.notjedi.tally.core.designsystem.component.TallyBottomSheet
@@ -119,7 +120,7 @@ fun SettingsScreen(
     onGallery: () -> Unit,
 ) {
     val c = TallyTheme.colors
-    val s = state.settings ?: return
+    val s = state.settings ?: return LoadingScreen()
     var sheet by remember { mutableStateOf<SettingsSheet?>(null) }
     val defaultAccount = state.accounts.firstOrNull { it.account.id == s.defaultAccountId }?.account?.name
 
@@ -237,3 +238,4 @@ private fun ordinal(n: Int): String {
     val suffix = if (n in 11..13) "th" else when (n % 10) { 1 -> "st"; 2 -> "nd"; 3 -> "rd"; else -> "th" }
     return "$n$suffix"
 }
+

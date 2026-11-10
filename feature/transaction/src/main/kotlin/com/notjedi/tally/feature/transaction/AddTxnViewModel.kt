@@ -65,6 +65,8 @@ data class AddTxnUiState(
     val saving: Boolean = false,
     /** Set once saved; the screen navigates back when it sees this. */
     val savedId: TxnId? = null,
+    /** Bumped when a key or Save is refused, so the screen can buzz and shake. */
+    val rejects: Int = 0,
     // Picker data
     val accounts: List<AccountWithBalance> = emptyList(),
     val categories: List<Category> = emptyList(),
@@ -109,6 +111,7 @@ private data class Form(
     val errors: List<DraftError> = emptyList(),
     val saving: Boolean = false,
     val savedId: TxnId? = null,
+    val rejects: Int = 0,
     val editing: TxnId? = null,
     val ready: Boolean = false,
 )
@@ -163,6 +166,7 @@ class AddTxnViewModel @Inject constructor(
             errors = f.errors,
             saving = f.saving,
             savedId = f.savedId,
+            rejects = f.rejects,
             accounts = accs,
             categories = cats,
             counterpartyQuery = q,
@@ -216,7 +220,12 @@ class AddTxnViewModel @Inject constructor(
                 if (it.type == action.type) it
                 else it.copy(type = action.type, categoryId = null, counterparty = if (action.type == TransactionType.TRANSFER) null else it.counterparty, errors = emptyList())
             }
-            is AddTxnAction.Key -> form.update { it.copy(expression = it.expression.input(action.key), errors = emptyList()) }
+            is AddTxnAction.Key -> form.update {
+                val next = it.expression.input(action.key)
+                // A refused key (second ".", too many digits) leaves the expression as it was.
+                if (next === it.expression) it.copy(rejects = it.rejects + 1)
+                else it.copy(expression = next, errors = emptyList())
+            }
             is AddTxnAction.PickAccount -> form.update { it.copy(accountId = action.id, errors = emptyList()) }
             is AddTxnAction.PickToAccount -> form.update { it.copy(toAccountId = action.id, errors = emptyList()) }
             AddTxnAction.SwapAccounts -> form.update { it.copy(accountId = it.toAccountId, toAccountId = it.accountId) }
@@ -266,7 +275,7 @@ class AddTxnViewModel @Inject constructor(
         viewModelScope.launch {
             when (val r = transactions.save(draft)) {
                 is SaveResult.Saved -> form.update { it.copy(saving = false, savedId = r.id) }
-                is SaveResult.Invalid -> form.update { it.copy(saving = false, errors = r.errors) }
+                is SaveResult.Invalid -> form.update { it.copy(saving = false, errors = r.errors, rejects = it.rejects + 1) }
             }
         }
     }
