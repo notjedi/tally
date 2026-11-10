@@ -75,7 +75,7 @@ class SplitsDataTest {
         val settings = DefaultSettingsRepository(db.settingsDao(), store, clock)
         accounts = DefaultAccountRepository(db.accountDao(), db.settingsDao(), tx, clock)
         val people = DefaultCounterpartyRepository(db.counterpartyDao(), tx, clock)
-        txns = DefaultTransactionRepository(db.txnDao(), db.splitDao(), db.accountDao(), db.categoryDao(), settings, tx, clock)
+        txns = DefaultTransactionRepository(db.txnDao(), db.splitDao(), db.attributionDao(), db.accountDao(), db.categoryDao(), settings, tx, clock)
         splits = DefaultSplitRepository(db.splitDao(), db.txnDao(), db.groupDao(), db.counterpartyDao(), db.settingsDao(), settings, tx, clock)
         settle = SettleUp(db.splitDao(), db.txnDao(), db.settingsDao(), tx, clock)
         SeedDefaults(db.settingsDao(), db.accountDao(), db.categoryDao(), db.counterpartyDao(), tx, clock)(Locale("en", "IN"))

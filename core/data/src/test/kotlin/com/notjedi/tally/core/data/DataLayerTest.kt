@@ -73,7 +73,7 @@ class DataLayerTest {
         settings = DefaultSettingsRepository(db.settingsDao(), store, clock)
         accounts = DefaultAccountRepository(db.accountDao(), db.settingsDao(), tx, clock)
         people = DefaultCounterpartyRepository(db.counterpartyDao(), tx, clock)
-        txns = DefaultTransactionRepository(db.txnDao(), db.splitDao(), db.accountDao(), db.categoryDao(), settings, tx, clock)
+        txns = DefaultTransactionRepository(db.txnDao(), db.splitDao(), db.attributionDao(), db.accountDao(), db.categoryDao(), settings, tx, clock)
 
         SeedDefaults(db.settingsDao(), db.accountDao(), db.categoryDao(), db.counterpartyDao(), tx, clock)(Locale("en", "IN"))
         cash = settings.current().defaultAccountId!!
