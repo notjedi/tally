@@ -82,6 +82,7 @@ import com.notjedi.tally.feature.transaction.AddTxnRoute
 import com.notjedi.tally.feature.transaction.TxnDetailRoute
 import com.notjedi.tally.feature.transaction.transactionScreens
 import com.notjedi.tally.gallery.DesignSystemGallery
+import com.notjedi.tally.lock.AppLockState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -100,6 +101,9 @@ data class AppState(val ready: Boolean = false, val prefs: UiPrefs = UiPrefs())
 /** Seeds the database on first run and exposes device prefs (theme, photos). */
 @HiltViewModel
 class AppViewModel @Inject constructor(seed: SeedDefaults, settings: SettingsRepository) : ViewModel() {
+    /** Lives here so rotating or switching theme (which recreates the activity) doesn't re-lock. */
+    val lock = AppLockState()
+
     private val seeded = MutableStateFlow(false)
 
     val state: StateFlow<AppState> = combine(seeded, settings.uiPrefs) { ready, prefs -> AppState(ready, prefs) }

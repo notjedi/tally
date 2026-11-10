@@ -24,4 +24,6 @@ data class UiPrefs(
     val contactsSyncEnabled: Boolean = false,
     val contactsWeeklySync: Boolean = true,
     val contactsLastSyncedAtMillis: Long? = null,
+    /** Ask for fingerprint, face or the phone's screen lock before showing Tally. */
+    val appLock: Boolean = false,
 )

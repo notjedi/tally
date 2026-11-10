@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +55,7 @@ import com.notjedi.tally.core.model.settings.Settings
 import com.notjedi.tally.core.model.settings.ThemeMode
 import com.notjedi.tally.core.model.settings.UiPrefs
 import com.notjedi.tally.core.ui.AmountText
+import com.notjedi.tally.core.ui.LocalAuthenticator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -81,6 +83,7 @@ interface SettingsActions {
     fun setTheme(mode: ThemeMode)
     fun setShowPhotos(show: Boolean)
     fun clearPhotos()
+    fun setAppLock(enabled: Boolean)
 }
 
 @HiltViewModel
@@ -100,6 +103,7 @@ class SettingsViewModel @Inject constructor(
     override fun setTheme(mode: ThemeMode) { viewModelScope.launch { repo.setTheme(mode) } }
     override fun setShowPhotos(show: Boolean) { viewModelScope.launch { repo.setShowPersonPhotos(show) } }
     override fun clearPhotos() { viewModelScope.launch { photos.clearAll() } }
+    override fun setAppLock(enabled: Boolean) { viewModelScope.launch { repo.setAppLock(enabled) } }
 }
 
 private enum class SettingsSheet { Name, MonthStart, DefaultAccount }
@@ -163,6 +167,9 @@ fun SettingsScreen(
             TallyDivider()
             SettingsRow("Remove cached photos", icon = TallyIcons.Trash, subtitle = "Deletes avatar copies on this phone", onClick = vm::clearPhotos)
         }
+
+        GroupLabel("Privacy")
+        TallyCard { AppLockRow(state.prefs.appLock, vm::setAppLock) }
 
         GroupLabel("Look")
         TallyCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp)) {
@@ -239,3 +246,32 @@ private fun ordinal(n: Int): String {
     return "$n$suffix"
 }
 
+/**
+ * "Lock Tally". Turning it on asks you to unlock once first, so it can't be switched on with a
+ * fingerprint or PIN that doesn't work. Turning it off needs no prompt: you're already in.
+ */
+@Composable
+private fun AppLockRow(enabled: Boolean, onChange: (Boolean) -> Unit) {
+    val auth = LocalAuthenticator.current
+    val scope = rememberCoroutineScope()
+    val available = auth?.canAuthenticate() ?: false
+    SettingsRow(
+        "Lock Tally",
+        icon = TallyIcons.Lock,
+        subtitle = when {
+            available || enabled -> "Ask for your fingerprint, face or screen lock to open"
+            else -> "Set up a fingerprint or screen lock on your phone first"
+        },
+        trailing = {
+            TallySwitch(
+                checked = enabled,
+                onCheckedChange = { on ->
+                    if (!on) onChange(false)
+                    else if (auth != null && available) scope.launch {
+                        if (auth.authenticate("Turn on app lock", "Confirm it's you")) onChange(true)
+                    }
+                },
+            )
+        },
+    )
+}
