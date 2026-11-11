@@ -108,25 +108,6 @@ interface SplitDao {
     @Query("SELECT COALESCE(SUM(t.amount_minor), 0) FROM split s JOIN txn t ON t.id = s.txn_id WHERE s.group_id = :groupId")
     fun observeGroupSpend(groupId: String): Flow<Long>
 
-    /** The group you last used with this payee, for prefilling the editor. */
-    @Query(
-        """
-        SELECT s.group_id FROM split s JOIN txn t ON t.id = s.txn_id
-        WHERE t.counterparty_id = :counterpartyId AND s.group_id IS NOT NULL
-        ORDER BY t.occurred_at DESC LIMIT 1
-        """,
-    )
-    suspend fun lastGroupFor(counterpartyId: String): String?
-
-    /** People from your most recent split, for prefilling when there's no group. */
-    @Query(
-        """
-        SELECT sh.counterparty_id FROM split_share sh
-        WHERE sh.split_id = (SELECT s.id FROM split s JOIN txn t ON t.id = s.txn_id ORDER BY t.occurred_at DESC LIMIT 1)
-        """,
-    )
-    suspend fun lastSplitPeople(): List<String>
-
     @Query("SELECT COUNT(*) FROM split")
     suspend fun count(): Int
 }

@@ -278,7 +278,7 @@ fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: 
             split != null -> {
                 {
                     SplitPill("Split · ${split.people}")
-                    TallyPill("Your share ${fmt.format(split.myShare)}", c.background, c.contentSecondary)
+                    TallyPill("Yours ${fmt.format(split.myShare)}", c.background, c.contentSecondary)
                 }
             }
             txn.note != null && (cp != null || item.category == null) -> {

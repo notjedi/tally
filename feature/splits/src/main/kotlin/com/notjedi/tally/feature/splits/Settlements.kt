@@ -218,7 +218,7 @@ class PendingViewModel @Inject constructor(
 
 /** Builds the WhatsApp reminder for what [p] owes you. Nothing is sent: WhatsApp's compose screen opens. */
 fun remindText(p: PersonPending, fmt: MoneyFormatter, myUpi: String?, myName: String?): String {
-    val items = p.theyOwe.map { RemindItem(it.title, fmt.format(it.left), it.date.format(dayMonth)) }
+    val items = p.theyOwe.map { RemindItem(it.label, fmt.format(it.left), it.date.format(dayMonth)) }
     val total = p.theyOwe.fold(Money.zero(p.net.currency)) { a, s -> a + s.left }
     val link = myUpi?.let { Remind.upiLink(it, myName, total.toBigDecimal(), total.currency.code.value, if (items.size == 1) items.single().title else "Splits") }
     return Remind.message(p.person.name.substringBefore(' '), items, fmt.format(total), link)
@@ -335,7 +335,7 @@ private fun ShareSection(label: String?, lines: List<ShareLine>, fmt: MoneyForma
                     IconTile(categoryIcon(s.icon), s.tone.toTone(), size = 36.dp, iconSize = 16.dp)
                     Column(Modifier.weight(1f)) {
                         Text(s.title, style = t.bodyStrong, color = c.content, maxLines = 1)
-                        Text(listOfNotNull(s.groupName, s.date.format(dayMonth)).joinToString(" · "), style = t.caption, color = c.contentTertiary)
+                        Text(listOfNotNull(s.note?.takeIf { it.isNotBlank() && it != s.title }, s.groupName, s.date.format(dayMonth)).joinToString(" · "), style = t.caption, color = c.contentTertiary)
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Text(if (s.left.isZero) "Settled" else fmt.format(s.left), style = t.label, color = if (s.left.isZero) c.contentTertiary else c.content)

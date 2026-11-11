@@ -208,6 +208,7 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
                 onAttributeNew = { id -> nav.navigate(AttributeRoute(id, fresh = true)) { popUpTo<AddTxnRoute> { inclusive = true } } },
                 onAttribute = { nav.navigate(AttributeRoute(it)) },
                 onOpenSplit = { nav.navigate(TxnDetailRoute(it)) },
+                onOpenPending = { nav.navigate(PendingRoute(it)) },
             )
             settingsScreens(
                 navigate = { nav.navigate(it) },

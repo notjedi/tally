@@ -243,6 +243,7 @@ internal fun ShareLineRow.toLine(c: CurrencyUnit) = ShareLine(
     current = Money(thisMinor, c),
     icon = categoryIcon,
     tone = tone(categoryTone),
+    note = note,
 )
 
 /**
