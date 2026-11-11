@@ -19,6 +19,14 @@ android {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
+        // Release-speed build for the phone: R8 + AOT, but signed with the debug key so it
+        // installs over a debug build and keeps your data. Debug builds run Compose 2-5x slower.
+        create("perf") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            isProfileable = true
+        }
     }
 }
 
