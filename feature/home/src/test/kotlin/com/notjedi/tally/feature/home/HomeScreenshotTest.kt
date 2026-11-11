@@ -41,6 +41,6 @@ class HomeScreenshotTest {
 
     @Test
     fun repaymentStack() = captureRoboImage("src/test/screenshots/home_repayment_stack.png") {
-        TallyPreview { HomeScreen(state.copy(nudges = nudges), {}, {}, {}, {}) }
+        TallyPreview { HomeScreen(state.copy(nudges = nudges.map { Nudge(it) }), {}, {}, {}, {}) }
     }
 }
