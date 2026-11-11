@@ -1,6 +1,5 @@
 package com.notjedi.tally.feature.home
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -79,7 +78,8 @@ internal fun RepaymentStack(items: List<QueueItem>, onAttribute: (TxnId) -> Unit
         val gap = with(androidx.compose.ui.platform.LocalDensity.current) { 10.dp.roundToPx() }
         val peek = with(androidx.compose.ui.platform.LocalDensity.current) { 10.dp.roundToPx() }
         Layout(
-            modifier = Modifier.fillMaxWidth().animateContentSize(TallyMotion.standard()),
+            // Height follows the fan progress below; no animateContentSize on top (it would lag the cards).
+            modifier = Modifier.fillMaxWidth(),
             content = {
                 items.forEachIndexed { i, item ->
                     key(item.txnId.value) {
@@ -91,7 +91,7 @@ internal fun RepaymentStack(items: List<QueueItem>, onAttribute: (TxnId) -> Unit
                                 scaleX = s
                                 scaleY = s
                                 transformOrigin = TransformOrigin(0.5f, 1f)
-                                alpha = if (i > PEEK_CARDS) p else 1f
+                                alpha = if (i > PEEK_CARDS) ((p - 0.6f) / 0.4f).coerceIn(0f, 1f) else 1f
                             },
                         ) {
                             val behind = i > 0 && !expanded
@@ -100,6 +100,9 @@ internal fun RepaymentStack(items: List<QueueItem>, onAttribute: (TxnId) -> Unit
                                 // Back cards are a touch darker so the deck reads as layers.
                                 container = lerp(c.accent, c.inverseSurface, (1f - p) * 0.12f * min(depth, PEEK_CARDS)),
                                 interactive = !behind,
+                                // Back cards are plain lime layers until they fan out; their text and
+                                // buttons fade in late so nothing pokes out from under the top card.
+                                contentAlpha = if (i == 0) 1f else ((p - 0.6f) / 0.4f).coerceIn(0f, 1f),
                                 onAttribute = onAttribute,
                                 onDismiss = onDismiss,
                                 // Tapping the collapsed deck fans it out.
@@ -133,6 +136,7 @@ private fun RepaymentCard(
     item: QueueItem,
     container: androidx.compose.ui.graphics.Color,
     interactive: Boolean,
+    contentAlpha: Float,
     onAttribute: (TxnId) -> Unit,
     onDismiss: (TxnId) -> Unit,
     onTapBehind: () -> Unit,
@@ -145,7 +149,8 @@ private fun RepaymentCard(
     Column(
         Modifier.fillMaxWidth().clip(TallyShapes.Card).background(container)
             .then(if (interactive) Modifier else Modifier.clickable(remember { MutableInteractionSource() }, null, onClick = onTapBehind))
-            .padding(18.dp),
+            .padding(18.dp)
+            .graphicsLayer { alpha = contentAlpha },
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
