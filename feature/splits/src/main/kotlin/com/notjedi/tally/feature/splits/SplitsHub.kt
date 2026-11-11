@@ -297,7 +297,7 @@ internal fun GroupEditSheet(group: Group, everyone: List<Counterparty>, onSave: 
     var members by remember { mutableStateOf(group.members.toSet()) }
     var method by remember { mutableStateOf(group.defaultMethod) }
     val methods = listOf(SplitMethod.EQUAL, SplitMethod.EXACT, SplitMethod.PERCENT, SplitMethod.SHARES)
-    TallyBottomSheet(onDismiss, title = if (group.name.isEmpty()) "New group" else "Edit group") {
+    TallyBottomSheet(onDismiss, title = if (group.name.isEmpty()) "New group" else "Edit group", scrollable = true) {
         TallyTextField(name, { name = it }, "Name", placeholder = "Goa · Dec trip")
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             groupIcons.forEach { key ->

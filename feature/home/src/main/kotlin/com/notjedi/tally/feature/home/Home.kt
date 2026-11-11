@@ -85,8 +85,8 @@ data class HomeUiState(
     val today: LocalDate = LocalDate.MIN,
     val recent: List<TransactionItem> = emptyList(),
     val net: NetBalance? = null,
-    /** Newest money that looks like a repayment (the lime nudge). */
-    val nudge: com.notjedi.tally.core.model.split.QueueItem? = null,
+    /** Money that looks like a repayment, newest first (the lime stack). */
+    val nudges: List<com.notjedi.tally.core.model.split.QueueItem> = emptyList(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -116,11 +116,12 @@ class HomeViewModel @Inject constructor(
             today = LocalDate.now(clock),
             recent = recent,
             net = net,
-            nudge = queue.firstOrNull(),
+            nudges = queue,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     fun dismissNudge(id: TxnId) { viewModelScope.launch { attribution.dismiss(id) } }
+    fun dismissAllNudges() { viewModelScope.launch { state.value.nudges.forEach { attribution.dismiss(it.txnId) } } }
 
     private fun greeting(t: LocalTime) = when (t.hour) {
         in 5..11 -> "Good morning"
@@ -140,7 +141,7 @@ fun NavGraphBuilder.homeScreen(
     composable<HomeRoute> {
         val vm: HomeViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
-        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings, onSearch, onAttribute, vm::dismissNudge) }
+        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings, onSearch, onAttribute, vm::dismissNudge, vm::dismissAllNudges) }
     }
 }
 
@@ -156,6 +157,7 @@ fun HomeScreen(
     onSearch: () -> Unit = onSeeAll,
     onAttribute: (TxnId) -> Unit = {},
     onDismissNudge: (TxnId) -> Unit = {},
+    onDismissAllNudges: () -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -176,18 +178,18 @@ fun HomeScreen(
 
         state.summary?.let { HeroCard(it, state.today, state.net) }
 
-        // Collapses away once you attribute or dismiss it; the hero's Income stat rolls with it.
+        // Stacked lime cards; collapses away once every one is attributed or dismissed.
         androidx.compose.animation.AnimatedVisibility(
-            state.nudge != null,
+            state.nudges.isNotEmpty(),
             enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
                 androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
             exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
                 androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
         ) {
-            // Keep showing the last item while it animates out.
-            var last by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(state.nudge) }
-            state.nudge?.let { last = it }
-            last?.let { RepaymentNudge(it, onAttribute, onDismissNudge) }
+            // Keep showing the last items while the stack animates out.
+            var last by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(state.nudges) }
+            if (state.nudges.isNotEmpty()) last = state.nudges
+            RepaymentStack(last, onAttribute, onDismissNudge, onDismissAllNudges)
         }
 
         if (state.recent.isEmpty() && !state.loading) {
@@ -269,48 +271,5 @@ private fun Legend(color: androidx.compose.ui.graphics.Color, label: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.foundation.layout.Box(Modifier.size(8.dp).background(color, androidx.compose.foundation.shape.CircleShape))
         Text(label, style = TallyTheme.typography.caption, color = TallyTheme.colors.onInverseSurface.copy(alpha = 0.7f))
-    }
-}
-
-/** Lime card from mockup 01: money from someone who owes you. Nothing is matched until you pick. */
-@Composable
-private fun RepaymentNudge(item: com.notjedi.tally.core.model.split.QueueItem, onAttribute: (TxnId) -> Unit, onDismiss: (TxnId) -> Unit) {
-    val c = TallyTheme.colors
-    val t = TallyTheme.typography
-    val fmt = LocalMoneyFormatter.current
-    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
-    val first = item.person.name.substringBefore(' ')
-    Column(
-        Modifier.fillMaxWidth().background(c.accent, TallyShapes.Card).padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            com.notjedi.tally.core.ui.CounterpartyAvatar(item.person.name, item.person.kind, item.person.tone, item.person.photoPath, size = 40.dp)
-            Column(Modifier.weight(1f)) {
-                Text(
-                    if (item.incoming) "$first sent ${fmt.format(item.amount)}" else "You paid $first ${fmt.format(item.amount)}",
-                    style = t.label, color = c.onAccent,
-                )
-                Text(
-                    if (item.incoming) "Paying back splits? Pick which ones." else "Paying back what you owe? Pick which ones.",
-                    style = t.caption, color = c.onAccent.copy(alpha = 0.75f),
-                )
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            com.notjedi.tally.core.designsystem.component.TallyButton(
-                "Settle splits", { onAttribute(item.txnId) }, icon = TallyIcons.Split, modifier = Modifier.weight(1.3f),
-            )
-            androidx.compose.foundation.layout.Box(
-                Modifier.weight(1f).height(48.dp).clip(TallyShapes.Control).background(c.onAccent.copy(alpha = 0.08f))
-                    .clickable {
-                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
-                        onDismiss(item.txnId)
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(if (item.incoming) "It's income" else "Just spend", style = t.labelSmall, color = c.onAccent)
-            }
-        }
     }
 }

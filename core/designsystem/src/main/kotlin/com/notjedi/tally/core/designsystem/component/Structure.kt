@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -85,6 +87,8 @@ fun TallyBottomSheet(
     onDismiss: () -> Unit,
     title: String? = null,
     skipPartiallyExpanded: Boolean = true,
+    /** Scroll the whole sheet when its content can outgrow the screen. Off for sheets with their own lazy list. */
+    scrollable: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = TallyTheme.colors
@@ -111,7 +115,9 @@ fun TallyBottomSheet(
         },
     ) {
         Column(
-            Modifier.fillMaxWidth().padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 16.dp),
+            Modifier.fillMaxWidth()
+                .then(if (scrollable) Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier)
+                .padding(horizontal = 20.dp).navigationBarsPadding().then(if (scrollable) Modifier.imePadding() else Modifier).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             if (title != null) Text(title, style = TallyTheme.typography.titleMedium, color = c.content)

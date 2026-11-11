@@ -92,7 +92,8 @@ fun TallyPill(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(12.dp), tint = content)
-        Text(text, style = textStyle, color = content)
+        // Pills never wrap onto a second line.
+        Text(text, style = textStyle, color = content, maxLines = 1, softWrap = false)
     }
 }
 

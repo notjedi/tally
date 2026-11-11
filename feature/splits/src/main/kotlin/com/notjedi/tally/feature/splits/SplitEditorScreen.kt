@@ -71,7 +71,7 @@ import com.notjedi.tally.core.ui.toTone
 
 private val methods = listOf(SplitMethod.EQUAL, SplitMethod.EXACT, SplitMethod.PERCENT, SplitMethod.SHARES)
 
-private enum class EditorSheet { People, PaidBy, Group }
+private enum class EditorSheet { People, PaidBy, Group, NewGroup }
 
 @Composable
 fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit, onClose: () -> Unit) {
@@ -235,8 +235,18 @@ fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TallyFilterChip("None", f.groupId == null, { onAction(SplitAction.SetGroup(null)); sheet = null })
                 state.groups.forEach { g -> TallyFilterChip(g.name, g.id == f.groupId, { onAction(SplitAction.SetGroup(g)); sheet = null }) }
+                TallyFilterChip("New group", false, { sheet = EditorSheet.NewGroup }, icon = TallyIcons.Plus)
             }
         }
+        EditorSheet.NewGroup -> GroupEditSheet(
+            com.notjedi.tally.core.model.split.Group(
+                com.notjedi.tally.core.model.split.GroupId.new(), "", "travel", com.notjedi.tally.core.model.ledger.ToneKey.Sky,
+                defaultMethod = f.method, members = f.people.map { it.id },
+            ),
+            state.allPeople + f.people.filter { p -> state.allPeople.none { it.id == p.id } },
+            onSave = { onAction(SplitAction.CreateGroup(it)); sheet = null },
+            onDismiss = { sheet = null },
+        )
         null -> Unit
     }
 }

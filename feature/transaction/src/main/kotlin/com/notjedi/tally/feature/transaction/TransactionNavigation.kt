@@ -28,6 +28,7 @@ fun NavGraphBuilder.transactionScreens(
     onAttributeNew: (txnId: String) -> Unit = {},
     onAttribute: (txnId: String) -> Unit = {},
     onOpenSplit: (txnId: String) -> Unit = {},
+    onOpenPending: (personId: String) -> Unit = {},
 ) {
     composable<AddTxnRoute> { entry ->
         val route = entry.toRoute<AddTxnRoute>()
@@ -59,7 +60,7 @@ fun NavGraphBuilder.transactionScreens(
         ProvideNavAnimation {
         TxnDetailScreen(state, sharedKey = route.from?.let { SharedKeys.txn(route.id, it) }, onBack = onClose, onEdit = { state.item?.let { onEdit(it.id.value) } }, onDelete = vm::delete, onDuplicate = vm::duplicate, onOpenCounterparty = onOpenCounterparty,
             onSplit = { state.item?.let { onSplit(it.id.value) } }, onSettle = onSettle,
-            onAttribute = { onAttribute(route.id) }, onUndoAttribution = { vm.undoAttribution() }, onOpenSplit = onOpenSplit,
+            onAttribute = { onAttribute(route.id) }, onUndoAttribution = { vm.undoAttribution() }, onOpenSplit = onOpenSplit, onOpenPending = onOpenPending,
         )
         }
     }

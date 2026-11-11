@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -132,12 +133,13 @@ fun TxnDetailScreen(
     onAttribute: () -> Unit = {},
     onUndoAttribution: () -> Unit = {},
     onOpenSplit: (txnId: String) -> Unit = {},
+    onOpenPending: (personId: String) -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     var menu by remember { mutableStateOf(false) }
     Column(
-        Modifier.then(if (sharedKey != null) Modifier.containerTransform(sharedKey, TallyShapes.Card) else Modifier).fillMaxSize().background(c.background).statusBarsPadding().padding(horizontal = 20.dp).verticalScroll(rememberScrollState()),
+        Modifier.then(if (sharedKey != null) Modifier.containerTransform(sharedKey, TallyShapes.Card) else Modifier).fillMaxSize().background(c.background).statusBarsPadding().padding(horizontal = 20.dp).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         TallyTopBar(title = "", onBack = onBack) {
@@ -177,7 +179,7 @@ fun TxnDetailScreen(
             }
         }
 
-        state.split?.let { SplitSection(it, onSplit, onSettle) }
+        state.split?.let { SplitSection(it, onSplit, onSettle, onOpenPending) }
         if (state.paid.isNotEmpty()) {
             PaidSection(state.paid, onAttribute, onUndoAttribution, onOpenSplit)
         } else if (state.split == null && cp?.kind == CounterpartyKind.PERSON &&
@@ -215,7 +217,7 @@ fun TxnDetailScreen(
 
 /** Mockup 04: real cost banner + who owes what on this bill. */
 @Composable
-private fun SplitSection(split: SplitDetail, onEdit: () -> Unit, onSettle: (String) -> Unit) {
+private fun SplitSection(split: SplitDetail, onEdit: () -> Unit, onSettle: (String) -> Unit, onOpenPerson: (String) -> Unit) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     val fmt = LocalMoneyFormatter.current
@@ -253,7 +255,11 @@ private fun SplitSection(split: SplitDetail, onEdit: () -> Unit, onSettle: (Stri
             val isMe = share.person.id == split.selfId
             val tracked = share in split.relevant
             TallyDivider()
-            Row(Modifier.fillMaxWidth().padding(vertical = 11.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Tap a person to see everything pending with them.
+            Row(
+                Modifier.fillMaxWidth().then(if (isMe) Modifier else Modifier.clickable { onOpenPerson(share.person.id.value) }).padding(vertical = 11.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+            ) {
                 CounterpartyAvatar(share.person.name, share.person.kind, share.person.tone, share.person.photoPath, size = 38.dp)
                 Column(Modifier.weight(1f)) {
                     Text("${if (isMe) "You" else share.person.name}  ·  ${fmt.format(share.amount)}", style = t.bodyStrong, color = c.content)

@@ -73,8 +73,8 @@ private fun exactCombo(target: Long, shares: List<OpenShareRef>): List<OpenShare
     return null
 }
 
-/** What ticking a share fills in: as much of what's left as the money still covers, or the whole share if it's all used. */
-fun tickAmount(shareLeft: Long, remaining: Long): Long = if (remaining > 0) minOf(shareLeft, remaining) else shareLeft
+/** What ticking a share fills in: as much of it as the money still covers. Zero once the money is used up (edit to change). */
+fun tickAmount(shareLeft: Long, remaining: Long): Long = minOf(shareLeft, remaining.coerceAtLeast(0))
 
 sealed interface AttributionError {
     /** Picks add up to more than the money. */
@@ -157,8 +157,13 @@ data class ShareLine(
     val current: com.notjedi.tally.core.model.money.Money,
     val icon: String?,
     val tone: com.notjedi.tally.core.model.ledger.ToneKey,
+    /** The split's note, e.g. "drive". */
+    val note: String? = null,
 ) {
     val ref get() = OpenShareRef(shareId, left.minor)
+
+    /** "Abishek Ayres · drive": title plus the note when it adds something. */
+    val label: String get() = note?.trim()?.takeIf { it.isNotEmpty() && !it.equals(title, ignoreCase = true) }?.let { "$title · $it" } ?: title
 }
 
 /** Everything the Attribute sheet needs. [incoming] true = money from them (pays shares they owe you). */

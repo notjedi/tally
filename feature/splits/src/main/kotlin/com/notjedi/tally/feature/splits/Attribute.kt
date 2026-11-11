@@ -387,7 +387,7 @@ private fun ShareRow(s: ShareLine, picked: Long?, exact: Boolean, onToggle: () -
                 Text(s.title, style = t.bodyStrong, color = c.content, maxLines = 1)
                 if (exact) TallyPill("exact", c.splitContainer, c.splitStrong)
             }
-            Text(listOfNotNull(s.groupName, s.date.format(shortDate)).joinToString(" · "), style = t.caption, color = c.contentTertiary)
+            Text(listOfNotNull(s.note?.takeIf { it.isNotBlank() && it != s.title }, s.groupName, s.date.format(shortDate)).joinToString(" · "), style = t.caption, color = c.contentTertiary)
         }
         Column(horizontalAlignment = Alignment.End) {
             if (on) {

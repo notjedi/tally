@@ -63,7 +63,7 @@ sealed interface SplitSaveResult {
     data object NeedsAccount : SplitSaveResult
 }
 
-/** Editor prefill: people and group to start from. */
+/** Editor starting point for a new split. */
 data class SplitPrefill(val people: List<CounterpartyId>, val groupId: GroupId?, val method: SplitMethod)
 
 interface SplitRepository {
@@ -207,16 +207,8 @@ class DefaultSplitRepository @Inject constructor(
     override fun groupNets(): Flow<Map<GroupId, Money>> =
         combine(dao.observeGroupNets(), settings.settings) { rows, s -> rows.associate { GroupId(it.personId) to Money(it.balanceMinor, s.baseCurrency) } }
 
-    override suspend fun prefill(txnId: TxnId): SplitPrefill {
-        val self = selfId()
-        val txn = txnDao.byId(txnId.value)
-        val groupId = txn?.counterpartyId?.let { dao.lastGroupFor(it) }
-        val group = groupId?.let { groupDao.get(it) }
-        val people = group?.members?.sortedBy { it.sortOrder }?.map { CounterpartyId(it.counterpartyId) }
-            ?: dao.lastSplitPeople().map(::CounterpartyId).ifEmpty { listOf(self) }
-        val withSelf = if (self in people) listOf(self) + (people - self) else listOf(self) + people
-        return SplitPrefill(withSelf, group?.group?.id?.let(::GroupId), group?.group?.defaultMethod?.let(SplitMethod::valueOf) ?: SplitMethod.EQUAL)
-    }
+    /** Every new split starts fresh with just you; pick a group to fill in its members. */
+    override suspend fun prefill(txnId: TxnId): SplitPrefill = SplitPrefill(listOf(selfId()), null, SplitMethod.EQUAL)
 }
 
 /**

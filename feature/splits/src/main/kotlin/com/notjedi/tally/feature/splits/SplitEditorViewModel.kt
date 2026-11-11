@@ -61,6 +61,8 @@ data class SplitEditorUiState(
     val groups: List<Group> = emptyList(),
     val query: String = "",
     val searchResults: List<Counterparty> = emptyList(),
+    /** Everyone, for making a new group from the editor. */
+    val allPeople: List<Counterparty> = emptyList(),
 ) {
     val total: Money? get() = txn?.transaction?.amount
     val resolved: Map<CounterpartyId, Money> get() = (resolution as? SplitResolution.Ok)?.shares?.toMap().orEmpty()
@@ -83,6 +85,9 @@ sealed interface SplitAction {
     data class SetMethod(val method: SplitMethod) : SplitAction
     data class SetPaidBy(val id: CounterpartyId) : SplitAction
     data class SetGroup(val group: Group?) : SplitAction
+
+    /** Saves a new group and picks it. */
+    data class CreateGroup(val group: Group) : SplitAction
     data class SetExact(val id: CounterpartyId, val text: String) : SplitAction
     data class SetPercent(val id: CounterpartyId, val text: String) : SplitAction
     data class StepShares(val id: CounterpartyId, val delta: Int) : SplitAction
@@ -98,7 +103,7 @@ class SplitEditorViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     transactions: TransactionRepository,
     private val splits: SplitRepository,
-    groups: GroupRepository,
+    private val groups: GroupRepository,
     private val people: CounterpartyRepository,
 ) : ViewModel() {
     val txnId = TxnId(savedStateHandle.toRoute<SplitEditorRoute>().txnId)
@@ -111,15 +116,15 @@ class SplitEditorViewModel @Inject constructor(
         transactions.observe(txnId),
         combine(form, selfId) { f, s -> f to s },
         groups.observeAll(),
-        combine(query, results) { q, r -> q to r },
-    ) { txn, (f, self), gs, (q, r) ->
+        combine(query, results, people.observeAll(CounterpartyKind.PERSON)) { q, r, all -> Triple(q, r, all) },
+    ) { txn, (f, self), gs, (q, r, all) ->
         val payer = f.paidBy ?: self
         val resolution = if (txn != null && payer != null && f.people.isNotEmpty()) {
             f.toInput(txn.transaction.amount.currency).resolve(txn.transaction.amount, payer)
         } else {
             null
         }
-        SplitEditorUiState(txn, self, f, resolution, gs, q, r.filter { cp -> f.people.none { it.id == cp.id } })
+        SplitEditorUiState(txn, self, f, resolution, gs, q, r.filter { cp -> f.people.none { it.id == cp.id } }, all)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SplitEditorUiState())
 
     init {
@@ -172,6 +177,10 @@ class SplitEditorViewModel @Inject constructor(
                     val members = g.members.mapNotNull { people.get(it) }
                     form.update { it.copy(groupId = g.id, people = members.ifEmpty { it.people }, method = g.defaultMethod) }
                 }
+            }
+            is SplitAction.CreateGroup -> viewModelScope.launch {
+                groups.save(a.group)
+                onAction(SplitAction.SetGroup(a.group))
             }
             is SplitAction.SetExact -> form.update { it.copy(exact = it.exact + (a.id to a.text.filter { c -> c.isDigit() || c == '.' })) }
             is SplitAction.SetPercent -> form.update { it.copy(percent = it.percent + (a.id to a.text.filter { c -> c.isDigit() || c == '.' })) }

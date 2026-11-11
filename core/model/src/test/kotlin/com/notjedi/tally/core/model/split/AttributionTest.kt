@@ -64,7 +64,8 @@ class AttributionTest {
     @Test fun `tick fills what's left`() {
         assertEquals(500L, tickAmount(800, 500))
         assertEquals(800L, tickAmount(800, 2_000))
-        assertEquals(800L, tickAmount(800, 0))
+        assertEquals(0L, tickAmount(800, 0))
+        assertEquals(0L, tickAmount(800, -100))
     }
 
     @Test fun `validation`() {
