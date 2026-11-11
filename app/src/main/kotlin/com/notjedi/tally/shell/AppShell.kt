@@ -234,7 +234,8 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
             visible = tabIndex >= 0,
             modifier = Modifier.align(Alignment.BottomCenter).aboveSharedRows(),
             enter = fadeIn(TallyMotion.standard()) + slideInVertically(TallyMotion.standard()) { it / 2 },
-            exit = fadeOut(TallyMotion.standard(TallyMotion.DURATION / 2)) + slideOutVertically(TallyMotion.standard()) { it / 2 },
+            // Gone fast (the 90ms fade-out) and all the way down, so it never ghosts over the next screen's own buttons.
+            exit = fadeOut(TallyMotion.standard(TallyMotion.FADE_OUT)) + slideOutVertically(TallyMotion.standard()) { it },
         ) {
             ProvideNavAnimation {
                 TallyBottomBar(

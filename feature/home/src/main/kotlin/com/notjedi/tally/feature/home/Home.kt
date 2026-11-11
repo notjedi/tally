@@ -65,6 +65,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import java.time.Clock
@@ -85,8 +86,8 @@ data class HomeUiState(
     val today: LocalDate = LocalDate.MIN,
     val recent: List<TransactionItem> = emptyList(),
     val net: NetBalance? = null,
-    /** Money that looks like a repayment, newest first (the lime stack). */
-    val nudges: List<com.notjedi.tally.core.model.split.QueueItem> = emptyList(),
+    /** Money that looks like a repayment, newest first (the lime stack). Leaving ones are still animating out. */
+    val nudges: List<Nudge> = emptyList(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -99,6 +100,15 @@ class HomeViewModel @Inject constructor(
     private val clock: Clock,
 ) : ViewModel() {
 
+    /** Cards that just left the queue, kept on screen until their exit animation finishes. */
+    private val leaving = kotlinx.coroutines.flow.MutableStateFlow<Map<String, Nudge>>(emptyMap())
+    private val dismissedHere = mutableSetOf<String>()
+    private val tracker = NudgeTracker { gone ->
+        val added = gone.associate { it.txnId.value to Nudge(it, if (it.txnId.value in dismissedHere) Leave.INCOME else Leave.SETTLED) }
+        leaving.update { it + added }
+        added
+    }
+
     private val period = settings.settings.map { Period.containing(LocalDate.now(clock), it.monthStartDay) }
 
     val state: StateFlow<HomeUiState> = combine(
@@ -106,8 +116,8 @@ class HomeViewModel @Inject constructor(
         period.flatMapLatest { transactions.summary(it) },
         transactions.recent(5),
         splits.net(),
-        attribution.queue(),
-    ) { s, summary, recent, net, queue ->
+        combine(attribution.queue(), leaving) { q, l -> tracker.merge(q, l) },
+    ) { s, summary, recent, net, nudges ->
         HomeUiState(
             loading = false,
             greeting = greeting(LocalTime.now(clock)),
@@ -116,12 +126,26 @@ class HomeViewModel @Inject constructor(
             today = LocalDate.now(clock),
             recent = recent,
             net = net,
-            nudges = queue,
+            nudges = nudges,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
-    fun dismissNudge(id: TxnId) { viewModelScope.launch { attribution.dismiss(id) } }
-    fun dismissAllNudges() { viewModelScope.launch { state.value.nudges.forEach { attribution.dismiss(it.txnId) } } }
+    fun dismissNudge(id: TxnId) {
+        dismissedHere += id.value
+        viewModelScope.launch { attribution.dismiss(id) }
+    }
+
+    fun dismissAllNudges() {
+        val ids = state.value.nudges.filter { it.leaving == null }.map { it.item.txnId }
+        dismissedHere += ids.map { it.value }
+        viewModelScope.launch { ids.forEach { attribution.dismiss(it) } }
+    }
+
+    /** A card finished animating out. */
+    fun nudgeLeft(id: TxnId) {
+        dismissedHere -= id.value
+        leaving.update { it - id.value }
+    }
 
     private fun greeting(t: LocalTime) = when (t.hour) {
         in 5..11 -> "Good morning"
@@ -141,7 +165,7 @@ fun NavGraphBuilder.homeScreen(
     composable<HomeRoute> {
         val vm: HomeViewModel = hiltViewModel()
         val state by vm.state.collectAsStateWithLifecycle()
-        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings, onSearch, onAttribute, vm::dismissNudge, vm::dismissAllNudges) }
+        ProvideNavAnimation { HomeScreen(state, onOpen, onSeeAll, onAdd, onSettings, onSearch, onAttribute, vm::dismissNudge, vm::dismissAllNudges, vm::nudgeLeft) }
     }
 }
 
@@ -158,6 +182,7 @@ fun HomeScreen(
     onAttribute: (TxnId) -> Unit = {},
     onDismissNudge: (TxnId) -> Unit = {},
     onDismissAllNudges: () -> Unit = {},
+    onNudgeLeft: (TxnId) -> Unit = {},
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -189,7 +214,7 @@ fun HomeScreen(
             // Keep showing the last items while the stack animates out.
             var last by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(state.nudges) }
             if (state.nudges.isNotEmpty()) last = state.nudges
-            RepaymentStack(last, onAttribute, onDismissNudge, onDismissAllNudges)
+            RepaymentStack(last, onAttribute, onDismissNudge, onDismissAllNudges, onNudgeLeft)
         }
 
         if (state.recent.isEmpty() && !state.loading) {
