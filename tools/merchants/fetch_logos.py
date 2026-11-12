@@ -4,10 +4,13 @@
 Usage: python3 tools/merchants/fetch_logos.py [--refresh]
 
 Reads tools/merchants/merchants-1000.json (see merge.py) and, for every merchant, picks the first of:
-  1. Google's favicon service at up to 256px, if it's at least GOOD_PX;
-  2. Simple Icons (CC0 vector logos), drawn on the brand colour, matched by name;
-  3. the site's own app icon (apple-touch-icon / web manifest / sized <link rel=icon>), if at least GOOD_PX;
-  4. Google's icon at any size down to MIN_PX (slightly soft, still better than no logo).
+  1. Google's favicon service (the site's own icon) at 128px or more;
+  2. the brand's Android app icon from Google Play (512px), when the app's title matches the brand;
+  3. aegis-icons (CC0, full-colour remakes of app icons), matched by name;
+  4. Stratum's icon set (GPL-3.0), matched by website;
+  5. Google's icon at 96-127px;
+  6. the site's own app icon (apple-touch-icon / web manifest / sized <link rel=icon>) at 128px or more.
+No match = the letter tile in the app. Nothing below 96px and no black-and-white glyph packs.
 Everything is cached in tools/merchants/.cache, so re-runs are offline unless --refresh.
 For merchants marked "app" it writes a 128x128 WebP to core/ui/src/main/res/drawable-nodpi/merchant_<key>.webp.
 Merchants without a usable logo get Tally's letter tile in the app.
@@ -39,10 +42,10 @@ CACHE = ROOT / "tools/merchants/.cache"
 RES = ROOT / "core/ui/src/main/res/drawable-nodpi"
 CATALOG = ROOT / "core/data/src/main/assets/merchants.json"
 LOOKUP = ROOT / "core/ui/src/main/kotlin/com/notjedi/tally/core/ui/MerchantLogos.kt"
-GOOD_PX = 96
-MIN_PX = 48
+GOOD_PX = 128
+MIN_PX = 96
+PACKS = CACHE / "packs"
 OUT_PX = 128
-SIMPLE_ICONS = "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
 
 
@@ -146,69 +149,126 @@ def rasterize_svg(data: bytes) -> bytes | None:
         return None
 
 
-_SI = None
-
-
-def simple_icons() -> dict:
-    """Normalised title/slug -> icon data, from the Simple Icons package (cached)."""
-    global _SI
-    if _SI is None:
-        path = CACHE / "simple-icons.json"
-        if not path.exists():
-            path.write_bytes(get(f"{SIMPLE_ICONS}/data/simple-icons.json", 60) or b"[]")
-        data = json.loads(path.read_text())
-        icons = data["icons"] if isinstance(data, dict) else data
-        _SI = {}
-        for ic in icons:
-            slug = ic.get("slug") or re.sub(r"[^a-z0-9]", "", ic["title"].lower())
-            ic["slug"] = slug
-            _SI.setdefault(norm(ic["title"]), ic)
-            _SI.setdefault(slug, ic)
-    return _SI
-
-
 def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower().replace("&", "and"))
 
 
-def simple_icon(m: dict) -> Image.Image | None:
-    si = simple_icons()
-    ic = si.get(norm(m["name"])) or si.get(norm(m["key"])) or si.get(norm(m["domain"].split(".")[0]))
-    if not ic:
-        return None
-    svg = CACHE / f"si_{ic['slug']}.svg"
-    if not svg.exists():
-        data = get(f"{SIMPLE_ICONS}/icons/{ic['slug']}.svg")
-        if not data:
-            return None
-        svg.write_bytes(data)
-    path = re.search(r' d="([^"]+)"', svg.read_text())
-    if not path:
-        return None
-    hexc = ic["hex"]
-    r, g, b = (int(hexc[i:i + 2], 16) / 255 for i in (0, 2, 4))
-    lin = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
-    ink = "#16150F" if 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.45 else "#FFFFFF"
-    # Brand colour fills the tile; the glyph sits in the middle ~52%, like the app's monogram tiles.
-    tile = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256">'
-            f'<rect width="24" height="24" fill="#{hexc}"/>'
-            f'<g transform="translate(5.76 5.76) scale(0.52)"><path fill="{ink}" d="{path.group(1)}"/></g></svg>')
-    return usable(rasterize_svg(tile.encode()), GOOD_PX)
+OVERRIDES = json.loads((ROOT / "tools/merchants/overrides.json").read_text()) if (ROOT / "tools/merchants/overrides.json").exists() else {}
 
 
-def best(m: dict, refresh: bool) -> tuple[Image.Image | None, str]:
+def play_details(app_id: str) -> tuple[str, str, str] | None:
+    """(title, developer, icon url) of a Play Store app."""
+    page = (get(f"https://play.google.com/store/apps/details?id={app_id}&gl=IN&hl=en", 25) or b"").decode("utf-8", "replace")
+    title = re.search(r'<meta property="og:title" content="([^"]+)"', page)
+    icon = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+    dev = re.search(r'/store/apps/developer\?id=([^"&]+)', page)
+    if not title or not icon:
+        return None
+    return title.group(1), urllib.parse.unquote_plus(dev.group(1)) if dev else "", icon.group(1)
+
+
+def play_icon(m: dict, refresh: bool) -> bytes | None:
+    """The brand's own Android app icon from Google Play: an app titled like the brand or published by it."""
+    cached, missing = CACHE / f"play_{m['key']}.bin", CACHE / f"play_{m['key']}.none"
+    if not refresh and cached.exists():
+        return cached.read_bytes()
+    if not refresh and missing.exists():
+        return None
+    forced = OVERRIDES.get("play", {}).get(m["key"])
+    if forced:
+        ids = [forced]
+    else:
+        q = urllib.parse.quote(m["name"])
+        page = (get(f"https://play.google.com/store/search?q={q}&c=apps&gl=IN&hl=en", 25) or b"").decode("utf-8", "replace")
+        ids = list(dict.fromkeys(re.findall(r"/store/apps/details\?id=([\w.]+)", page)))[:4]
+    brand = norm(m["name"])
+    dom = norm(m["domain"].split(".")[0])
+    for app_id in ids:
+        d = play_details(app_id)
+        if not d:
+            continue
+        title, dev, icon = d
+        t = norm(title.split(" - ")[0].split(":")[0])
+        dv = norm(dev)
+        by_title = t.startswith(brand) or (len(dom) >= 3 and t.startswith(dom)) or (brand.startswith(t) and len(t) >= 4)
+        # "YONO SBI" is published by "State Bank of India"; long brand names only, so "Ola" doesn't match "Olacabs Fans".
+        by_dev = len(brand) >= 5 and (dv.startswith(brand) or brand.startswith(dv) and len(dv) >= 5)
+        junk = any(w in title.lower() for w in ("fan", "guide", "unofficial", "tips", "wallpaper", "mock test"))
+        if not (forced or ((by_title or by_dev) and not junk)):
+            continue
+        data = get(re.sub(r"=[swh]\d+.*$", "", icon) + "=s256")
+        if data and usable(data, GOOD_PX) is not None:
+            cached.write_bytes(data)
+            (CACHE / f"play_{m['key']}.id").write_text(app_id)
+            return data
+    missing.write_text("")
+    return None
+
+
+def clone_packs():
+    """Shallow copies of the two icon packs, once."""
+    PACKS.mkdir(parents=True, exist_ok=True)
+    if not (PACKS / "aegis").exists():
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/aegis-icons/aegis-icons.git", str(PACKS / "aegis")], check=True)
+    if not (PACKS / "stratum").exists():
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse",
+                        "https://github.com/stratumauth/app.git", str(PACKS / "stratum")], check=True)
+        subprocess.run(["git", "-C", str(PACKS / "stratum"), "sparse-checkout", "set", "--skip-checks", "icons", "extraicons", "icons.csv"], check=True)
+
+
+_AEGIS, _STRATUM = None, None
+
+
+def aegis_index() -> dict:
+    global _AEGIS
+    if _AEGIS is None:
+        _AEGIS = {}
+        for f in sorted((PACKS / "aegis/icons/1_Primary").glob("*.svg")):
+            _AEGIS.setdefault(norm(f.stem), f)
+    return _AEGIS
+
+
+def stratum_index() -> dict:
+    """Website domain -> icon file, from Stratum's icons.csv (light-theme icons only)."""
+    global _STRATUM
+    if _STRATUM is None:
+        import csv
+        _STRATUM = {}
+        with open(PACKS / "stratum/icons.csv", newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                host = urllib.parse.urlparse(row["url"]).netloc.lower().removeprefix("www.")
+                f = PACKS / "stratum/icons" / f"{row['icon']}.png"
+                if host and f.exists():
+                    _STRATUM.setdefault(host, f)
+    return _STRATUM
+
+
+def aegis_icon(m: dict) -> Image.Image | None:
+    f = aegis_index().get(norm(m["name"])) or aegis_index().get(norm(m["domain"].split(".")[0]))
+    return usable(f.read_bytes(), GOOD_PX) if f else None
+
+
+def stratum_icon(m: dict) -> Image.Image | None:
+    f = stratum_index().get(m["domain"])
+    return usable(f.read_bytes(), GOOD_PX) if f else None
+
+
+def best(m: dict, refresh: bool, skip: set = frozenset()) -> tuple[Image.Image | None, str]:
     g = fetch(m["domain"], refresh)
-    im = usable(g, GOOD_PX)
-    if im is not None:
-        return im, "google"
-    im = simple_icon(m)
-    if im is not None:
-        return im, "simple-icons"
-    im = usable(site_icon(m["domain"], refresh), GOOD_PX)
-    if im is not None:
-        return im, "site"
-    im = usable(g, MIN_PX)
-    return (im, "google-small") if im is not None else (None, "none")
+    for name, get_im in (
+        ("google", lambda: usable(g, GOOD_PX)),
+        ("play", lambda: usable(play_icon(m, refresh), GOOD_PX)),
+        ("aegis", lambda: aegis_icon(m)),
+        ("stratum", lambda: stratum_icon(m)),
+        ("google-96", lambda: usable(g, MIN_PX)),
+        ("site", lambda: usable(site_icon(m["domain"], refresh), GOOD_PX)),
+    ):
+        if name in skip:
+            continue
+        im = get_im()
+        if im is not None:
+            return im, name
+    return None, "none"
 
 
 def main(refresh: bool):
@@ -217,9 +277,11 @@ def main(refresh: bool):
     CATALOG.parent.mkdir(parents=True, exist_ok=True)
     merchants = json.loads(MASTER.read_text())
 
+    clone_packs()
     rejects = set(json.loads(REJECTS.read_text())["keys"]) if REJECTS.exists() else set()
     with ThreadPoolExecutor(8) as pool:
-        results = list(pool.map(lambda m: (None, "rejected") if m["key"] in rejects else best(m, refresh), merchants))
+        results = list(pool.map(lambda m: (None, "rejected") if m["key"] in rejects
+                                else best(m, refresh, {r.split(":")[1] for r in rejects if r.startswith(m["key"] + ":")}), merchants))
     images = [im for im, _ in results]
 
     for old in RES.glob("merchant_*.webp"):

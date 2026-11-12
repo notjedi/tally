@@ -122,7 +122,7 @@ class MerchantCatalogRepository @Inject constructor(
 
     companion object {
         /** Bump when merchants.json changes so existing merchants are matched against the new list. */
-        const val CATALOG_VERSION = 1
+        const val CATALOG_VERSION = 2
     }
 
     private suspend fun matchInTx(): Int {
