@@ -104,7 +104,11 @@ data class AppState(val ready: Boolean = false, val prefs: UiPrefs = UiPrefs())
 
 /** Seeds the database on first run and exposes device prefs (theme, photos). */
 @HiltViewModel
-class AppViewModel @Inject constructor(seed: SeedDefaults, settings: SettingsRepository) : ViewModel() {
+class AppViewModel @Inject constructor(
+    seed: SeedDefaults,
+    settings: SettingsRepository,
+    merchants: com.notjedi.tally.core.data.merchant.MerchantCatalogRepository,
+) : ViewModel() {
     /** Lives here so rotating or switching theme (which recreates the activity) doesn't re-lock. */
     val lock = AppLockState()
 
@@ -117,6 +121,8 @@ class AppViewModel @Inject constructor(seed: SeedDefaults, settings: SettingsRep
         viewModelScope.launch {
             seed()
             seeded.value = true
+            // Give merchants you already have their logos (once per catalog version).
+            runCatching { merchants.matchExistingOnce() }
         }
     }
 }

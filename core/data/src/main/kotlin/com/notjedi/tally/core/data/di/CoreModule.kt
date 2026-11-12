@@ -39,6 +39,10 @@ annotation class UiPrefsStore
 @InstallIn(SingletonComponent::class)
 object CoreProvidesModule {
     @Provides
+    fun merchantCatalogText(@ApplicationContext context: Context): com.notjedi.tally.core.data.merchant.MerchantCatalogText =
+        com.notjedi.tally.core.data.merchant.MerchantCatalogSource.fromAssets(context)
+
+    @Provides
     @IoDispatcher
     fun io(): CoroutineDispatcher = Dispatchers.IO
 

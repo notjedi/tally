@@ -221,7 +221,7 @@ fun AttributeScreen(state: AttributeUiState, onAction: (AttributeAction) -> Unit
         ) {
             TallyTopBar(if (plan.incoming) "Money in" else "Money out", onBack = onLater)
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (person != null) CounterpartyAvatar(person.name, person.kind, person.tone, person.photoPath, size = 52.dp)
+                if (person != null) CounterpartyAvatar(person, size = 52.dp)
                 Column(Modifier.weight(1f)) {
                     Text(
                         (if (plan.incoming) "+" else "−") + fmt.format(plan.amount) + (person?.let { (if (plan.incoming) " from " else " to ") + it.name } ?: ""),

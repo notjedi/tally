@@ -20,3 +20,6 @@ keystore.properties
 
 # OS
 .DS_Store
+
+# Merchant logo fetch cache (tools/merchants/fetch_logos.py)
+tools/merchants/.cache/

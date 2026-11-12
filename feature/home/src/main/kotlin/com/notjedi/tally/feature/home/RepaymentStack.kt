@@ -290,7 +290,7 @@ private fun RepaymentCard(item: QueueItem, contentAlpha: Float, container: andro
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            CounterpartyAvatar(item.person.name, item.person.kind, item.person.tone, item.person.photoPath, size = 40.dp)
+            CounterpartyAvatar(item.person, size = 40.dp)
             Column(Modifier.weight(1f)) {
                 Text(
                     if (item.incoming) "$first sent ${fmt.format(item.amount)}" else "You paid $first ${fmt.format(item.amount)}",

@@ -199,7 +199,7 @@ private fun NetCard(net: NetBalance, people: List<PersonBalance>) {
             Text(if (owed) "Net · you're owed" else "Net · you owe", style = t.captionStrong.copy(fontSize = t.bodySmall.fontSize), color = c.splitStrong, modifier = Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
                 people.filter { !it.balance.isZero }.take(4).forEach { b ->
-                    CounterpartyAvatar(b.person.name, b.person.kind, b.person.tone, b.person.photoPath, size = 26.dp)
+                    CounterpartyAvatar(b.person, size = 26.dp)
                 }
             }
         }
@@ -241,7 +241,7 @@ private fun GroupCard(g: Group, net: Money?, members: Map<CounterpartyId, Counte
             IconTile(categoryIcon(g.icon), g.tone.toTone(), size = 40.dp, iconSize = 18.dp, shape = TallyShapes.Tile)
             Spacer(Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
-                g.members.mapNotNull { members[it] }.take(3).forEach { CounterpartyAvatar(it.name, it.kind, it.tone, it.photoPath, size = 24.dp) }
+                g.members.mapNotNull { members[it] }.take(3).forEach { CounterpartyAvatar(it, size = 24.dp) }
             }
         }
         Column {
@@ -270,7 +270,7 @@ internal fun PersonRow(b: PersonBalance, onClick: () -> Unit, onSettle: (() -> U
     val t = TallyTheme.typography
     val fmt = LocalMoneyFormatter.current
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        CounterpartyAvatar(b.person.name, b.person.kind, b.person.tone, b.person.photoPath, size = 42.dp)
+        CounterpartyAvatar(b.person, size = 42.dp)
         Column(Modifier.weight(1f)) {
             Text(b.person.name, style = t.bodyStrong, color = c.content)
             Text(if (b.openSplits == 0) "Settled" else "${b.openSplits} open ${if (b.openSplits == 1) "split" else "splits"}", style = t.caption, color = c.contentTertiary)

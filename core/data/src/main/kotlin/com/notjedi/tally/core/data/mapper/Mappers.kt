@@ -218,6 +218,7 @@ private fun TxnRow.itemIn(cur: CurrencyUnit) = TransactionItem(
             kind = CounterpartyKind.entries.firstOrNull { it.name == counterpartyKind } ?: CounterpartyKind.MERCHANT,
             tone = tone(counterpartyTone),
             photoPath = counterpartyPhotoPath,
+            logoKey = counterpartyLogoKey,
         )
     },
 )

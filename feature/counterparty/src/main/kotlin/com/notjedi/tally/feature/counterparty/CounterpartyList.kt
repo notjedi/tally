@@ -125,7 +125,7 @@ fun CounterpartyListScreen(state: CounterpartyListUiState, vm: CounterpartyListA
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, size = 40.dp)
+                    CounterpartyAvatar(cp, size = 40.dp)
                     Column(Modifier.weight(1f)) {
                         Text(cp.name, style = t.bodyStrong, color = c.content)
                         if (cp.contact != null) Text(if (cp.contact!!.linked) "Linked to contact" else "Contact removed", style = t.caption, color = c.contentTertiary)

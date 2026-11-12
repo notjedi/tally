@@ -204,6 +204,7 @@ data class TxnRow(
     @ColumnInfo(name = "cp_kind") val counterpartyKind: String?,
     @ColumnInfo(name = "cp_tone") val counterpartyTone: String?,
     @ColumnInfo(name = "cp_photo_path") val counterpartyPhotoPath: String?,
+    @ColumnInfo(name = "cp_logo_key") val counterpartyLogoKey: String? = null,
     @ColumnInfo(name = "other_account_id") val otherAccountId: String?,
     @ColumnInfo(name = "other_account_name") val otherAccountName: String?,
     @ColumnInfo(name = "split_id") val splitId: String? = null,
