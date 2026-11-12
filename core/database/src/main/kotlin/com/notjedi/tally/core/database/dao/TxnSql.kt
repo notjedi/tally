@@ -32,7 +32,7 @@ object TxnSql {
         SELECT t.*,
                c.name AS category_name, c.icon AS category_icon, c.tone AS category_tone,
                a.name AS account_name, a.currency AS account_currency,
-               cp.name AS cp_name, cp.kind AS cp_kind, cp.tone AS cp_tone, cp.photo_path AS cp_photo_path,
+               cp.name AS cp_name, cp.kind AS cp_kind, cp.tone AS cp_tone, cp.photo_path AS cp_photo_path, cp.logo_key AS cp_logo_key,
                ol.account_id AS other_account_id, oa.name AS other_account_name,
                sp.id AS split_id, sp.paid_by_counterparty_id AS split_paid_by,
                (SELECT COUNT(*) FROM split_share x WHERE x.split_id = sp.id) AS split_count,

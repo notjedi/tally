@@ -143,7 +143,7 @@ internal fun MoneyRow(item: QueueItem, onClick: (() -> Unit)?) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CounterpartyAvatar(item.person.name, item.person.kind, item.person.tone, item.person.photoPath, size = 40.dp)
+        CounterpartyAvatar(item.person, size = 40.dp)
         Column(Modifier.weight(1f)) {
             Text((if (item.incoming) "From " else "To ") + item.person.name, style = t.bodyStrong, color = c.content)
             Text(listOfNotNull(item.date.format(dayMonth), item.accountName).joinToString(" · "), style = t.caption, color = c.contentTertiary)
@@ -258,7 +258,7 @@ fun PendingScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { onProfile(p.person.id) }) {
-                CounterpartyAvatar(p.person.name, p.person.kind, p.person.tone, p.person.photoPath, size = 44.dp)
+                CounterpartyAvatar(p.person, size = 44.dp)
                 Text(p.person.name, style = t.titleSmall, color = c.splitInk, modifier = Modifier.weight(1f))
                 Icon(TallyIcons.ChevronRight, null, Modifier.size(18.dp), tint = c.splitStrong)
             }

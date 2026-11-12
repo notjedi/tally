@@ -1,0 +1,14 @@
+{
+  "_why": "Logos that came back wrong (another brand's icon), blank or blurry. These merchants get the letter tile. Keys from merchants-1000.json.",
+  "keys": [
+    "reliance_smart_bazaar",
+    "reliance_digital",
+    "tata_power",
+    "physics_wallah",
+    "lifestyle",
+    "aha",
+    "cin_polis",
+    "rajdhani_thali",
+    "living_liquidz"
+  ]
+}

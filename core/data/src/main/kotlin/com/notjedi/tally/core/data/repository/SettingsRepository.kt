@@ -42,6 +42,10 @@ interface SettingsRepository {
     suspend fun setContactsWeeklySync(enabled: Boolean)
     suspend fun setContactsLastSynced(atMillis: Long)
     suspend fun setAppLock(enabled: Boolean)
+
+    /** Version of the merchant catalog whose logos were last matched to your merchants. */
+    suspend fun merchantMatchVersion(): Int
+    suspend fun setMerchantMatchVersion(version: Int)
 }
 
 /** Period containing [Clock]'s today for the current settings. */
@@ -89,11 +93,14 @@ class DefaultSettingsRepository @Inject constructor(
     override suspend fun setContactsWeeklySync(enabled: Boolean) { store.edit { it[CONTACTS_WEEKLY] = enabled } }
     override suspend fun setContactsLastSynced(atMillis: Long) { store.edit { it[CONTACTS_LAST] = atMillis } }
     override suspend fun setAppLock(enabled: Boolean) { store.edit { it[APP_LOCK] = enabled } }
+    override suspend fun merchantMatchVersion(): Int = store.data.first()[MERCHANT_MATCH] ?: 0
+    override suspend fun setMerchantMatchVersion(version: Int) { store.edit { it[MERCHANT_MATCH] = version } }
 
     companion object {
         val DEFAULTS = Settings(CurrencyUnit.INR, 1, DayOfWeek.MONDAY, null, null, null)
 
         private val THEME = stringPreferencesKey("theme")
+        private val MERCHANT_MATCH = androidx.datastore.preferences.core.intPreferencesKey("merchant_match_version")
         private val SHOW_PHOTOS = booleanPreferencesKey("show_person_photos")
         private val CONTACTS_SYNC = booleanPreferencesKey("contacts_sync_enabled")
         private val CONTACTS_WEEKLY = booleanPreferencesKey("contacts_weekly_sync")
