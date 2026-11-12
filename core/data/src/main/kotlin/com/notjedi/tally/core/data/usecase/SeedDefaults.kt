@@ -20,7 +20,7 @@ import javax.inject.Inject
 
 /**
  * First run: settings row, the "Me" person, a Cash account and the default categories, in one transaction.
- * Safe to call on every launch — it does nothing once seeded.
+ * Safe to call on every launch: once seeded it only adds default categories that are new in this version.
  */
 class SeedDefaults @Inject constructor(
     private val settingsDao: SettingsDao,
@@ -31,7 +31,13 @@ class SeedDefaults @Inject constructor(
     private val clock: Clock,
 ) {
     suspend operator fun invoke(locale: Locale = Locale.getDefault()) = tx {
-        if (settingsDao.get()?.seededAt == null) seed(locale)
+        if (settingsDao.get()?.seededAt == null) seed(locale) else addNewDefaults()
+    }
+
+    /** Default categories added in later versions (e.g. Investments) reach existing installs too. Never touches yours. */
+    private suspend fun addNewDefaults() {
+        val now = clock.millis()
+        categoryDao.insertAll(DEFAULT_CATEGORIES.mapIndexed { i, c -> c.toEntity(i, now) }.filter { categoryDao.byId(it.id) == null })
     }
 
     private suspend fun seed(locale: Locale) {
@@ -96,6 +102,7 @@ class SeedDefaults @Inject constructor(
             SeedCategory("cat_personal", "Personal care", CategoryKind.EXPENSE, "personal_care", ToneKey.Rose),
             SeedCategory("cat_gifts", "Gifts & donations", CategoryKind.EXPENSE, "gifts", ToneKey.Mint),
             SeedCategory("cat_fees", "Fees & charges", CategoryKind.EXPENSE, "fees", ToneKey.Neutral),
+            SeedCategory("cat_investments", "Investments", CategoryKind.EXPENSE, "investments", ToneKey.Mint),
             SeedCategory("cat_other", "Other", CategoryKind.EXPENSE, "other", ToneKey.Neutral),
             SeedCategory("cat_salary", "Salary", CategoryKind.INCOME, "salary", ToneKey.Mint),
             SeedCategory("cat_refund", "Refund", CategoryKind.INCOME, "refund", ToneKey.Sky),

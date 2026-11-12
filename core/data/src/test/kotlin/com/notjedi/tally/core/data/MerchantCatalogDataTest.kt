@@ -113,7 +113,7 @@ class MerchantCatalogDataTest {
     fun `bundled catalog parses and every entry is usable`() {
         val file = listOf("src/main/assets/merchants.json", "core/data/src/main/assets/merchants.json").map(::File).first { it.exists() }
         val catalog = parseMerchantCatalog(file.readText())
-        assertEquals(500, catalog.all.size)
+        assertEquals(1000, catalog.all.size)
         assertEquals(catalog.all.size, catalog.all.map { it.key }.toSet().size)
         val seeded = SeedDefaults.DEFAULT_CATEGORIES.map { it.id }.toSet()
         assertTrue(catalog.all.filter { it.categoryId.value !in seeded }.toString(), catalog.all.all { it.categoryId.value in seeded })

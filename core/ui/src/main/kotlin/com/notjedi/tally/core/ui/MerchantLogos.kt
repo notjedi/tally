@@ -8,342 +8,904 @@ import androidx.annotation.DrawableRes
 object MerchantLogos {
     @DrawableRes
     fun of(key: String?): Int? = when (key) {
+        "aakash_institute" -> R.drawable.merchant_aakash_institute
+        "aarthi_scans" -> R.drawable.merchant_aarthi_scans
+        "aavin" -> R.drawable.merchant_aavin
         "abhibus" -> R.drawable.merchant_abhibus
+        "abhyudaya_bank" -> R.drawable.merchant_abhyudaya_bank
         "absolute_barbecues" -> R.drawable.merchant_absolute_barbecues
+        "accor" -> R.drawable.merchant_accor
         "acko" -> R.drawable.merchant_acko
         "act_fibernet" -> R.drawable.merchant_act_fibernet
+        "adani_electricity" -> R.drawable.merchant_adani_electricity
+        "adani_total_gas" -> R.drawable.merchant_adani_total_gas
+        "adda" -> R.drawable.merchant_adda
         "adda247" -> R.drawable.merchant_adda247
         "adidas" -> R.drawable.merchant_adidas
+        "aditya_birla_health_insurance" -> R.drawable.merchant_aditya_birla_health_insurance
         "adobe" -> R.drawable.merchant_adobe
         "adyar_ananda_bhavan" -> R.drawable.merchant_adyar_ananda_bhavan
         "agilus_diagnostics" -> R.drawable.merchant_agilus_diagnostics
         "agoda" -> R.drawable.merchant_agoda
+        "aha" -> R.drawable.merchant_aha
+        "aig_hospitals" -> R.drawable.merchant_aig_hospitals
+        "air_arabia" -> R.drawable.merchant_air_arabia
+        "air_france" -> R.drawable.merchant_air_france
         "air_india" -> R.drawable.merchant_air_india
         "air_india_express" -> R.drawable.merchant_air_india_express
         "airalo" -> R.drawable.merchant_airalo
         "airasia" -> R.drawable.merchant_airasia
         "airbnb" -> R.drawable.merchant_airbnb
         "airtel" -> R.drawable.merchant_airtel
+        "airtel_payments_bank" -> R.drawable.merchant_airtel_payments_bank
+        "airtel_xstream_play" -> R.drawable.merchant_airtel_xstream_play
+        "ajio" -> R.drawable.merchant_ajio
         "akasa_air" -> R.drawable.merchant_akasa_air
+        "akbar_travels" -> R.drawable.merchant_akbar_travels
+        "akshayakalpa" -> R.drawable.merchant_akshayakalpa
         "allen_career_institute" -> R.drawable.merchant_allen_career_institute
         "allen_solly" -> R.drawable.merchant_allen_solly
         "amazon" -> R.drawable.merchant_amazon
         "amazon_com" -> R.drawable.merchant_amazon_com
+        "amazon_music" -> R.drawable.merchant_amazon_music
         "amazon_prime_video" -> R.drawable.merchant_amazon_prime_video
         "amazon_web_services" -> R.drawable.merchant_amazon_web_services
+        "american_express" -> R.drawable.merchant_american_express
+        "amity_university" -> R.drawable.merchant_amity_university
+        "amul" -> R.drawable.merchant_amul
+        "angel_one" -> R.drawable.merchant_angel_one
+        "anjappar" -> R.drawable.merchant_anjappar
         "anthropic" -> R.drawable.merchant_anthropic
+        "anytime_fitness" -> R.drawable.merchant_anytime_fitness
+        "apdcl" -> R.drawable.merchant_apdcl
+        "apepdcl" -> R.drawable.merchant_apepdcl
         "apollo_24_7" -> R.drawable.merchant_apollo_24_7
+        "apollo_diagnostics" -> R.drawable.merchant_apollo_diagnostics
+        "apollo_hospitals" -> R.drawable.merchant_apollo_hospitals
         "apollo_pharmacy" -> R.drawable.merchant_apollo_pharmacy
         "apple" -> R.drawable.merchant_apple
         "apple_app_store" -> R.drawable.merchant_apple_app_store
         "apple_music" -> R.drawable.merchant_apple_music
         "apple_tv" -> R.drawable.merchant_apple_tv
-        "arun_ice_creams" -> R.drawable.merchant_arun_ice_creams
+        "apspdcl" -> R.drawable.merchant_apspdcl
+        "apsrtc" -> R.drawable.merchant_apsrtc
+        "archies" -> R.drawable.merchant_archies
+        "art_of_living" -> R.drawable.merchant_art_of_living
+        "asian_paints" -> R.drawable.merchant_asian_paints
+        "asianet_broadband" -> R.drawable.merchant_asianet_broadband
+        "asics" -> R.drawable.merchant_asics
         "aster_hospitals" -> R.drawable.merchant_aster_hospitals
+        "asus" -> R.drawable.merchant_asus
+        "ather_energy" -> R.drawable.merchant_ather_energy
+        "atlassian" -> R.drawable.merchant_atlassian
+        "au_small_finance_bank" -> R.drawable.merchant_au_small_finance_bank
         "audible" -> R.drawable.merchant_audible
+        "augmont" -> R.drawable.merchant_augmont
         "aurelia" -> R.drawable.merchant_aurelia
+        "axis_bank" -> R.drawable.merchant_axis_bank
+        "axis_direct" -> R.drawable.merchant_axis_direct
         "axis_max_life" -> R.drawable.merchant_axis_max_life
+        "axis_mutual_fund" -> R.drawable.merchant_axis_mutual_fund
         "bajaj_allianz" -> R.drawable.merchant_bajaj_allianz
+        "bajaj_auto" -> R.drawable.merchant_bajaj_auto
+        "bajaj_finserv" -> R.drawable.merchant_bajaj_finserv
+        "bajaj_housing_finance" -> R.drawable.merchant_bajaj_housing_finance
         "bakingo" -> R.drawable.merchant_bakingo
+        "bandhan_bank" -> R.drawable.merchant_bandhan_bank
+        "bandhan_mutual_fund" -> R.drawable.merchant_bandhan_mutual_fund
+        "bank_of_baroda" -> R.drawable.merchant_bank_of_baroda
+        "bank_of_india" -> R.drawable.merchant_bank_of_india
+        "bank_of_maharashtra" -> R.drawable.merchant_bank_of_maharashtra
         "barbeque_nation" -> R.drawable.merchant_barbeque_nation
+        "barclays" -> R.drawable.merchant_barclays
         "barista" -> R.drawable.merchant_barista
         "baskin_robbins" -> R.drawable.merchant_baskin_robbins
         "bata" -> R.drawable.merchant_bata
         "battlegrounds_mobile_india" -> R.drawable.merchant_battlegrounds_mobile_india
+        "bblunt" -> R.drawable.merchant_bblunt
+        "bbmp_property_tax" -> R.drawable.merchant_bbmp_property_tax
+        "beardo" -> R.drawable.merchant_beardo
         "behrouz_biryani" -> R.drawable.merchant_behrouz_biryani
+        "bella_vita" -> R.drawable.merchant_bella_vita
+        "bescom" -> R.drawable.merchant_bescom
+        "best" -> R.drawable.merchant_best
         "bewakoof" -> R.drawable.merchant_bewakoof
+        "bharat_co_operative_bank" -> R.drawable.merchant_bharat_co_operative_bank
         "bharat_petroleum" -> R.drawable.merchant_bharat_petroleum
+        "bharatpe" -> R.drawable.merchant_bharatpe
+        "bhim" -> R.drawable.merchant_bhim
         "biba" -> R.drawable.merchant_biba
+        "big_c_mobiles" -> R.drawable.merchant_big_c_mobiles
         "bigbasket" -> R.drawable.merchant_bigbasket
         "bikanervala" -> R.drawable.merchant_bikanervala
+        "binance" -> R.drawable.merchant_binance
+        "biryani_blues" -> R.drawable.merchant_biryani_blues
         "biryani_by_kilo" -> R.drawable.merchant_biryani_by_kilo
-        "blackberrys" -> R.drawable.merchant_blackberrys
+        "bitwarden" -> R.drawable.merchant_bitwarden
         "blinkit" -> R.drawable.merchant_blinkit
+        "blue_tokai_coffee" -> R.drawable.merchant_blue_tokai_coffee
         "bluestone" -> R.drawable.merchant_bluestone
+        "bmtc" -> R.drawable.merchant_bmtc
         "boat" -> R.drawable.merchant_boat
+        "bodycraft" -> R.drawable.merchant_bodycraft
+        "bolt" -> R.drawable.merchant_bolt
         "booking_com" -> R.drawable.merchant_booking_com
         "bookmyshow" -> R.drawable.merchant_bookmyshow
+        "borosil" -> R.drawable.merchant_borosil
         "box8" -> R.drawable.merchant_box8
         "british_airways" -> R.drawable.merchant_british_airways
+        "british_council" -> R.drawable.merchant_british_council
         "bses" -> R.drawable.merchant_bses
+        "bsnl" -> R.drawable.merchant_bsnl
         "burger_king" -> R.drawable.merchant_burger_king
-        "byjus" -> R.drawable.merchant_byjus
-        "cafe_coffee_day" -> R.drawable.merchant_cafe_coffee_day
+        "burger_singh" -> R.drawable.merchant_burger_singh
+        "burma_burma" -> R.drawable.merchant_burma_burma
+        "business_standard" -> R.drawable.merchant_business_standard
+        "bwssb" -> R.drawable.merchant_bwssb
+        "cafe_niloufer" -> R.drawable.merchant_cafe_niloufer
+        "california_burrito" -> R.drawable.merchant_california_burrito
+        "call_of_duty_mobile" -> R.drawable.merchant_call_of_duty_mobile
+        "calvin_klein" -> R.drawable.merchant_calvin_klein
+        "campus" -> R.drawable.merchant_campus
+        "cams" -> R.drawable.merchant_cams
+        "canara_bank" -> R.drawable.merchant_canara_bank
+        "canara_robeco_mutual_fund" -> R.drawable.merchant_canara_robeco_mutual_fund
         "canva" -> R.drawable.merchant_canva
+        "capital_small_finance_bank" -> R.drawable.merchant_capital_small_finance_bank
         "caratlane" -> R.drawable.merchant_caratlane
+        "care_health_insurance" -> R.drawable.merchant_care_health_insurance
+        "careem" -> R.drawable.merchant_careem
+        "career_launcher" -> R.drawable.merchant_career_launcher
+        "cashe" -> R.drawable.merchant_cashe
+        "cashfree" -> R.drawable.merchant_cashfree
+        "casio" -> R.drawable.merchant_casio
+        "cathay_pacific" -> R.drawable.merchant_cathay_pacific
+        "ccavenue" -> R.drawable.merchant_ccavenue
+        "cdsl" -> R.drawable.merchant_cdsl
+        "central_bank_of_india" -> R.drawable.merchant_central_bank_of_india
+        "cesc" -> R.drawable.merchant_cesc
+        "chaayos" -> R.drawable.merchant_chaayos
         "chai_point" -> R.drawable.merchant_chai_point
+        "chai_sutta_bar" -> R.drawable.merchant_chai_sutta_bar
+        "chalo" -> R.drawable.merchant_chalo
         "chennai_metro" -> R.drawable.merchant_chennai_metro
+        "chess_com" -> R.drawable.merchant_chess_com
         "chinese_wok" -> R.drawable.merchant_chinese_wok
+        "chitale_bandhu" -> R.drawable.merchant_chitale_bandhu
+        "cholamandalam_finance" -> R.drawable.merchant_cholamandalam_finance
         "chumbak" -> R.drawable.merchant_chumbak
+        "cibil" -> R.drawable.merchant_cibil
+        "cin_polis" -> R.drawable.merchant_cin_polis
+        "citibank" -> R.drawable.merchant_citibank
+        "city_union_bank" -> R.drawable.merchant_city_union_bank
+        "clarks" -> R.drawable.merchant_clarks
+        "classplus" -> R.drawable.merchant_classplus
         "cleartrip" -> R.drawable.merchant_cleartrip
+        "cloudflare" -> R.drawable.merchant_cloudflare
+        "cloudnine_hospital" -> R.drawable.merchant_cloudnine_hospital
         "clovia" -> R.drawable.merchant_clovia
+        "club_mahindra" -> R.drawable.merchant_club_mahindra
+        "coding_ninjas" -> R.drawable.merchant_coding_ninjas
+        "coin_by_zerodha" -> R.drawable.merchant_coin_by_zerodha
+        "coindcx" -> R.drawable.merchant_coindcx
+        "coinswitch" -> R.drawable.merchant_coinswitch
         "confirmtkt" -> R.drawable.merchant_confirmtkt
+        "cosmos_bank" -> R.drawable.merchant_cosmos_bank
         "country_delight" -> R.drawable.merchant_country_delight
         "coursera" -> R.drawable.merchant_coursera
+        "cream_stone" -> R.drawable.merchant_cream_stone
+        "cred" -> R.drawable.merchant_cred
+        "crocs" -> R.drawable.merchant_crocs
         "croma" -> R.drawable.merchant_croma
+        "crunchyroll" -> R.drawable.merchant_crunchyroll
+        "csb_bank" -> R.drawable.merchant_csb_bank
+        "cspdcl" -> R.drawable.merchant_cspdcl
+        "cuemath" -> R.drawable.merchant_cuemath
+        "cult_fit" -> R.drawable.merchant_cult_fit
         "cursor" -> R.drawable.merchant_cursor
+        "d2h" -> R.drawable.merchant_d2h
+        "davaindia" -> R.drawable.merchant_davaindia
+        "dbs_bank" -> R.drawable.merchant_dbs_bank
+        "dcb_bank" -> R.drawable.merchant_dcb_bank
         "dealshare" -> R.drawable.merchant_dealshare
         "decathlon" -> R.drawable.merchant_decathlon
+        "delhi_jal_board" -> R.drawable.merchant_delhi_jal_board
         "delhi_metro" -> R.drawable.merchant_delhi_metro
+        "dell" -> R.drawable.merchant_dell
+        "deutsche_bank" -> R.drawable.merchant_deutsche_bank
+        "dgvcl" -> R.drawable.merchant_dgvcl
+        "dhan" -> R.drawable.merchant_dhan
+        "dhanlaxmi_bank" -> R.drawable.merchant_dhanlaxmi_bank
+        "dhbvn" -> R.drawable.merchant_dhbvn
         "digit_insurance" -> R.drawable.merchant_digit_insurance
+        "digitalocean" -> R.drawable.merchant_digitalocean
         "dindigul_thalappakatti" -> R.drawable.merchant_dindigul_thalappakatti
+        "discord" -> R.drawable.merchant_discord
+        "dish_tv" -> R.drawable.merchant_dish_tv
         "disney" -> R.drawable.merchant_disney
         "district_by_zomato" -> R.drawable.merchant_district_by_zomato
         "dmart" -> R.drawable.merchant_dmart
         "dominos" -> R.drawable.merchant_dominos
         "dominos_pizza" -> R.drawable.merchant_dominos_pizza
+        "dot_and_key" -> R.drawable.merchant_dot_and_key
+        "dr_agarwals_eye_hospital" -> R.drawable.merchant_dr_agarwals_eye_hospital
+        "dr_batras" -> R.drawable.merchant_dr_batras
+        "dr_lal_pathlabs" -> R.drawable.merchant_dr_lal_pathlabs
+        "drishti_ias" -> R.drawable.merchant_drishti_ias
         "dropbox" -> R.drawable.merchant_dropbox
-        "dubai_duty_free" -> R.drawable.merchant_dubai_duty_free
+        "dsp_mutual_fund" -> R.drawable.merchant_dsp_mutual_fund
+        "dunkin" -> R.drawable.merchant_dunkin
         "duolingo" -> R.drawable.merchant_duolingo
+        "dyson" -> R.drawable.merchant_dyson
+        "ea" -> R.drawable.merchant_ea
         "easemytrip" -> R.drawable.merchant_easemytrip
+        "eatfit" -> R.drawable.merchant_eatfit
         "eatsure" -> R.drawable.merchant_eatsure
         "eazydiner" -> R.drawable.merchant_eazydiner
         "emirates" -> R.drawable.merchant_emirates
+        "epic_games" -> R.drawable.merchant_epic_games
+        "equitas_small_finance_bank" -> R.drawable.merchant_equitas_small_finance_bank
+        "esaf_small_finance_bank" -> R.drawable.merchant_esaf_small_finance_bank
+        "et_money" -> R.drawable.merchant_et_money
+        "ethos_watches" -> R.drawable.merchant_ethos_watches
         "etihad_airways" -> R.drawable.merchant_etihad_airways
+        "ets" -> R.drawable.merchant_ets
+        "etv_win" -> R.drawable.merchant_etv_win
+        "eurail" -> R.drawable.merchant_eurail
+        "eureka_forbes" -> R.drawable.merchant_eureka_forbes
+        "excitel" -> R.drawable.merchant_excitel
+        "expedia" -> R.drawable.merchant_expedia
         "expressvpn" -> R.drawable.merchant_expressvpn
         "faasos" -> R.drawable.merchant_faasos
         "fabhotels" -> R.drawable.merchant_fabhotels
         "fabindia" -> R.drawable.merchant_fabindia
-        "farzi_cafe" -> R.drawable.merchant_farzi_cafe
         "fastrack" -> R.drawable.merchant_fastrack
+        "federal_bank" -> R.drawable.merchant_federal_bank
         "ferns_n_petals" -> R.drawable.merchant_ferns_n_petals
+        "fi_money" -> R.drawable.merchant_fi_money
+        "fibe" -> R.drawable.merchant_fibe
         "figma" -> R.drawable.merchant_figma
+        "fiitjee" -> R.drawable.merchant_fiitjee
+        "fino_payments_bank" -> R.drawable.merchant_fino_payments_bank
+        "fire_boltt" -> R.drawable.merchant_fire_boltt
+        "firstcry" -> R.drawable.merchant_firstcry
+        "fittr" -> R.drawable.merchant_fittr
         "flipkart" -> R.drawable.merchant_flipkart
+        "flixbus" -> R.drawable.merchant_flixbus
         "flydubai" -> R.drawable.merchant_flydubai
         "forest_essentials" -> R.drawable.merchant_forest_essentials
+        "fortis_healthcare" -> R.drawable.merchant_fortis_healthcare
+        "fossil" -> R.drawable.merchant_fossil
         "foxtale" -> R.drawable.merchant_foxtale
+        "franklin_templeton_india" -> R.drawable.merchant_franklin_templeton_india
+        "freecharge" -> R.drawable.merchant_freecharge
         "freshmenu" -> R.drawable.merchant_freshmenu
         "freshtohome" -> R.drawable.merchant_freshtohome
+        "fyers" -> R.drawable.merchant_fyers
+        "gaana" -> R.drawable.merchant_gaana
         "geeksforgeeks" -> R.drawable.merchant_geeksforgeeks
+        "geetanjali_salon" -> R.drawable.merchant_geetanjali_salon
+        "getyourguide" -> R.drawable.merchant_getyourguide
+        "ghmc" -> R.drawable.merchant_ghmc
+        "ginger" -> R.drawable.merchant_ginger
+        "giottus" -> R.drawable.merchant_giottus
+        "girias" -> R.drawable.merchant_girias
         "github" -> R.drawable.merchant_github
+        "giva" -> R.drawable.merchant_giva
         "global_desi" -> R.drawable.merchant_global_desi
         "godaddy" -> R.drawable.merchant_godaddy
         "godrej_interio" -> R.drawable.merchant_godrej_interio
         "goibibo" -> R.drawable.merchant_goibibo
+        "goldenpi" -> R.drawable.merchant_goldenpi
+        "golds_gym" -> R.drawable.merchant_golds_gym
         "google_cloud" -> R.drawable.merchant_google_cloud
+        "google_one" -> R.drawable.merchant_google_one
+        "google_pay" -> R.drawable.merchant_google_pay
         "google_play" -> R.drawable.merchant_google_play
         "grab" -> R.drawable.merchant_grab
         "grammarly" -> R.drawable.merchant_grammarly
         "grand_sweets" -> R.drawable.merchant_grand_sweets
+        "great_learning" -> R.drawable.merchant_great_learning
+        "greater_chennai_corporation" -> R.drawable.merchant_greater_chennai_corporation
+        "green_trends" -> R.drawable.merchant_green_trends
+        "grip_invest" -> R.drawable.merchant_grip_invest
+        "groww" -> R.drawable.merchant_groww
         "grt_jewellers" -> R.drawable.merchant_grt_jewellers
         "h_and_m" -> R.drawable.merchant_h_and_m
+        "habuild" -> R.drawable.merchant_habuild
         "haldirams" -> R.drawable.merchant_haldirams
+        "hamleys" -> R.drawable.merchant_hamleys
+        "hathway" -> R.drawable.merchant_hathway
         "havells" -> R.drawable.merchant_havells
+        "havmor" -> R.drawable.merchant_havmor
+        "hdfc_bank" -> R.drawable.merchant_hdfc_bank
         "hdfc_ergo" -> R.drawable.merchant_hdfc_ergo
         "hdfc_life" -> R.drawable.merchant_hdfc_life
+        "hdfc_mutual_fund" -> R.drawable.merchant_hdfc_mutual_fund
+        "hdfc_securities" -> R.drawable.merchant_hdfc_securities
+        "heads_up_for_tails" -> R.drawable.merchant_heads_up_for_tails
+        "health_and_glow" -> R.drawable.merchant_health_and_glow
         "healthians" -> R.drawable.merchant_healthians
         "healthifyme" -> R.drawable.merchant_healthifyme
+        "healthkart" -> R.drawable.merchant_healthkart
         "heritage_foods" -> R.drawable.merchant_heritage_foods
+        "hero_motocorp" -> R.drawable.merchant_hero_motocorp
+        "hidesign" -> R.drawable.merchant_hidesign
         "hilton" -> R.drawable.merchant_hilton
+        "hindustan_times" -> R.drawable.merchant_hindustan_times
         "hipbar" -> R.drawable.merchant_hipbar
+        "hmwssb" -> R.drawable.merchant_hmwssb
+        "hocco" -> R.drawable.merchant_hocco
+        "hoichoi" -> R.drawable.merchant_hoichoi
         "home_centre" -> R.drawable.merchant_home_centre
+        "home_credit" -> R.drawable.merchant_home_credit
+        "hometown" -> R.drawable.merchant_hometown
+        "honda_cars" -> R.drawable.merchant_honda_cars
         "honda_motorcycle" -> R.drawable.merchant_honda_motorcycle
+        "hostelworld" -> R.drawable.merchant_hostelworld
         "hostinger" -> R.drawable.merchant_hostinger
+        "hotels_com" -> R.drawable.merchant_hotels_com
+        "housing_com" -> R.drawable.merchant_housing_com
+        "hp" -> R.drawable.merchant_hp
+        "hp_gas" -> R.drawable.merchant_hp_gas
+        "hsbc_india" -> R.drawable.merchant_hsbc_india
+        "hyatt" -> R.drawable.merchant_hyatt
         "hyderabad_metro" -> R.drawable.merchant_hyderabad_metro
         "hyundai" -> R.drawable.merchant_hyundai
         "ibaco" -> R.drawable.merchant_ibaco
+        "icici_bank" -> R.drawable.merchant_icici_bank
+        "icici_direct" -> R.drawable.merchant_icici_direct
         "icici_lombard" -> R.drawable.merchant_icici_lombard
         "icloud" -> R.drawable.merchant_icloud
+        "idbi_bank" -> R.drawable.merchant_idbi_bank
+        "idfc_first_bank" -> R.drawable.merchant_idfc_first_bank
+        "idp_ielts" -> R.drawable.merchant_idp_ielts
+        "ielts" -> R.drawable.merchant_ielts
+        "ignou" -> R.drawable.merchant_ignou
         "igp" -> R.drawable.merchant_igp
         "ihg_hotels_and_resorts" -> R.drawable.merchant_ihg_hotels_and_resorts
         "ihmcl_fastag" -> R.drawable.merchant_ihmcl_fastag
+        "iifl_finance" -> R.drawable.merchant_iifl_finance
         "ikea" -> R.drawable.merchant_ikea
+        "ims_learning" -> R.drawable.merchant_ims_learning
+        "indane" -> R.drawable.merchant_indane
+        "india_post_payments_bank" -> R.drawable.merchant_india_post_payments_bank
+        "indian_bank" -> R.drawable.merchant_indian_bank
         "indian_oil" -> R.drawable.merchant_indian_oil
+        "indian_overseas_bank" -> R.drawable.merchant_indian_overseas_bank
         "indigo" -> R.drawable.merchant_indigo
+        "indmoney" -> R.drawable.merchant_indmoney
         "indraprastha_gas" -> R.drawable.merchant_indraprastha_gas
+        "indrive" -> R.drawable.merchant_indrive
+        "indusind_bank" -> R.drawable.merchant_indusind_bank
+        "interactive_brokers" -> R.drawable.merchant_interactive_brokers
+        "internshala" -> R.drawable.merchant_internshala
+        "intrcity_smartbus" -> R.drawable.merchant_intrcity_smartbus
+        "irctc" -> R.drawable.merchant_irctc
+        "isha_foundation" -> R.drawable.merchant_isha_foundation
+        "itc_hotels" -> R.drawable.merchant_itc_hotels
         "ixigo" -> R.drawable.merchant_ixigo
+        "j_and_k_bank" -> R.drawable.merchant_j_and_k_bank
+        "jana_small_finance_bank" -> R.drawable.merchant_jana_small_finance_bank
+        "jar" -> R.drawable.merchant_jar
+        "jawed_habib" -> R.drawable.merchant_jawed_habib
+        "jbvnl" -> R.drawable.merchant_jbvnl
         "jetbrains" -> R.drawable.merchant_jetbrains
         "jio" -> R.drawable.merchant_jio
         "jio_bp" -> R.drawable.merchant_jio_bp
         "jiohotstar" -> R.drawable.merchant_jiohotstar
         "jiomart" -> R.drawable.merchant_jiomart
+        "jiosaavn" -> R.drawable.merchant_jiosaavn
+        "jiraaf" -> R.drawable.merchant_jiraaf
+        "jockey" -> R.drawable.merchant_jockey
+        "jodo" -> R.drawable.merchant_jodo
         "john_jacobs" -> R.drawable.merchant_john_jacobs
         "joyalukkas" -> R.drawable.merchant_joyalukkas
         "jumboking" -> R.drawable.merchant_jumboking
+        "jupiter" -> R.drawable.merchant_jupiter
+        "justdial" -> R.drawable.merchant_justdial
+        "kalupur_bank" -> R.drawable.merchant_kalupur_bank
+        "kalyan_silks" -> R.drawable.merchant_kalyan_silks
         "kama_ayurveda" -> R.drawable.merchant_kama_ayurveda
+        "kanti_sweets" -> R.drawable.merchant_kanti_sweets
+        "karnataka_bank" -> R.drawable.merchant_karnataka_bank
+        "karur_vysya_bank" -> R.drawable.merchant_karur_vysya_bank
+        "kauvery_hospital" -> R.drawable.merchant_kauvery_hospital
+        "kaya_clinic" -> R.drawable.merchant_kaya_clinic
+        "kent_ro" -> R.drawable.merchant_kent_ro
+        "kerala_rtc" -> R.drawable.merchant_kerala_rtc
         "keventers" -> R.drawable.merchant_keventers
+        "kfc" -> R.drawable.merchant_kfc
+        "kfintech" -> R.drawable.merchant_kfintech
         "khadims" -> R.drawable.merchant_khadims
+        "kia" -> R.drawable.merchant_kia
+        "kims_hospitals" -> R.drawable.merchant_kims_hospitals
+        "kite_by_zerodha" -> R.drawable.merchant_kite_by_zerodha
+        "kiwi" -> R.drawable.merchant_kiwi
+        "klm" -> R.drawable.merchant_klm
         "klook" -> R.drawable.merchant_klook
+        "kochi_metro" -> R.drawable.merchant_kochi_metro
         "kolkata_metro" -> R.drawable.merchant_kolkata_metro
+        "kotak_mahindra_bank" -> R.drawable.merchant_kotak_mahindra_bank
+        "kotak_mutual_fund" -> R.drawable.merchant_kotak_mutual_fund
+        "kotak_securities" -> R.drawable.merchant_kotak_securities
+        "kovai_pazhamudir_nilayam" -> R.drawable.merchant_kovai_pazhamudir_nilayam
+        "kreditbee" -> R.drawable.merchant_kreditbee
+        "kseb" -> R.drawable.merchant_kseb
+        "ksrtc" -> R.drawable.merchant_ksrtc
         "kuku_fm" -> R.drawable.merchant_kuku_fm
         "kushals" -> R.drawable.merchant_kushals
+        "kuvera" -> R.drawable.merchant_kuvera
         "kwality_walls" -> R.drawable.merchant_kwality_walls
+        "l_and_t_finance" -> R.drawable.merchant_l_and_t_finance
         "la_pinoz_pizza" -> R.drawable.merchant_la_pinoz_pizza
         "lakm" -> R.drawable.merchant_lakm
+        "lakm_salon" -> R.drawable.merchant_lakm_salon
+        "lalithaa_jewellery" -> R.drawable.merchant_lalithaa_jewellery
+        "lazypay" -> R.drawable.merchant_lazypay
         "leetcode" -> R.drawable.merchant_leetcode
+        "lemon_tree" -> R.drawable.merchant_lemon_tree
+        "lendenclub" -> R.drawable.merchant_lendenclub
+        "lenovo" -> R.drawable.merchant_lenovo
         "lenskart" -> R.drawable.merchant_lenskart
+        "levis" -> R.drawable.merchant_levis
+        "lg" -> R.drawable.merchant_lg
+        "libas" -> R.drawable.merchant_libas
+        "liberty" -> R.drawable.merchant_liberty
         "lic" -> R.drawable.merchant_lic
+        "lic_housing_finance" -> R.drawable.merchant_lic_housing_finance
+        "lic_mutual_fund" -> R.drawable.merchant_lic_mutual_fund
+        "licious" -> R.drawable.merchant_licious
+        "lifestyle" -> R.drawable.merchant_lifestyle
         "linkedin_premium" -> R.drawable.merchant_linkedin_premium
+        "lionsgate_play" -> R.drawable.merchant_lionsgate_play
+        "living_liquidz" -> R.drawable.merchant_living_liquidz
         "livspace" -> R.drawable.merchant_livspace
+        "lot_mobiles" -> R.drawable.merchant_lot_mobiles
         "lotus_herbals" -> R.drawable.merchant_lotus_herbals
         "louis_philippe" -> R.drawable.merchant_louis_philippe
         "lufthansa" -> R.drawable.merchant_lufthansa
+        "lulu_hypermarket" -> R.drawable.merchant_lulu_hypermarket
+        "m_1password" -> R.drawable.merchant_m_1password
+        "m_a_c" -> R.drawable.merchant_m_a_c
+        "made_easy" -> R.drawable.merchant_made_easy
         "magicpin" -> R.drawable.merchant_magicpin
         "mahanagar_gas" -> R.drawable.merchant_mahanagar_gas
         "mahindra" -> R.drawable.merchant_mahindra
+        "mahindra_finance" -> R.drawable.merchant_mahindra_finance
+        "mainland_china" -> R.drawable.merchant_mainland_china
         "makemytrip" -> R.drawable.merchant_makemytrip
         "malabar_gold_and_diamonds" -> R.drawable.merchant_malabar_gold_and_diamonds
+        "malayala_manorama" -> R.drawable.merchant_malayala_manorama
+        "malaysia_airlines" -> R.drawable.merchant_malaysia_airlines
         "mamaearth" -> R.drawable.merchant_mamaearth
+        "mamagoto" -> R.drawable.merchant_mamagoto
+        "manappuram_finance" -> R.drawable.merchant_manappuram_finance
+        "mango" -> R.drawable.merchant_mango
         "manipal_hospitals" -> R.drawable.merchant_manipal_hospitals
+        "manipalcigna" -> R.drawable.merchant_manipalcigna
+        "manorama_max" -> R.drawable.merchant_manorama_max
         "manyavar" -> R.drawable.merchant_manyavar
         "marks_and_spencer" -> R.drawable.merchant_marks_and_spencer
         "marriott" -> R.drawable.merchant_marriott
+        "maruti_suzuki" -> R.drawable.merchant_maruti_suzuki
+        "mastercard" -> R.drawable.merchant_mastercard
         "mavalli_tiffin_rooms" -> R.drawable.merchant_mavalli_tiffin_rooms
         "max_fashion" -> R.drawable.merchant_max_fashion
         "max_healthcare" -> R.drawable.merchant_max_healthcare
+        "mcaffeine" -> R.drawable.merchant_mcaffeine
+        "mcd_property_tax" -> R.drawable.merchant_mcd_property_tax
         "mcdonalds" -> R.drawable.merchant_mcdonalds
+        "mcgm" -> R.drawable.merchant_mcgm
+        "medanta" -> R.drawable.merchant_medanta
+        "medibuddy" -> R.drawable.merchant_medibuddy
         "medplus" -> R.drawable.merchant_medplus
+        "meesho" -> R.drawable.merchant_meesho
         "meghana_foods" -> R.drawable.merchant_meghana_foods
         "meru" -> R.drawable.merchant_meru
-        "metro_shoes" -> R.drawable.merchant_metro_shoes
+        "metro_cash_and_carry" -> R.drawable.merchant_metro_cash_and_carry
         "metropolis_healthcare" -> R.drawable.merchant_metropolis_healthcare
+        "mf_central" -> R.drawable.merchant_mf_central
+        "mg_motor" -> R.drawable.merchant_mg_motor
+        "mgvcl" -> R.drawable.merchant_mgvcl
         "microsoft" -> R.drawable.merchant_microsoft
         "microsoft_365" -> R.drawable.merchant_microsoft_365
         "milky_mist" -> R.drawable.merchant_milky_mist
         "milma" -> R.drawable.merchant_milma
+        "minecraft" -> R.drawable.merchant_minecraft
         "minimalist" -> R.drawable.merchant_minimalist
+        "miniso" -> R.drawable.merchant_miniso
+        "mint" -> R.drawable.merchant_mint
+        "mio_amore" -> R.drawable.merchant_mio_amore
+        "mirae_asset_mutual_fund" -> R.drawable.merchant_mirae_asset_mutual_fund
+        "miraj_cinemas" -> R.drawable.merchant_miraj_cinemas
+        "mmtc_pamp" -> R.drawable.merchant_mmtc_pamp
+        "mobikwik" -> R.drawable.merchant_mobikwik
         "mochi" -> R.drawable.merchant_mochi
         "mojo_pizza" -> R.drawable.merchant_mojo_pizza
+        "mokobara" -> R.drawable.merchant_mokobara
         "moneycontrol" -> R.drawable.merchant_moneycontrol
+        "moneytap" -> R.drawable.merchant_moneytap
+        "moneyview" -> R.drawable.merchant_moneyview
         "monginis" -> R.drawable.merchant_monginis
         "monte_carlo" -> R.drawable.merchant_monte_carlo
         "more_supermarket" -> R.drawable.merchant_more_supermarket
+        "mother_dairy" -> R.drawable.merchant_mother_dairy
+        "motherhood_hospitals" -> R.drawable.merchant_motherhood_hospitals
         "moti_mahal_delux" -> R.drawable.merchant_moti_mahal_delux
+        "motilal_oswal" -> R.drawable.merchant_motilal_oswal
+        "motilal_oswal_mutual_fund" -> R.drawable.merchant_motilal_oswal_mutual_fund
+        "motorola" -> R.drawable.merchant_motorola
+        "mp_paschim_kshetra_vidyut" -> R.drawable.merchant_mp_paschim_kshetra_vidyut
+        "mp_poorv_kshetra_vidyut" -> R.drawable.merchant_mp_poorv_kshetra_vidyut
         "msedcl" -> R.drawable.merchant_msedcl
+        "msil" -> R.drawable.merchant_msil
+        "msrtc" -> R.drawable.merchant_msrtc
+        "mudrex" -> R.drawable.merchant_mudrex
         "mufti" -> R.drawable.merchant_mufti
-        "mumbai_metro_one" -> R.drawable.merchant_mumbai_metro_one
-        "myglamm" -> R.drawable.merchant_myglamm
+        "muscleblaze" -> R.drawable.merchant_muscleblaze
+        "muthoot_finance" -> R.drawable.merchant_muthoot_finance
+        "myg" -> R.drawable.merchant_myg
+        "mygate" -> R.drawable.merchant_mygate
         "myntra" -> R.drawable.merchant_myntra
+        "nalli" -> R.drawable.merchant_nalli
         "namecheap" -> R.drawable.merchant_namecheap
+        "namma_metro" -> R.drawable.merchant_namma_metro
         "namma_yatri" -> R.drawable.merchant_namma_yatri
         "nandini" -> R.drawable.merchant_nandini
+        "narayana_group" -> R.drawable.merchant_narayana_group
+        "narayana_health" -> R.drawable.merchant_narayana_health
         "naturals_salon" -> R.drawable.merchant_naturals_salon
         "natures_basket" -> R.drawable.merchant_natures_basket
+        "navi" -> R.drawable.merchant_navi
+        "navi_mutual_fund" -> R.drawable.merchant_navi_mutual_fund
         "nayara_energy" -> R.drawable.merchant_nayara_energy
+        "neemans" -> R.drawable.merchant_neemans
         "netflix" -> R.drawable.merchant_netflix
+        "netmeds" -> R.drawable.merchant_netmeds
+        "neuberg_diagnostics" -> R.drawable.merchant_neuberg_diagnostics
+        "new_india_assurance" -> R.drawable.merchant_new_india_assurance
         "nhai" -> R.drawable.merchant_nhai
         "nike" -> R.drawable.merchant_nike
         "nilgiris" -> R.drawable.merchant_nilgiris
-        "nirulas" -> R.drawable.merchant_nirulas
+        "nintendo_eshop" -> R.drawable.merchant_nintendo_eshop
+        "nippon_india_mutual_fund" -> R.drawable.merchant_nippon_india_mutual_fund
         "niva_bupa" -> R.drawable.merchant_niva_bupa
+        "niyo" -> R.drawable.merchant_niyo
         "nobroker" -> R.drawable.merchant_nobroker
         "nobrokerhood" -> R.drawable.merchant_nobrokerhood
+        "noida_power" -> R.drawable.merchant_noida_power
+        "noise" -> R.drawable.merchant_noise
         "nordvpn" -> R.drawable.merchant_nordvpn
+        "north_east_small_finance_bank" -> R.drawable.merchant_north_east_small_finance_bank
+        "nothing" -> R.drawable.merchant_nothing
         "notion" -> R.drawable.merchant_notion
+        "nps_trust" -> R.drawable.merchant_nps_trust
+        "nsdl" -> R.drawable.merchant_nsdl
+        "nsdl_payments_bank" -> R.drawable.merchant_nsdl_payments_bank
+        "nuego" -> R.drawable.merchant_nuego
         "nykaa" -> R.drawable.merchant_nykaa
         "nykaa_fashion" -> R.drawable.merchant_nykaa_fashion
+        "o2_spa" -> R.drawable.merchant_o2_spa
+        "ohris" -> R.drawable.merchant_ohris
+        "ola" -> R.drawable.merchant_ola
+        "ola_electric" -> R.drawable.merchant_ola_electric
+        "oliva_skin_and_hair_clinic" -> R.drawable.merchant_oliva_skin_and_hair_clinic
+        "oman_air" -> R.drawable.merchant_oman_air
+        "onecard" -> R.drawable.merchant_onecard
         "oneplus" -> R.drawable.merchant_oneplus
         "openai" -> R.drawable.merchant_openai
+        "orange_health" -> R.drawable.merchant_orange_health
         "oven_story_pizza" -> R.drawable.merchant_oven_story_pizza
         "oyo" -> R.drawable.merchant_oyo
+        "p_d_hinduja_hospital" -> R.drawable.merchant_p_d_hinduja_hospital
+        "pai_international" -> R.drawable.merchant_pai_international
         "pantaloons" -> R.drawable.merchant_pantaloons
+        "paradise_biryani" -> R.drawable.merchant_paradise_biryani
+        "parag_parikh_mutual_fund" -> R.drawable.merchant_parag_parikh_mutual_fund
+        "paragon_restaurant" -> R.drawable.merchant_paragon_restaurant
         "park" -> R.drawable.merchant_park
+        "pathkind_labs" -> R.drawable.merchant_pathkind_labs
+        "patreon" -> R.drawable.merchant_patreon
         "payoneer" -> R.drawable.merchant_payoneer
         "paypal" -> R.drawable.merchant_paypal
+        "paysense" -> R.drawable.merchant_paysense
+        "paytm" -> R.drawable.merchant_paytm
+        "paytm_money" -> R.drawable.merchant_paytm_money
+        "payu" -> R.drawable.merchant_payu
+        "pearson_vue" -> R.drawable.merchant_pearson_vue
         "pepperfry" -> R.drawable.merchant_pepperfry
         "perplexity" -> R.drawable.merchant_perplexity
         "peter_england" -> R.drawable.merchant_peter_england
+        "pgvcl" -> R.drawable.merchant_pgvcl
         "pharmeasy" -> R.drawable.merchant_pharmeasy
+        "philips" -> R.drawable.merchant_philips
+        "phonepe" -> R.drawable.merchant_phonepe
+        "physics_wallah" -> R.drawable.merchant_physics_wallah
         "pilgrim" -> R.drawable.merchant_pilgrim
         "pista_house" -> R.drawable.merchant_pista_house
         "pizza_hut" -> R.drawable.merchant_pizza_hut
+        "pizzaexpress" -> R.drawable.merchant_pizzaexpress
+        "planetspark" -> R.drawable.merchant_planetspark
+        "playo" -> R.drawable.merchant_playo
         "playstation_store" -> R.drawable.merchant_playstation_store
+        "plum" -> R.drawable.merchant_plum
+        "pmc_property_tax" -> R.drawable.merchant_pmc_property_tax
+        "pnb_housing_finance" -> R.drawable.merchant_pnb_housing_finance
+        "pnb_metlife" -> R.drawable.merchant_pnb_metlife
         "pocket_fm" -> R.drawable.merchant_pocket_fm
         "policybazaar" -> R.drawable.merchant_policybazaar
+        "poonawalla_fincorp" -> R.drawable.merchant_poonawalla_fincorp
         "poorvika" -> R.drawable.merchant_poorvika
+        "pop" -> R.drawable.merchant_pop
+        "popeyes" -> R.drawable.merchant_popeyes
+        "porter" -> R.drawable.merchant_porter
         "pothys" -> R.drawable.merchant_pothys
+        "practo" -> R.drawable.merchant_practo
         "prestige" -> R.drawable.merchant_prestige
+        "priority_pass" -> R.drawable.merchant_priority_pass
+        "pristyn_care" -> R.drawable.merchant_pristyn_care
+        "protean_egov" -> R.drawable.merchant_protean_egov
+        "proton" -> R.drawable.merchant_proton
+        "pspcl" -> R.drawable.merchant_pspcl
         "puma" -> R.drawable.merchant_puma
         "pune_metro" -> R.drawable.merchant_pune_metro
+        "punjab_national_bank" -> R.drawable.merchant_punjab_national_bank
         "purplle" -> R.drawable.merchant_purplle
         "pvr_inox" -> R.drawable.merchant_pvr_inox
         "qatar_airways" -> R.drawable.merchant_qatar_airways
+        "radisson" -> R.drawable.merchant_radisson
+        "railyatri" -> R.drawable.merchant_railyatri
+        "rainbow_childrens_hospital" -> R.drawable.merchant_rainbow_childrens_hospital
+        "ramraj_cotton" -> R.drawable.merchant_ramraj_cotton
         "rapido" -> R.drawable.merchant_rapido
         "ratnadeep_supermarket" -> R.drawable.merchant_ratnadeep_supermarket
         "raymond" -> R.drawable.merchant_raymond
+        "razorpay" -> R.drawable.merchant_razorpay
+        "rbl_bank" -> R.drawable.merchant_rbl_bank
+        "realme" -> R.drawable.merchant_realme
+        "red_tape" -> R.drawable.merchant_red_tape
+        "redbus" -> R.drawable.merchant_redbus
         "redcliffe_labs" -> R.drawable.merchant_redcliffe_labs
+        "reebok" -> R.drawable.merchant_reebok
+        "relaxo" -> R.drawable.merchant_relaxo
+        "reliance_digital" -> R.drawable.merchant_reliance_digital
+        "resonance" -> R.drawable.merchant_resonance
+        "revolut" -> R.drawable.merchant_revolut
+        "riot_games" -> R.drawable.merchant_riot_games
+        "roblox" -> R.drawable.merchant_roblox
+        "rolls_mania" -> R.drawable.merchant_rolls_mania
         "royal_enfield" -> R.drawable.merchant_royal_enfield
         "royaloak" -> R.drawable.merchant_royaloak
+        "ruby_hall_clinic" -> R.drawable.merchant_ruby_hall_clinic
         "safari" -> R.drawable.merchant_safari
+        "safegold" -> R.drawable.merchant_safegold
         "sagar_ratna" -> R.drawable.merchant_sagar_ratna
         "samsung" -> R.drawable.merchant_samsung
+        "sangeetha_mobiles" -> R.drawable.merchant_sangeetha_mobiles
+        "sankara_nethralaya" -> R.drawable.merchant_sankara_nethralaya
+        "saraswat_bank" -> R.drawable.merchant_saraswat_bank
         "saravana_bhavan" -> R.drawable.merchant_saravana_bhavan
+        "saravana_stores" -> R.drawable.merchant_saravana_stores
+        "sbi_card" -> R.drawable.merchant_sbi_card
+        "sbi_general" -> R.drawable.merchant_sbi_general
+        "sbi_life" -> R.drawable.merchant_sbi_life
+        "sbi_mutual_fund" -> R.drawable.merchant_sbi_mutual_fund
+        "sbi_securities" -> R.drawable.merchant_sbi_securities
+        "sbpdcl" -> R.drawable.merchant_sbpdcl
+        "scaler" -> R.drawable.merchant_scaler
+        "scapia" -> R.drawable.merchant_scapia
+        "scoot" -> R.drawable.merchant_scoot
+        "scripbox" -> R.drawable.merchant_scripbox
+        "seekho" -> R.drawable.merchant_seekho
         "senco_gold_and_diamonds" -> R.drawable.merchant_senco_gold_and_diamonds
+        "sephora" -> R.drawable.merchant_sephora
+        "sharekhan" -> R.drawable.merchant_sharekhan
+        "shein" -> R.drawable.merchant_shein
         "shell" -> R.drawable.merchant_shell
+        "shemaroome" -> R.drawable.merchant_shemaroome
+        "shivalik_small_finance_bank" -> R.drawable.merchant_shivalik_small_finance_bank
+        "shopify" -> R.drawable.merchant_shopify
         "shoppers_stop" -> R.drawable.merchant_shoppers_stop
         "shopsy" -> R.drawable.merchant_shopsy
+        "shriram_finance" -> R.drawable.merchant_shriram_finance
+        "sids_farm" -> R.drawable.merchant_sids_farm
+        "simpl" -> R.drawable.merchant_simpl
+        "simplilearn" -> R.drawable.merchant_simplilearn
         "singapore_airlines" -> R.drawable.merchant_singapore_airlines
         "skechers" -> R.drawable.merchant_skechers
+        "skyscanner" -> R.drawable.merchant_skyscanner
+        "slack" -> R.drawable.merchant_slack
+        "slice" -> R.drawable.merchant_slice
+        "smallcase" -> R.drawable.merchant_smallcase
+        "snabbit" -> R.drawable.merchant_snabbit
+        "snapdeal" -> R.drawable.merchant_snapdeal
+        "snitch" -> R.drawable.merchant_snitch
         "soch" -> R.drawable.merchant_soch
         "social" -> R.drawable.merchant_social
+        "sony" -> R.drawable.merchant_sony
         "sonyliv" -> R.drawable.merchant_sonyliv
+        "south_indian_bank" -> R.drawable.merchant_south_indian_bank
+        "spar_hypermarket" -> R.drawable.merchant_spar_hypermarket
         "spencers" -> R.drawable.merchant_spencers
         "spicejet" -> R.drawable.merchant_spicejet
         "spotify" -> R.drawable.merchant_spotify
+        "squarespace" -> R.drawable.merchant_squarespace
         "sri_chaitanya" -> R.drawable.merchant_sri_chaitanya
+        "sri_krishna_sweets" -> R.drawable.merchant_sri_krishna_sweets
+        "srilankan_airlines" -> R.drawable.merchant_srilankan_airlines
+        "stable_money" -> R.drawable.merchant_stable_money
+        "standard_chartered" -> R.drawable.merchant_standard_chartered
+        "star_bazaar" -> R.drawable.merchant_star_bazaar
+        "star_health" -> R.drawable.merchant_star_health
         "starbucks" -> R.drawable.merchant_starbucks
+        "state_bank_of_india" -> R.drawable.merchant_state_bank_of_india
+        "statiq" -> R.drawable.merchant_statiq
         "steam" -> R.drawable.merchant_steam
+        "studyiq" -> R.drawable.merchant_studyiq
+        "style_union" -> R.drawable.merchant_style_union
+        "substack" -> R.drawable.merchant_substack
+        "suburban_diagnostics" -> R.drawable.merchant_suburban_diagnostics
+        "sugar_cosmetics" -> R.drawable.merchant_sugar_cosmetics
+        "sulekha" -> R.drawable.merchant_sulekha
+        "sun_direct" -> R.drawable.merchant_sun_direct
+        "sun_nxt" -> R.drawable.merchant_sun_nxt
+        "super_money" -> R.drawable.merchant_super_money
+        "supertails" -> R.drawable.merchant_supertails
+        "surfshark" -> R.drawable.merchant_surfshark
+        "suryoday_small_finance_bank" -> R.drawable.merchant_suryoday_small_finance_bank
+        "suzuki_motorcycle" -> R.drawable.merchant_suzuki_motorcycle
+        "svc_bank" -> R.drawable.merchant_svc_bank
         "swiggy" -> R.drawable.merchant_swiggy
+        "t_i_m_e" -> R.drawable.merchant_t_i_m_e
         "taco_bell" -> R.drawable.merchant_taco_bell
         "taj_hotels" -> R.drawable.merchant_taj_hotels
+        "tamilnad_mercantile_bank" -> R.drawable.merchant_tamilnad_mercantile_bank
         "taneira" -> R.drawable.merchant_taneira
         "tanishq" -> R.drawable.merchant_tanishq
+        "tasmac" -> R.drawable.merchant_tasmac
         "tata_1mg" -> R.drawable.merchant_tata_1mg
         "tata_aia_life" -> R.drawable.merchant_tata_aia_life
+        "tata_aig" -> R.drawable.merchant_tata_aig
+        "tata_capital" -> R.drawable.merchant_tata_capital
         "tata_cliq" -> R.drawable.merchant_tata_cliq
+        "tata_motors" -> R.drawable.merchant_tata_motors
+        "tata_mutual_fund" -> R.drawable.merchant_tata_mutual_fund
         "tata_neu" -> R.drawable.merchant_tata_neu
+        "tata_play" -> R.drawable.merchant_tata_play
         "tata_play_binge" -> R.drawable.merchant_tata_play_binge
         "tata_power_ddl" -> R.drawable.merchant_tata_power_ddl
         "tendercuts" -> R.drawable.merchant_tendercuts
         "testbook" -> R.drawable.merchant_testbook
+        "tgnpdcl" -> R.drawable.merchant_tgnpdcl
+        "tgspdcl" -> R.drawable.merchant_tgspdcl
+        "tgsrtc" -> R.drawable.merchant_tgsrtc
+        "thai_airways" -> R.drawable.merchant_thai_airways
         "the_body_shop" -> R.drawable.merchant_the_body_shop
-        "the_chennai_silks" -> R.drawable.merchant_the_chennai_silks
+        "the_derma_co" -> R.drawable.merchant_the_derma_co
         "the_economic_times" -> R.drawable.merchant_the_economic_times
+        "the_economist" -> R.drawable.merchant_the_economist
         "the_hindu" -> R.drawable.merchant_the_hindu
+        "the_indian_express" -> R.drawable.merchant_the_indian_express
+        "the_leela" -> R.drawable.merchant_the_leela
+        "the_man_company" -> R.drawable.merchant_the_man_company
+        "the_new_york_times" -> R.drawable.merchant_the_new_york_times
         "the_rameshwaram_cafe" -> R.drawable.merchant_the_rameshwaram_cafe
         "the_souled_store" -> R.drawable.merchant_the_souled_store
         "the_times_of_india" -> R.drawable.merchant_the_times_of_india
         "theobroma" -> R.drawable.merchant_theobroma
         "third_wave_coffee" -> R.drawable.merchant_third_wave_coffee
+        "thomas_cook" -> R.drawable.merchant_thomas_cook
         "thyrocare" -> R.drawable.merchant_thyrocare
+        "ticketnew" -> R.drawable.merchant_ticketnew
+        "tim_hortons" -> R.drawable.merchant_tim_hortons
+        "timezone" -> R.drawable.merchant_timezone
+        "tira" -> R.drawable.merchant_tira
         "titan" -> R.drawable.merchant_titan
+        "titan_eye" -> R.drawable.merchant_titan_eye
+        "tjsb_sahakari_bank" -> R.drawable.merchant_tjsb_sahakari_bank
+        "tneb" -> R.drawable.merchant_tneb
+        "tnstc" -> R.drawable.merchant_tnstc
+        "tommy_hilfiger" -> R.drawable.merchant_tommy_hilfiger
+        "toni_and_guy" -> R.drawable.merchant_toni_and_guy
+        "torrent_power" -> R.drawable.merchant_torrent_power
+        "toyota" -> R.drawable.merchant_toyota
+        "trainline" -> R.drawable.merchant_trainline
+        "traya" -> R.drawable.merchant_traya
         "treebo" -> R.drawable.merchant_treebo
+        "trip_com" -> R.drawable.merchant_trip_com
         "truecaller" -> R.drawable.merchant_truecaller
+        "truemeds" -> R.drawable.merchant_truemeds
         "turkish_airlines" -> R.drawable.merchant_turkish_airlines
         "tvs_motor" -> R.drawable.merchant_tvs_motor
+        "u_s_polo_assn" -> R.drawable.merchant_u_s_polo_assn
         "uber" -> R.drawable.merchant_uber
+        "uco_bank" -> R.drawable.merchant_uco_bank
         "udemy" -> R.drawable.merchant_udemy
+        "ugvcl" -> R.drawable.merchant_ugvcl
+        "uhbvn" -> R.drawable.merchant_uhbvn
+        "ujjivan_small_finance_bank" -> R.drawable.merchant_ujjivan_small_finance_bank
+        "ultrahuman" -> R.drawable.merchant_ultrahuman
         "unacademy" -> R.drawable.merchant_unacademy
+        "uni_cards" -> R.drawable.merchant_uni_cards
+        "union_bank_of_india" -> R.drawable.merchant_union_bank_of_india
         "uniqlo" -> R.drawable.merchant_uniqlo
+        "united_airlines" -> R.drawable.merchant_united_airlines
+        "unity_small_finance_bank" -> R.drawable.merchant_unity_small_finance_bank
+        "upcl" -> R.drawable.merchant_upcl
         "upgrad" -> R.drawable.merchant_upgrad
+        "uppcl" -> R.drawable.merchant_uppcl
+        "upstox" -> R.drawable.merchant_upstox
         "urban_company" -> R.drawable.merchant_urban_company
+        "urban_ladder" -> R.drawable.merchant_urban_ladder
+        "urbanic" -> R.drawable.merchant_urbanic
+        "uti_mutual_fund" -> R.drawable.merchant_uti_mutual_fund
+        "utkarsh_small_finance_bank" -> R.drawable.merchant_utkarsh_small_finance_bank
         "v_mart" -> R.drawable.merchant_v_mart
         "vadilal" -> R.drawable.merchant_vadilal
+        "valorant" -> R.drawable.merchant_valorant
         "van_heusen" -> R.drawable.merchant_van_heusen
+        "vedantu" -> R.drawable.merchant_vedantu
+        "veena_world" -> R.drawable.merchant_veena_world
+        "vercel" -> R.drawable.merchant_vercel
+        "verka" -> R.drawable.merchant_verka
+        "vested" -> R.drawable.merchant_vested
+        "vfs_global" -> R.drawable.merchant_vfs_global
         "vi" -> R.drawable.merchant_vi
+        "viator" -> R.drawable.merchant_viator
+        "vietjet_air" -> R.drawable.merchant_vietjet_air
         "vijay_sales" -> R.drawable.merchant_vijay_sales
+        "vijaya_diagnostic" -> R.drawable.merchant_vijaya_diagnostic
         "vip" -> R.drawable.merchant_vip
+        "virgin_atlantic" -> R.drawable.merchant_virgin_atlantic
+        "visa" -> R.drawable.merchant_visa
         "vishal_mega_mart" -> R.drawable.merchant_vishal_mega_mart
+        "vision_ias" -> R.drawable.merchant_vision_ias
+        "vithal_kamats" -> R.drawable.merchant_vithal_kamats
+        "vlcc" -> R.drawable.merchant_vlcc
         "wakefit" -> R.drawable.merchant_wakefit
+        "wazirx" -> R.drawable.merchant_wazirx
+        "wbsedcl" -> R.drawable.merchant_wbsedcl
         "wellness_forever" -> R.drawable.merchant_wellness_forever
+        "western_union" -> R.drawable.merchant_western_union
+        "westside" -> R.drawable.merchant_westside
         "wildcraft" -> R.drawable.merchant_wildcraft
         "winni" -> R.drawable.merchant_winni
+        "wint_wealth" -> R.drawable.merchant_wint_wealth
         "wise" -> R.drawable.merchant_wise
+        "wix" -> R.drawable.merchant_wix
+        "wonderchef" -> R.drawable.merchant_wonderchef
         "wonderla" -> R.drawable.merchant_wonderla
+        "woodland" -> R.drawable.merchant_woodland
+        "wordpress_com" -> R.drawable.merchant_wordpress_com
         "wow_momo" -> R.drawable.merchant_wow_momo
         "wow_skin_science" -> R.drawable.merchant_wow_skin_science
+        "wrogn" -> R.drawable.merchant_wrogn
+        "x_premium" -> R.drawable.merchant_x_premium
         "xbox" -> R.drawable.merchant_xbox
         "xiaomi" -> R.drawable.merchant_xiaomi
+        "yashoda_hospitals" -> R.drawable.merchant_yashoda_hospitals
+        "yatra" -> R.drawable.merchant_yatra
+        "yes_bank" -> R.drawable.merchant_yes_bank
+        "yes_madam" -> R.drawable.merchant_yes_madam
         "youtube_music" -> R.drawable.merchant_youtube_music
         "youtube_premium" -> R.drawable.merchant_youtube_premium
+        "yulu" -> R.drawable.merchant_yulu
         "zara" -> R.drawable.merchant_zara
+        "zebpay" -> R.drawable.merchant_zebpay
         "zee5" -> R.drawable.merchant_zee5
         "zepto" -> R.drawable.merchant_zepto
+        "zerodha" -> R.drawable.merchant_zerodha
+        "zerodha_fund_house" -> R.drawable.merchant_zerodha_fund_house
+        "zingbus" -> R.drawable.merchant_zingbus
+        "zivame" -> R.drawable.merchant_zivame
+        "zoho" -> R.drawable.merchant_zoho
         "zomato" -> R.drawable.merchant_zomato
         "zoom" -> R.drawable.merchant_zoom
         "zoomcar" -> R.drawable.merchant_zoomcar
+        "zostel" -> R.drawable.merchant_zostel
         else -> null
     }
 
-    const val COUNT = 334
+    const val COUNT = 896
 }
