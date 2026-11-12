@@ -150,6 +150,18 @@ interface CounterpartyDao {
     @Query("SELECT * FROM counterparty WHERE is_self = 1 LIMIT 1")
     suspend fun self(): CounterpartyEntity?
 
+    @Query("SELECT * FROM counterparty WHERE kind = 'MERCHANT'")
+    suspend fun allMerchants(): List<CounterpartyEntity>
+
+    @Query("SELECT * FROM counterparty WHERE logo_key = :key LIMIT 1")
+    suspend fun byLogoKey(key: String): CounterpartyEntity?
+
+    @Query("UPDATE counterparty SET logo_key = :key, updated_at = :now WHERE id = :id")
+    suspend fun setLogoKey(id: String, key: String?, now: Long)
+
+    @Query("SELECT EXISTS(SELECT 1 FROM category WHERE id = :id)")
+    suspend fun categoryExists(id: String): Boolean
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(counterparty: CounterpartyEntity)
 

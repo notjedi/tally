@@ -1,0 +1,5910 @@
+[
+ {
+  "key": "swiggy",
+  "name": "Swiggy",
+  "domain": "swiggy.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Bundl Technologies",
+   "SWIGGY",
+   "SWIGGY INSTAMART"
+  ],
+  "logo": true
+ },
+ {
+  "key": "zomato",
+  "name": "Zomato",
+  "domain": "zomato.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Eternal Ltd",
+   "ZOMATO",
+   "Zomato Ltd"
+  ],
+  "logo": true
+ },
+ {
+  "key": "blinkit",
+  "name": "Blinkit",
+  "domain": "blinkit.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "BLINKIT",
+   "Blink Commerce",
+   "Grofers"
+  ],
+  "logo": true
+ },
+ {
+  "key": "zepto",
+  "name": "Zepto",
+  "domain": "zeptonow.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "Kiranakart Technologies",
+   "ZEPTO",
+   "ZEPTONOW"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bigbasket",
+  "name": "BigBasket",
+  "domain": "bigbasket.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "BB NOW",
+   "BIGBASKET",
+   "Innovative Retail Concepts",
+   "Supermarket Grocery Supplies"
+  ],
+  "logo": true
+ },
+ {
+  "key": "dmart",
+  "name": "DMart",
+  "domain": "dmart.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "Avenue E-Commerce",
+   "Avenue Supermarts",
+   "D MART",
+   "DMART"
+  ],
+  "logo": true
+ },
+ {
+  "key": "flipkart",
+  "name": "Flipkart",
+  "domain": "flipkart.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "FLIPKART",
+   "Flipkart Internet"
+  ],
+  "logo": true
+ },
+ {
+  "key": "myntra",
+  "name": "Myntra",
+  "domain": "myntra.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "MYNTRA",
+   "Myntra Designs"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nykaa",
+  "name": "Nykaa",
+  "domain": "nykaa.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "FSN E-Commerce",
+   "NYKAA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ola",
+  "name": "Ola",
+  "domain": "olacabs.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "ANI TECHNOLOGIES",
+   "OLA",
+   "OLACABS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "rapido",
+  "name": "Rapido",
+  "domain": "rapido.bike",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "RAPIDO",
+   "ROPPEN TRANSPORTATION"
+  ],
+  "logo": true
+ },
+ {
+  "key": "indian_oil",
+  "name": "Indian Oil",
+  "domain": "iocl.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "INDIAN OIL",
+   "IOC",
+   "IOCL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bharat_petroleum",
+  "name": "Bharat Petroleum",
+  "domain": "bharatpetroleum.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "BHARAT PETROLEUM",
+   "BPCL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "hp_petrol_pump",
+  "name": "HP Petrol Pump",
+  "domain": "hindustanpetroleum.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "HINDUSTAN PETROLEUM",
+   "HPCL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "irctc",
+  "name": "IRCTC",
+  "domain": "irctc.co.in",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "INDIAN RAILWAY",
+   "IRCTC"
+  ],
+  "logo": false
+ },
+ {
+  "key": "indigo",
+  "name": "IndiGo",
+  "domain": "goindigo.in",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "INDIGO",
+   "INTERGLOBE AVIATION"
+  ],
+  "logo": true
+ },
+ {
+  "key": "makemytrip",
+  "name": "MakeMyTrip",
+  "domain": "makemytrip.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "MAKEMYTRIP",
+   "MMT"
+  ],
+  "logo": true
+ },
+ {
+  "key": "redbus",
+  "name": "redBus",
+  "domain": "redbus.in",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "REDBUS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "jio",
+  "name": "Jio",
+  "domain": "jio.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "JIO",
+   "RELIANCE JIO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "airtel",
+  "name": "Airtel",
+  "domain": "airtel.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "AIRTEL",
+   "BHARTI AIRTEL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "lic",
+  "name": "LIC",
+  "domain": "licindia.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "LIC",
+   "LIFE INSURANCE CORP"
+  ],
+  "logo": true
+ },
+ {
+  "key": "jiohotstar",
+  "name": "JioHotstar",
+  "domain": "jiohotstar.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "HOTSTAR",
+   "JIOHOTSTAR",
+   "Novi Digital",
+   "Star India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bookmyshow",
+  "name": "BookMyShow",
+  "domain": "bookmyshow.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "BOOKMYSHOW",
+   "Bigtree Entertainment"
+  ],
+  "logo": true
+ },
+ {
+  "key": "pvr_inox",
+  "name": "PVR INOX",
+  "domain": "pvrcinemas.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "INOX",
+   "PVR INOX LTD",
+   "PVR LTD"
+  ],
+  "logo": true
+ },
+ {
+  "key": "apollo_pharmacy",
+  "name": "Apollo Pharmacy",
+  "domain": "apollopharmacy.in",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "APOLLO PHARMACY",
+   "Apollo Pharmacies Ltd"
+  ],
+  "logo": true
+ },
+ {
+  "key": "urban_company",
+  "name": "Urban Company",
+  "domain": "urbancompany.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "URBAN COMPANY",
+   "URBANCLAP",
+   "Urbanclap Technologies"
+  ],
+  "logo": true
+ },
+ {
+  "key": "dominos_pizza",
+  "name": "Domino's Pizza",
+  "domain": "dominos.co.in",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "DOMINOS",
+   "JUBILANT FOODWORKS",
+   "Jubilant FoodWorks"
+  ],
+  "logo": true
+ },
+ {
+  "key": "mcdonalds",
+  "name": "McDonald's",
+  "domain": "mcdonaldsindia.com",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "Connaught Plaza Restaurants",
+   "Hardcastle Restaurants",
+   "MC DONALDS",
+   "MCDONALDS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "kfc",
+  "name": "KFC",
+  "domain": "kfc.co.in",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "Devyani International",
+   "KFC",
+   "Sapphire Foods"
+  ],
+  "logo": false
+ },
+ {
+  "key": "amazon",
+  "name": "Amazon",
+  "domain": "amazon.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "AMAZON",
+   "AMAZON PAY INDIA",
+   "Amazon Seller Services"
+  ],
+  "logo": true
+ },
+ {
+  "key": "uber",
+  "name": "Uber",
+  "domain": "uber.com",
+  "category": "cat_transport",
+  "region": "GLOBAL",
+  "aliases": [
+   "UBER",
+   "UBER INDIA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "netflix",
+  "name": "Netflix",
+  "domain": "netflix.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "NETFLIX",
+   "NETFLIX.COM",
+   "Netflix Entertainment Services India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "amazon_prime_video",
+  "name": "Amazon Prime Video",
+  "domain": "primevideo.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "AMAZON PRIME",
+   "Amazon Digital",
+   "PRIMEVIDEO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "spotify",
+  "name": "Spotify",
+  "domain": "spotify.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "SPOTIFY",
+   "Spotify India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "google_play",
+  "name": "Google Play",
+  "domain": "play.google.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "GOOGLE PLAY",
+   "GOOGLEPLAY",
+   "Google India Digital Services"
+  ],
+  "logo": true
+ },
+ {
+  "key": "apple",
+  "name": "Apple",
+  "domain": "apple.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "APPLE.COM BILL",
+   "APPLE.COM/BILL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "icloud",
+  "name": "iCloud+",
+  "domain": "icloud.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "APPLE.COM/BILL ICLOUD"
+  ],
+  "logo": true
+ },
+ {
+  "key": "google_one",
+  "name": "Google One",
+  "domain": "one.google.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "GOOGLE *Google One",
+   "GOOGLE*GOOGLE ONE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "openai",
+  "name": "OpenAI",
+  "domain": "openai.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "OPENAI",
+   "OPENAI *CHATGPT SUBSCR"
+  ],
+  "logo": true
+ },
+ {
+  "key": "youtube_premium",
+  "name": "YouTube Premium",
+  "domain": "youtube.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "GOOGLE *YouTube",
+   "GOOGLE*YOUTUBEPREMIUM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "jiomart",
+  "name": "JioMart",
+  "domain": "jiomart.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "JIOMART",
+   "Reliance Retail"
+  ],
+  "logo": true
+ },
+ {
+  "key": "reliance_smart_bazaar",
+  "name": "Reliance Smart Bazaar",
+  "domain": "reliancesmartbazaar.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "RELIANCE SMART",
+   "Reliance Retail",
+   "SMART BAZAAR"
+  ],
+  "logo": false
+ },
+ {
+  "key": "more_supermarket",
+  "name": "More Supermarket",
+  "domain": "moreretail.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "MORE",
+   "MORE RETAIL",
+   "More Retail Pvt Ltd"
+  ],
+  "logo": true
+ },
+ {
+  "key": "vishal_mega_mart",
+  "name": "Vishal Mega Mart",
+  "domain": "vishalmegamart.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "VISHAL MEGA MART",
+   "VMM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "country_delight",
+  "name": "Country Delight",
+  "domain": "countrydelight.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "COUNTRY DELIGHT",
+   "SM Milkfresh"
+  ],
+  "logo": true
+ },
+ {
+  "key": "licious",
+  "name": "Licious",
+  "domain": "licious.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "Delightful Gourmet",
+   "LICIOUS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "amul",
+  "name": "Amul",
+  "domain": "amul.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "AMUL",
+   "GCMMF",
+   "Gujarat Cooperative Milk"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mother_dairy",
+  "name": "Mother Dairy",
+  "domain": "motherdairy.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "MOTHER DAIRY",
+   "Mother Dairy Fruit & Vegetable"
+  ],
+  "logo": false
+ },
+ {
+  "key": "cafe_coffee_day",
+  "name": "Cafe Coffee Day",
+  "domain": "cafecoffeeday.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CAFE COFFEE DAY",
+   "CCD",
+   "Coffee Day Global"
+  ],
+  "logo": true
+ },
+ {
+  "key": "haldirams",
+  "name": "Haldiram's",
+  "domain": "haldirams.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "HALDIRAM",
+   "HALDIRAMS",
+   "Haldiram Snacks"
+  ],
+  "logo": true
+ },
+ {
+  "key": "barbeque_nation",
+  "name": "Barbeque Nation",
+  "domain": "barbequenation.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BARBEQUE NATION",
+   "BBQ NATION",
+   "Barbeque Nation Hospitality"
+  ],
+  "logo": true
+ },
+ {
+  "key": "adyar_ananda_bhavan",
+  "name": "Adyar Ananda Bhavan",
+  "domain": "aabsweets.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "A2B",
+   "AAB SWEETS",
+   "ADYAR ANANDA BHAVAN"
+  ],
+  "logo": true
+ },
+ {
+  "key": "meesho",
+  "name": "Meesho",
+  "domain": "meesho.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Fashnear Technologies",
+   "MEESHO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "ajio",
+  "name": "AJIO",
+  "domain": "ajio.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "AJIO",
+   "Reliance Retail"
+  ],
+  "logo": false
+ },
+ {
+  "key": "croma",
+  "name": "Croma",
+  "domain": "croma.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "CROMA",
+   "Infiniti Retail"
+  ],
+  "logo": true
+ },
+ {
+  "key": "reliance_digital",
+  "name": "Reliance Digital",
+  "domain": "reliancedigital.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "RELIANCE DIGITAL",
+   "Reliance Retail"
+  ],
+  "logo": false
+ },
+ {
+  "key": "lenskart",
+  "name": "Lenskart",
+  "domain": "lenskart.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "LENSKART",
+   "Lenskart Solutions"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tanishq",
+  "name": "Tanishq",
+  "domain": "tanishq.co.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "TANISHQ",
+   "Titan Company"
+  ],
+  "logo": true
+ },
+ {
+  "key": "westside",
+  "name": "Westside",
+  "domain": "westside.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Trent Ltd",
+   "WESTSIDE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "zudio",
+  "name": "Zudio",
+  "domain": "zudio.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Trent Ltd",
+   "ZUDIO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "reliance_trends",
+  "name": "Reliance Trends",
+  "domain": "reliancetrends.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "RELIANCE TRENDS",
+   "Reliance Retail"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mamaearth",
+  "name": "Mamaearth",
+  "domain": "mamaearth.in",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Honasa Consumer",
+   "MAMAEARTH"
+  ],
+  "logo": true
+ },
+ {
+  "key": "boat",
+  "name": "boAt",
+  "domain": "boat-lifestyle.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "BOAT",
+   "Imagine Marketing"
+  ],
+  "logo": true
+ },
+ {
+  "key": "delhi_metro",
+  "name": "Delhi Metro",
+  "domain": "delhimetrorail.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "DELHI METRO",
+   "DMRC"
+  ],
+  "logo": true
+ },
+ {
+  "key": "namma_metro",
+  "name": "Namma Metro",
+  "domain": "bmrc.co.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "BMRCL",
+   "NAMMA METRO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "maruti_suzuki",
+  "name": "Maruti Suzuki",
+  "domain": "marutisuzuki.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "MARUTI",
+   "MARUTI SUZUKI"
+  ],
+  "logo": false
+ },
+ {
+  "key": "nhai",
+  "name": "NHAI",
+  "domain": "nhai.gov.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "FASTAG TOLL",
+   "NHAI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "air_india",
+  "name": "Air India",
+  "domain": "airindia.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "AIR INDIA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "goibibo",
+  "name": "Goibibo",
+  "domain": "goibibo.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "GOIBIBO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "cleartrip",
+  "name": "Cleartrip",
+  "domain": "cleartrip.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "CLEARTRIP"
+  ],
+  "logo": true
+ },
+ {
+  "key": "easemytrip",
+  "name": "EaseMyTrip",
+  "domain": "easemytrip.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "EASEMYTRIP",
+   "EASY TRIP PLANNERS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ixigo",
+  "name": "ixigo",
+  "domain": "ixigo.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "IXIGO",
+   "LE TRAVENUES"
+  ],
+  "logo": true
+ },
+ {
+  "key": "oyo",
+  "name": "OYO",
+  "domain": "oyorooms.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "ORAVEL STAYS",
+   "OYO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "vi",
+  "name": "Vi",
+  "domain": "myvi.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "VI",
+   "VODAFONE IDEA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tata_play",
+  "name": "Tata Play",
+  "domain": "tataplay.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TATA PLAY",
+   "TATA SKY"
+  ],
+  "logo": false
+ },
+ {
+  "key": "bescom",
+  "name": "BESCOM",
+  "domain": "bescom.karnataka.gov.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "BESCOM"
+  ],
+  "logo": false
+ },
+ {
+  "key": "tata_power",
+  "name": "Tata Power",
+  "domain": "tatapower.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TATA POWER"
+  ],
+  "logo": false
+ },
+ {
+  "key": "adani_electricity",
+  "name": "Adani Electricity",
+  "domain": "adanielectricity.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "ADANI ELECTRICITY",
+   "AEML"
+  ],
+  "logo": false
+ },
+ {
+  "key": "bses",
+  "name": "BSES",
+  "domain": "bsesdelhi.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "BRPL",
+   "BSES RAJDHANI",
+   "BSES YAMUNA",
+   "BYPL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "msedcl",
+  "name": "MSEDCL",
+  "domain": "mahadiscom.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "MAHADISCOM",
+   "MAHAVITARAN",
+   "MSEDCL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tneb",
+  "name": "TNEB",
+  "domain": "tnebltd.gov.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TANGEDCO",
+   "TNEB",
+   "TNPDCL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "indane",
+  "name": "Indane",
+  "domain": "indane.co.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "INDANE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "hp_gas",
+  "name": "HP Gas",
+  "domain": "myhpgas.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "HP GAS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "bharatgas",
+  "name": "Bharatgas",
+  "domain": "ebharatgas.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "BHARAT GAS",
+   "BHARATGAS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "hdfc_life",
+  "name": "HDFC Life",
+  "domain": "hdfclife.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "HDFC LIFE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "icici_prudential_life",
+  "name": "ICICI Prudential Life",
+  "domain": "iciciprulife.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "ICICI PRU",
+   "ICICI PRUDENTIAL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "sbi_life",
+  "name": "SBI Life",
+  "domain": "sbilife.co.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "SBI LIFE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "star_health",
+  "name": "Star Health",
+  "domain": "starhealth.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "STAR HEALTH"
+  ],
+  "logo": false
+ },
+ {
+  "key": "hdfc_ergo",
+  "name": "HDFC ERGO",
+  "domain": "hdfcergo.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "HDFC ERGO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "icici_lombard",
+  "name": "ICICI Lombard",
+  "domain": "icicilombard.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "ICICI LOMBARD"
+  ],
+  "logo": true
+ },
+ {
+  "key": "policybazaar",
+  "name": "Policybazaar",
+  "domain": "policybazaar.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "PB FINTECH",
+   "POLICYBAZAAR"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nobroker",
+  "name": "NoBroker",
+  "domain": "nobroker.in",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "NOBROKER"
+  ],
+  "logo": true
+ },
+ {
+  "key": "mygate",
+  "name": "MyGate",
+  "domain": "mygate.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "MYGATE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "sonyliv",
+  "name": "SonyLIV",
+  "domain": "sonyliv.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "Culver Max Entertainment",
+   "SONYLIV",
+   "Sony Pictures Networks"
+  ],
+  "logo": true
+ },
+ {
+  "key": "zee5",
+  "name": "ZEE5",
+  "domain": "zee5.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "ZEE5",
+   "Zee Entertainment"
+  ],
+  "logo": true
+ },
+ {
+  "key": "district_by_zomato",
+  "name": "District by Zomato",
+  "domain": "district.in",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "DISTRICT",
+   "Paytm Insider",
+   "Zomato Insider"
+  ],
+  "logo": true
+ },
+ {
+  "key": "battlegrounds_mobile_india",
+  "name": "Battlegrounds Mobile India",
+  "domain": "battlegroundsmobileindia.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "BGMI",
+   "KRAFTON"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tata_1mg",
+  "name": "Tata 1mg",
+  "domain": "1mg.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "1MG",
+   "TATA 1MG",
+   "Tata 1MG Healthcare"
+  ],
+  "logo": true
+ },
+ {
+  "key": "pharmeasy",
+  "name": "PharmEasy",
+  "domain": "pharmeasy.in",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "Axelia Solutions",
+   "PHARMEASY"
+  ],
+  "logo": true
+ },
+ {
+  "key": "medplus",
+  "name": "MedPlus",
+  "domain": "medplusmart.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "MEDPLUS",
+   "Optival Health"
+  ],
+  "logo": true
+ },
+ {
+  "key": "dr_lal_pathlabs",
+  "name": "Dr Lal PathLabs",
+  "domain": "lalpathlabs.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "DR LAL PATHLABS",
+   "LAL PATH LABS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "apollo_hospitals",
+  "name": "Apollo Hospitals",
+  "domain": "apollohospitals.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "APOLLO HOSPITALS",
+   "Apollo Hospitals Enterprise"
+  ],
+  "logo": false
+ },
+ {
+  "key": "apollo_24_7",
+  "name": "Apollo 24|7",
+  "domain": "apollo247.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "APOLLO 24 7",
+   "APOLLO247",
+   "Apollo HealthCo"
+  ],
+  "logo": true
+ },
+ {
+  "key": "fortis_healthcare",
+  "name": "Fortis Healthcare",
+  "domain": "fortishealthcare.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "FORTIS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "max_healthcare",
+  "name": "Max Healthcare",
+  "domain": "maxhealthcare.in",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "MAX HEALTHCARE",
+   "MAX HOSPITAL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "manipal_hospitals",
+  "name": "Manipal Hospitals",
+  "domain": "manipalhospitals.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "MANIPAL HOSPITALS",
+   "Manipal Health Enterprises"
+  ],
+  "logo": true
+ },
+ {
+  "key": "practo",
+  "name": "Practo",
+  "domain": "practo.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "PRACTO",
+   "Practo Technologies"
+  ],
+  "logo": false
+ },
+ {
+  "key": "cult_fit",
+  "name": "Cult.fit",
+  "domain": "cult.fit",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "CULTFIT",
+   "CURE FIT",
+   "Curefit Healthcare"
+  ],
+  "logo": false
+ },
+ {
+  "key": "physics_wallah",
+  "name": "Physics Wallah",
+  "domain": "pw.live",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "PHYSICSWALLAH",
+   "PW"
+  ],
+  "logo": false
+ },
+ {
+  "key": "allen_career_institute",
+  "name": "Allen Career Institute",
+  "domain": "allen.in",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "ALLEN",
+   "ALLEN CAREER INSTITUTE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "aakash_institute",
+  "name": "Aakash Institute",
+  "domain": "aakash.ac.in",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "AAKASH EDUCATIONAL SERVICES",
+   "AESL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "pizza_hut",
+  "name": "Pizza Hut",
+  "domain": "pizzahut.co.in",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "Devyani International",
+   "PIZZA HUT",
+   "Sapphire Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "burger_king",
+  "name": "Burger King",
+  "domain": "burgerking.in",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "BURGER KING",
+   "BURGERKING",
+   "Restaurant Brands Asia"
+  ],
+  "logo": true
+ },
+ {
+  "key": "starbucks",
+  "name": "Starbucks",
+  "domain": "starbucks.in",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "STARBUCKS",
+   "Tata Starbucks"
+  ],
+  "logo": true
+ },
+ {
+  "key": "decathlon",
+  "name": "Decathlon",
+  "domain": "decathlon.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "DECATHLON",
+   "Decathlon Sports India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "lifestyle",
+  "name": "Lifestyle",
+  "domain": "lifestylestores.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "LIFESTYLE",
+   "Lifestyle International"
+  ],
+  "logo": false
+ },
+ {
+  "key": "max_fashion",
+  "name": "Max Fashion",
+  "domain": "maxfashion.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "Landmark Group",
+   "MAX FASHION",
+   "Max Retail"
+  ],
+  "logo": true
+ },
+ {
+  "key": "h_and_m",
+  "name": "H&M",
+  "domain": "hm.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "H & M Hennes",
+   "H&M"
+  ],
+  "logo": true
+ },
+ {
+  "key": "zara",
+  "name": "Zara",
+  "domain": "zara.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "Inditex Trent",
+   "ZARA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bata",
+  "name": "Bata",
+  "domain": "bata.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "BATA",
+   "Bata India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "jockey",
+  "name": "Jockey",
+  "domain": "jockey.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "JOCKEY",
+   "Page Industries"
+  ],
+  "logo": false
+ },
+ {
+  "key": "booking_com",
+  "name": "Booking.com",
+  "domain": "booking.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "BOOKING.COM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "agoda",
+  "name": "Agoda",
+  "domain": "agoda.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "AGODA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "apple_app_store",
+  "name": "Apple App Store",
+  "domain": "apps.apple.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "APPLE MEDIA SERVICES",
+   "APPLE.COM/BILL",
+   "ITUNES"
+  ],
+  "logo": true
+ },
+ {
+  "key": "udemy",
+  "name": "Udemy",
+  "domain": "udemy.com",
+  "category": "cat_education",
+  "region": "GLOBAL",
+  "aliases": [
+   "UDEMY"
+  ],
+  "logo": true
+ },
+ {
+  "key": "microsoft",
+  "name": "Microsoft",
+  "domain": "microsoft.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "MICROSOFT*",
+   "MSFT*"
+  ],
+  "logo": true
+ },
+ {
+  "key": "microsoft_365",
+  "name": "Microsoft 365",
+  "domain": "microsoft365.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "MICROSOFT*365",
+   "MSFT*MICROSOFT 365"
+  ],
+  "logo": true
+ },
+ {
+  "key": "adobe",
+  "name": "Adobe",
+  "domain": "adobe.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "ADOBE *",
+   "ADOBE SYSTEMS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "anthropic",
+  "name": "Anthropic",
+  "domain": "anthropic.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "ANTHROPIC",
+   "CLAUDE.AI SUBSCRIPTION"
+  ],
+  "logo": true
+ },
+ {
+  "key": "github",
+  "name": "GitHub",
+  "domain": "github.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "GITHUB",
+   "GITHUB, INC."
+  ],
+  "logo": true
+ },
+ {
+  "key": "canva",
+  "name": "Canva",
+  "domain": "canva.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "CANVA",
+   "CANVA*"
+  ],
+  "logo": true
+ },
+ {
+  "key": "linkedin_premium",
+  "name": "LinkedIn Premium",
+  "domain": "linkedin.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "LINKEDIN",
+   "LINKEDIN PRE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "paypal",
+  "name": "PayPal",
+  "domain": "paypal.com",
+  "category": "cat_fees",
+  "region": "GLOBAL",
+  "aliases": [
+   "PAYPAL",
+   "PAYPAL *"
+  ],
+  "logo": true
+ },
+ {
+  "key": "apple_music",
+  "name": "Apple Music",
+  "domain": "music.apple.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "APPLE.COM/BILL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "emirates",
+  "name": "Emirates",
+  "domain": "emirates.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "EMIRATES",
+   "EMIRATES AIRLINE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "qatar_airways",
+  "name": "Qatar Airways",
+  "domain": "qatarairways.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "QATAR AIR",
+   "QATAR AIRWAYS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "airbnb",
+  "name": "Airbnb",
+  "domain": "airbnb.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "AIRBNB",
+   "AIRBNB * HM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "vfs_global",
+  "name": "VFS Global",
+  "domain": "vfsglobal.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "VFS",
+   "VFS GLOBAL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "dominos",
+  "name": "Domino's",
+  "domain": "dominos.com",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "DOMINO'S PIZZA",
+   "DOMINOS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nike",
+  "name": "Nike",
+  "domain": "nike.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "NIKE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "spencers",
+  "name": "Spencer's",
+  "domain": "spencers.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "SPENCERS",
+   "Spencer's Retail"
+  ],
+  "logo": true
+ },
+ {
+  "key": "natures_basket",
+  "name": "Nature's Basket",
+  "domain": "naturesbasket.co.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "NATURES BASKET",
+   "Natures Basket Ltd"
+  ],
+  "logo": true
+ },
+ {
+  "key": "star_bazaar",
+  "name": "Star Bazaar",
+  "domain": "starbazaar.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "STAR BAZAAR",
+   "STAR MARKET",
+   "Trent Hypermarket"
+  ],
+  "logo": false
+ },
+ {
+  "key": "freshtohome",
+  "name": "FreshToHome",
+  "domain": "freshtohome.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "FRESH TO HOME",
+   "FRESHTOHOME"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nandini",
+  "name": "Nandini",
+  "domain": "kmfnandini.coop",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "KMF",
+   "Karnataka Milk Federation",
+   "NANDINI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "aavin",
+  "name": "Aavin",
+  "domain": "aavin.tn.gov.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "AAVIN",
+   "TCMPF"
+  ],
+  "logo": false
+ },
+ {
+  "key": "magicpin",
+  "name": "magicpin",
+  "domain": "magicpin.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MAGICPIN",
+   "Samast Technologies"
+  ],
+  "logo": true
+ },
+ {
+  "key": "box8",
+  "name": "Box8",
+  "domain": "box8.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BOX8",
+   "Eatclub Brands"
+  ],
+  "logo": true
+ },
+ {
+  "key": "eatsure",
+  "name": "EatSure",
+  "domain": "eatsure.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "EATSURE",
+   "Rebel Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "faasos",
+  "name": "Faasos",
+  "domain": "faasos.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "FAASOS",
+   "Rebel Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "behrouz_biryani",
+  "name": "Behrouz Biryani",
+  "domain": "behrouzbiryani.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BEHROUZ",
+   "Rebel Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "third_wave_coffee",
+  "name": "Third Wave Coffee",
+  "domain": "thirdwavecoffee.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Mad Coffee",
+   "THIRD WAVE COFFEE",
+   "TWC"
+  ],
+  "logo": true
+ },
+ {
+  "key": "blue_tokai_coffee",
+  "name": "Blue Tokai Coffee",
+  "domain": "bluetokaicoffee.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BLUE TOKAI",
+   "Blue Tokai Coffee Roasters"
+  ],
+  "logo": false
+ },
+ {
+  "key": "chaayos",
+  "name": "Chaayos",
+  "domain": "chaayos.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CHAAYOS",
+   "Sunshine Teahouse"
+  ],
+  "logo": false
+ },
+ {
+  "key": "chai_point",
+  "name": "Chai Point",
+  "domain": "chaipoint.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CHAI POINT",
+   "Mountain Trail Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "the_rameshwaram_cafe",
+  "name": "The Rameshwaram Cafe",
+  "domain": "therameshwaramcafe.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Alter World",
+   "RAMESHWARAM CAFE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "wow_momo",
+  "name": "Wow! Momo",
+  "domain": "wowmomo.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "WOW MOMO",
+   "Wow Momo Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bikanervala",
+  "name": "Bikanervala",
+  "domain": "bikanervala.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BIKANERVALA",
+   "Bikano"
+  ],
+  "logo": true
+ },
+ {
+  "key": "absolute_barbecues",
+  "name": "Absolute Barbecues",
+  "domain": "absolutebarbecues.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "AB'S",
+   "ABSOLUTE BARBECUES"
+  ],
+  "logo": true
+ },
+ {
+  "key": "paradise_biryani",
+  "name": "Paradise Biryani",
+  "domain": "paradisefoodcourt.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "PARADISE",
+   "Paradise Food Court"
+  ],
+  "logo": false
+ },
+ {
+  "key": "la_pinoz_pizza",
+  "name": "La Pino'z Pizza",
+  "domain": "lapinozpizza.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "LA PINOZ",
+   "LAPINOZ"
+  ],
+  "logo": true
+ },
+ {
+  "key": "social",
+  "name": "Social",
+  "domain": "socialoffline.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Impresario Entertainment",
+   "SOCIAL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "theobroma",
+  "name": "Theobroma",
+  "domain": "theobroma.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "THEOBROMA",
+   "Theobroma Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "monginis",
+  "name": "Monginis",
+  "domain": "monginis.net",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MONGINIS",
+   "Monginis Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bakingo",
+  "name": "Bakingo",
+  "domain": "bakingo.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BAKINGO",
+   "Rollover Kitchens"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ferns_n_petals",
+  "name": "Ferns N Petals",
+  "domain": "fnp.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "FERNS N PETALS",
+   "FNP"
+  ],
+  "logo": true
+ },
+ {
+  "key": "naturals_ice_cream",
+  "name": "Naturals Ice Cream",
+  "domain": "naturalicecreams.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Kamath Ice Cream",
+   "NATURALS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "kwality_walls",
+  "name": "Kwality Wall's",
+  "domain": "kwalitywalls.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Hindustan Unilever",
+   "KWALITY WALLS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tasmac",
+  "name": "TASMAC",
+  "domain": "tasmac.co.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "TASMAC",
+   "Tamil Nadu State Marketing Corporation"
+  ],
+  "logo": false
+ },
+ {
+  "key": "nykaa_fashion",
+  "name": "Nykaa Fashion",
+  "domain": "nykaafashion.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "NYKAA FASHION"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tata_cliq",
+  "name": "Tata CLiQ",
+  "domain": "tatacliq.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "TATACLIQ",
+   "Tata UniStore"
+  ],
+  "logo": true
+ },
+ {
+  "key": "shopsy",
+  "name": "Shopsy",
+  "domain": "shopsy.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SHOPSY"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tata_neu",
+  "name": "Tata Neu",
+  "domain": "tataneu.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "TATA NEU",
+   "Tata Digital"
+  ],
+  "logo": true
+ },
+ {
+  "key": "firstcry",
+  "name": "FirstCry",
+  "domain": "firstcry.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Brainbees Solutions",
+   "FIRSTCRY"
+  ],
+  "logo": false
+ },
+ {
+  "key": "purplle",
+  "name": "Purplle",
+  "domain": "purplle.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Manash Lifestyle",
+   "PURPLLE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tira",
+  "name": "Tira",
+  "domain": "tirabeauty.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Reliance Retail",
+   "TIRA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "vijay_sales",
+  "name": "Vijay Sales",
+  "domain": "vijaysales.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "VIJAY SALES"
+  ],
+  "logo": true
+ },
+ {
+  "key": "titan",
+  "name": "Titan",
+  "domain": "titan.co.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "TITAN",
+   "Titan Company"
+  ],
+  "logo": true
+ },
+ {
+  "key": "fastrack",
+  "name": "Fastrack",
+  "domain": "fastrack.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "FASTRACK",
+   "Titan Company"
+  ],
+  "logo": true
+ },
+ {
+  "key": "caratlane",
+  "name": "CaratLane",
+  "domain": "caratlane.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "CARATLANE",
+   "CaratLane Trading"
+  ],
+  "logo": true
+ },
+ {
+  "key": "kalyan_jewellers",
+  "name": "Kalyan Jewellers",
+  "domain": "kalyanjewellers.net",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "KALYAN JEWELLERS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "malabar_gold_and_diamonds",
+  "name": "Malabar Gold & Diamonds",
+  "domain": "malabargoldanddiamonds.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "MALABAR GOLD",
+   "Malabar Gold and Diamonds"
+  ],
+  "logo": true
+ },
+ {
+  "key": "joyalukkas",
+  "name": "Joyalukkas",
+  "domain": "joyalukkas.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "JOYALUKKAS",
+   "Joyalukkas India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "shoppers_stop",
+  "name": "Shoppers Stop",
+  "domain": "shoppersstop.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SHOPPERS STOP"
+  ],
+  "logo": true
+ },
+ {
+  "key": "pantaloons",
+  "name": "Pantaloons",
+  "domain": "pantaloons.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Aditya Birla Fashion",
+   "PANTALOONS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "metro_shoes",
+  "name": "Metro Shoes",
+  "domain": "metroshoes.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "METRO SHOES",
+   "Metro Brands"
+  ],
+  "logo": true
+ },
+ {
+  "key": "woodland",
+  "name": "Woodland",
+  "domain": "woodlandworldwide.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Aero Club",
+   "WOODLAND"
+  ],
+  "logo": false
+ },
+ {
+  "key": "campus",
+  "name": "Campus",
+  "domain": "campusshoes.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "CAMPUS",
+   "Campus Activewear"
+  ],
+  "logo": false
+ },
+ {
+  "key": "allen_solly",
+  "name": "Allen Solly",
+  "domain": "allensolly.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "ALLEN SOLLY",
+   "Aditya Birla Fashion"
+  ],
+  "logo": true
+ },
+ {
+  "key": "van_heusen",
+  "name": "Van Heusen",
+  "domain": "vanheusenindia.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Aditya Birla Fashion",
+   "VAN HEUSEN"
+  ],
+  "logo": true
+ },
+ {
+  "key": "louis_philippe",
+  "name": "Louis Philippe",
+  "domain": "louisphilippe.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Aditya Birla Fashion",
+   "LOUIS PHILIPPE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "peter_england",
+  "name": "Peter England",
+  "domain": "peterengland.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Aditya Birla Fashion",
+   "PETER ENGLAND"
+  ],
+  "logo": true
+ },
+ {
+  "key": "raymond",
+  "name": "Raymond",
+  "domain": "raymond.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "RAYMOND",
+   "Raymond Lifestyle"
+  ],
+  "logo": true
+ },
+ {
+  "key": "zivame",
+  "name": "Zivame",
+  "domain": "zivame.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "ZIVAME"
+  ],
+  "logo": false
+ },
+ {
+  "key": "bewakoof",
+  "name": "Bewakoof",
+  "domain": "bewakoof.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "BEWAKOOF",
+   "Bewakoof Brands"
+  ],
+  "logo": true
+ },
+ {
+  "key": "the_souled_store",
+  "name": "The Souled Store",
+  "domain": "thesouledstore.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SOULED STORE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "snitch",
+  "name": "Snitch",
+  "domain": "snitch.co.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SNITCH"
+  ],
+  "logo": false
+ },
+ {
+  "key": "manyavar",
+  "name": "Manyavar",
+  "domain": "manyavar.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "MANYAVAR",
+   "Vedant Fashions"
+  ],
+  "logo": true
+ },
+ {
+  "key": "fabindia",
+  "name": "Fabindia",
+  "domain": "fabindia.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "FABINDIA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "biba",
+  "name": "Biba",
+  "domain": "biba.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "BIBA",
+   "Biba Apparels"
+  ],
+  "logo": true
+ },
+ {
+  "key": "w",
+  "name": "W",
+  "domain": "wforwoman.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "TCNS Clothing",
+   "W FOR WOMAN"
+  ],
+  "logo": false
+ },
+ {
+  "key": "lakm",
+  "name": "Lakmé",
+  "domain": "lakmeindia.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Hindustan Unilever",
+   "LAKME"
+  ],
+  "logo": true
+ },
+ {
+  "key": "sugar_cosmetics",
+  "name": "SUGAR Cosmetics",
+  "domain": "sugarcosmetics.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "SUGAR COSMETICS",
+   "Vellvette Lifestyle"
+  ],
+  "logo": false
+ },
+ {
+  "key": "the_derma_co",
+  "name": "The Derma Co",
+  "domain": "thedermaco.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "DERMA CO",
+   "Honasa Consumer"
+  ],
+  "logo": false
+ },
+ {
+  "key": "minimalist",
+  "name": "Minimalist",
+  "domain": "beminimalist.co",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "MINIMALIST",
+   "Uprising Science"
+  ],
+  "logo": true
+ },
+ {
+  "key": "plum",
+  "name": "Plum",
+  "domain": "plumgoodness.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "PLUM",
+   "Pureplay Skin Sciences"
+  ],
+  "logo": false
+ },
+ {
+  "key": "dot_and_key",
+  "name": "Dot & Key",
+  "domain": "dotandkey.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "DOT AND KEY"
+  ],
+  "logo": false
+ },
+ {
+  "key": "noise",
+  "name": "Noise",
+  "domain": "gonoise.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "NOISE",
+   "Nexxbase Marketing"
+  ],
+  "logo": false
+ },
+ {
+  "key": "wakefit",
+  "name": "Wakefit",
+  "domain": "wakefit.co",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "WAKEFIT",
+   "Wakefit Innovations"
+  ],
+  "logo": true
+ },
+ {
+  "key": "namma_yatri",
+  "name": "Namma Yatri",
+  "domain": "nammayatri.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "MOVING TECH",
+   "NAMMA YATRI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "zoomcar",
+  "name": "Zoomcar",
+  "domain": "zoomcar.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "ZOOMCAR"
+  ],
+  "logo": true
+ },
+ {
+  "key": "mumbai_metro_one",
+  "name": "Mumbai Metro One",
+  "domain": "reliancemumbaimetro.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "MMOPL",
+   "MUMBAI METRO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "hyderabad_metro",
+  "name": "Hyderabad Metro",
+  "domain": "ltmetro.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "HYDERABAD METRO",
+   "L&T METRO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "chennai_metro",
+  "name": "Chennai Metro",
+  "domain": "chennaimetrorail.org",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "CHENNAI METRO",
+   "CMRL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "best",
+  "name": "BEST",
+  "domain": "bestundertaking.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "BEST"
+  ],
+  "logo": false
+ },
+ {
+  "key": "ksrtc",
+  "name": "KSRTC",
+  "domain": "ksrtc.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "KSRTC"
+  ],
+  "logo": false
+ },
+ {
+  "key": "nayara_energy",
+  "name": "Nayara Energy",
+  "domain": "nayaraenergy.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "NAYARA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "jio_bp",
+  "name": "Jio-bp",
+  "domain": "jiobp.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "JIO BP",
+   "JIO-BP",
+   "RBML"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tata_motors",
+  "name": "Tata Motors",
+  "domain": "tatamotors.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "TATA MOTORS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mahindra",
+  "name": "Mahindra",
+  "domain": "mahindra.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "MAHINDRA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "hero_motocorp",
+  "name": "Hero MotoCorp",
+  "domain": "heromotocorp.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "HERO MOTOCORP"
+  ],
+  "logo": false
+ },
+ {
+  "key": "tvs_motor",
+  "name": "TVS Motor",
+  "domain": "tvsmotor.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "TVS MOTOR"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bajaj_auto",
+  "name": "Bajaj Auto",
+  "domain": "bajajauto.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "BAJAJ AUTO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "royal_enfield",
+  "name": "Royal Enfield",
+  "domain": "royalenfield.com",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "ROYAL ENFIELD"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ihmcl_fastag",
+  "name": "IHMCL FASTag",
+  "domain": "ihmcl.co.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "FASTAG",
+   "IHMCL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "park",
+  "name": "Park+",
+  "domain": "parkplus.io",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "PARK+",
+   "PARKPLUS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "air_india_express",
+  "name": "Air India Express",
+  "domain": "airindiaexpress.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "AIR INDIA EXPRESS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "akasa_air",
+  "name": "Akasa Air",
+  "domain": "akasaair.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "AKASA AIR",
+   "SNV AVIATION"
+  ],
+  "logo": true
+ },
+ {
+  "key": "spicejet",
+  "name": "SpiceJet",
+  "domain": "spicejet.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "SPICEJET"
+  ],
+  "logo": true
+ },
+ {
+  "key": "yatra",
+  "name": "Yatra",
+  "domain": "yatra.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "YATRA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "confirmtkt",
+  "name": "ConfirmTkt",
+  "domain": "confirmtkt.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "CONFIRMTKT"
+  ],
+  "logo": true
+ },
+ {
+  "key": "abhibus",
+  "name": "AbhiBus",
+  "domain": "abhibus.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "ABHIBUS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "taj_hotels",
+  "name": "Taj Hotels",
+  "domain": "tajhotels.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "IHCL",
+   "TAJ"
+  ],
+  "logo": true
+ },
+ {
+  "key": "treebo",
+  "name": "Treebo",
+  "domain": "treebo.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "TREEBO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "fabhotels",
+  "name": "FabHotels",
+  "domain": "fabhotels.com",
+  "category": "cat_travel",
+  "region": "IN",
+  "aliases": [
+   "FABHOTELS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bsnl",
+  "name": "BSNL",
+  "domain": "bsnl.co.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "BSNL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "act_fibernet",
+  "name": "ACT Fibernet",
+  "domain": "actcorp.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "ACT FIBERNET",
+   "ATRIA CONVERGENCE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "dish_tv",
+  "name": "Dish TV",
+  "domain": "dishtv.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "DISH TV"
+  ],
+  "logo": false
+ },
+ {
+  "key": "tata_power_ddl",
+  "name": "Tata Power-DDL",
+  "domain": "tatapower-ddl.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TATA POWER DDL",
+   "TPDDL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "kseb",
+  "name": "KSEB",
+  "domain": "kseb.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "KSEB"
+  ],
+  "logo": false
+ },
+ {
+  "key": "tgspdcl",
+  "name": "TGSPDCL",
+  "domain": "tgsouthernpower.org",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TGSPDCL",
+   "TSSPDCL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "uppcl",
+  "name": "UPPCL",
+  "domain": "uppcl.org",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "UPPCL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "torrent_power",
+  "name": "Torrent Power",
+  "domain": "torrentpower.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TORRENT POWER"
+  ],
+  "logo": false
+ },
+ {
+  "key": "wbsedcl",
+  "name": "WBSEDCL",
+  "domain": "wbsedcl.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "WBSEDCL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "cesc",
+  "name": "CESC",
+  "domain": "cesc.co.in",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "CESC"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mahanagar_gas",
+  "name": "Mahanagar Gas",
+  "domain": "mahanagargas.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "MAHANAGAR GAS",
+   "MGL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "indraprastha_gas",
+  "name": "Indraprastha Gas",
+  "domain": "iglonline.net",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "IGL",
+   "INDRAPRASTHA GAS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "axis_max_life",
+  "name": "Axis Max Life",
+  "domain": "axismaxlife.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "AXIS MAX LIFE",
+   "MAX LIFE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tata_aia_life",
+  "name": "Tata AIA Life",
+  "domain": "tataaia.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TATA AIA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "niva_bupa",
+  "name": "Niva Bupa",
+  "domain": "nivabupa.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "NIVA BUPA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "care_health_insurance",
+  "name": "Care Health Insurance",
+  "domain": "careinsurance.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "CARE HEALTH"
+  ],
+  "logo": false
+ },
+ {
+  "key": "bajaj_allianz",
+  "name": "Bajaj Allianz",
+  "domain": "bajajallianz.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "BAJAJ ALLIANZ",
+   "BAJAJ GENERAL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tata_aig",
+  "name": "Tata AIG",
+  "domain": "tataaig.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "TATA AIG"
+  ],
+  "logo": false
+ },
+ {
+  "key": "digit_insurance",
+  "name": "Digit Insurance",
+  "domain": "godigit.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "DIGIT",
+   "GO DIGIT"
+  ],
+  "logo": true
+ },
+ {
+  "key": "acko",
+  "name": "Acko",
+  "domain": "acko.com",
+  "category": "cat_bills",
+  "region": "IN",
+  "aliases": [
+   "ACKO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nobrokerhood",
+  "name": "NoBrokerHood",
+  "domain": "nobrokerhood.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "NOBROKERHOOD"
+  ],
+  "logo": true
+ },
+ {
+  "key": "adda",
+  "name": "ADDA",
+  "domain": "adda.io",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "ADDA",
+   "APARTMENTADDA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "aha",
+  "name": "Aha",
+  "domain": "aha.video",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "AHA",
+   "Arha Media"
+  ],
+  "logo": false
+ },
+ {
+  "key": "sun_nxt",
+  "name": "Sun NXT",
+  "domain": "sunnxt.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "SUNNXT",
+   "Sun TV Network"
+  ],
+  "logo": false
+ },
+ {
+  "key": "tata_play_binge",
+  "name": "Tata Play Binge",
+  "domain": "tataplaybinge.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "TATA PLAY BINGE",
+   "TATAPLAY"
+  ],
+  "logo": true
+ },
+ {
+  "key": "jiosaavn",
+  "name": "JioSaavn",
+  "domain": "jiosaavn.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "JIOSAAVN",
+   "Saavn Media"
+  ],
+  "logo": false
+ },
+ {
+  "key": "pocket_fm",
+  "name": "Pocket FM",
+  "domain": "pocketfm.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "POCKET FM",
+   "POCKETFM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "kuku_fm",
+  "name": "Kuku FM",
+  "domain": "kukufm.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "KUKU FM",
+   "KUKUFM",
+   "Mebigo Labs"
+  ],
+  "logo": true
+ },
+ {
+  "key": "wonderla",
+  "name": "Wonderla",
+  "domain": "wonderla.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "WONDERLA HOLIDAYS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "the_times_of_india",
+  "name": "The Times of India",
+  "domain": "timesofindia.indiatimes.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "Bennett Coleman",
+   "TIMES OF INDIA",
+   "TOI PLUS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "the_economic_times",
+  "name": "The Economic Times",
+  "domain": "economictimes.indiatimes.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "Bennett Coleman",
+   "ET PRIME",
+   "Times Internet"
+  ],
+  "logo": true
+ },
+ {
+  "key": "the_hindu",
+  "name": "The Hindu",
+  "domain": "thehindu.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "Kasturi and Sons",
+   "THE HINDU",
+   "THG Publishing"
+  ],
+  "logo": true
+ },
+ {
+  "key": "moneycontrol",
+  "name": "Moneycontrol",
+  "domain": "moneycontrol.com",
+  "category": "cat_entertainment",
+  "region": "IN",
+  "aliases": [
+   "MONEYCONTROL PRO",
+   "Network18"
+  ],
+  "logo": true
+ },
+ {
+  "key": "netmeds",
+  "name": "Netmeds",
+  "domain": "netmeds.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "NETMEDS",
+   "Vitalic Health"
+  ],
+  "logo": false
+ },
+ {
+  "key": "wellness_forever",
+  "name": "Wellness Forever",
+  "domain": "wellnessforever.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "WELLNESS FOREVER"
+  ],
+  "logo": true
+ },
+ {
+  "key": "thyrocare",
+  "name": "Thyrocare",
+  "domain": "thyrocare.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "THYROCARE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "metropolis_healthcare",
+  "name": "Metropolis Healthcare",
+  "domain": "metropolisindia.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "METROPOLIS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "agilus_diagnostics",
+  "name": "Agilus Diagnostics",
+  "domain": "agilusdiagnostics.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "AGILUS",
+   "SRL DIAGNOSTICS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "redcliffe_labs",
+  "name": "Redcliffe Labs",
+  "domain": "redcliffelabs.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "REDCLIFFE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "healthians",
+  "name": "Healthians",
+  "domain": "healthians.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "Expedient Healthcare",
+   "HEALTHIANS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "narayana_health",
+  "name": "Narayana Health",
+  "domain": "narayanahealth.org",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "NARAYANA HEALTH",
+   "NARAYANA HRUDAYALAYA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "medanta",
+  "name": "Medanta",
+  "domain": "medanta.org",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "Global Health Ltd",
+   "MEDANTA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "aster_hospitals",
+  "name": "Aster Hospitals",
+  "domain": "asterhospitals.in",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "ASTER CMI",
+   "ASTER DM",
+   "ASTER MIMS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "medibuddy",
+  "name": "MediBuddy",
+  "domain": "medibuddy.in",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "MEDIBUDDY",
+   "Medi Assist"
+  ],
+  "logo": false
+ },
+ {
+  "key": "healthifyme",
+  "name": "HealthifyMe",
+  "domain": "healthifyme.com",
+  "category": "cat_health",
+  "region": "IN",
+  "aliases": [
+   "HEALTHIFYME"
+  ],
+  "logo": true
+ },
+ {
+  "key": "byjus",
+  "name": "BYJU'S",
+  "domain": "byjus.com",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "BYJUS",
+   "Think and Learn"
+  ],
+  "logo": true
+ },
+ {
+  "key": "unacademy",
+  "name": "Unacademy",
+  "domain": "unacademy.com",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "Sorting Hat Technologies",
+   "UNACADEMY"
+  ],
+  "logo": true
+ },
+ {
+  "key": "sri_chaitanya",
+  "name": "Sri Chaitanya",
+  "domain": "srichaitanya.net",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "SRI CHAITANYA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "narayana_group",
+  "name": "Narayana Group",
+  "domain": "narayanagroup.com",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "NARAYANA EDUCATIONAL",
+   "NARAYANA SCHOOLS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "testbook",
+  "name": "Testbook",
+  "domain": "testbook.com",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "TESTBOOK"
+  ],
+  "logo": true
+ },
+ {
+  "key": "adda247",
+  "name": "Adda247",
+  "domain": "adda247.com",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "ADDA247",
+   "Metis Eduventures"
+  ],
+  "logo": true
+ },
+ {
+  "key": "upgrad",
+  "name": "upGrad",
+  "domain": "upgrad.com",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "UPGRAD",
+   "upGrad Education"
+  ],
+  "logo": true
+ },
+ {
+  "key": "geeksforgeeks",
+  "name": "GeeksforGeeks",
+  "domain": "geeksforgeeks.org",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "GEEKSFORGEEKS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "national_testing_agency",
+  "name": "National Testing Agency",
+  "domain": "nta.ac.in",
+  "category": "cat_education",
+  "region": "IN",
+  "aliases": [
+   "NATIONAL TESTING AGENCY",
+   "NTA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "lakm_salon",
+  "name": "Lakmé Salon",
+  "domain": "lakmesalon.in",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "LAKME SALON",
+   "Lakme Lever"
+  ],
+  "logo": false
+ },
+ {
+  "key": "naturals_salon",
+  "name": "Naturals Salon",
+  "domain": "naturals.in",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "NATURALS SALON",
+   "Naturals Beauty"
+  ],
+  "logo": true
+ },
+ {
+  "key": "lulu_hypermarket",
+  "name": "Lulu Hypermarket",
+  "domain": "luluhypermarket.com",
+  "category": "cat_groceries",
+  "region": "GLOBAL",
+  "aliases": [
+   "LULU",
+   "LULU HYPERMARKET",
+   "Lulu International"
+  ],
+  "logo": false
+ },
+ {
+  "key": "subway",
+  "name": "Subway",
+  "domain": "subway.com",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "Eversub India",
+   "SUBWAY"
+  ],
+  "logo": false
+ },
+ {
+  "key": "taco_bell",
+  "name": "Taco Bell",
+  "domain": "tacobell.co.in",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "Burman Hospitality",
+   "TACO BELL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "baskin_robbins",
+  "name": "Baskin Robbins",
+  "domain": "baskinrobbinsindia.com",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "BASKIN ROBBINS",
+   "Graviss Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "saravana_bhavan",
+  "name": "Saravana Bhavan",
+  "domain": "saravanabhavan.com",
+  "category": "cat_food",
+  "region": "GLOBAL",
+  "aliases": [
+   "HOTEL SARAVANA BHAVAN",
+   "HSB",
+   "SARAVANA BHAVAN"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ikea",
+  "name": "IKEA",
+  "domain": "ikea.com",
+  "category": "cat_home",
+  "region": "GLOBAL",
+  "aliases": [
+   "IKEA",
+   "IKEA India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "marks_and_spencer",
+  "name": "Marks & Spencer",
+  "domain": "marksandspencer.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "M&S",
+   "MARKS AND SPENCER"
+  ],
+  "logo": true
+ },
+ {
+  "key": "home_centre",
+  "name": "Home Centre",
+  "domain": "homecentre.in",
+  "category": "cat_home",
+  "region": "GLOBAL",
+  "aliases": [
+   "HOME CENTRE",
+   "Landmark Group"
+  ],
+  "logo": true
+ },
+ {
+  "key": "uniqlo",
+  "name": "Uniqlo",
+  "domain": "uniqlo.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "UNIQLO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "levis",
+  "name": "Levi's",
+  "domain": "levi.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "LEVIS",
+   "Levi Strauss India"
+  ],
+  "logo": false
+ },
+ {
+  "key": "adidas",
+  "name": "Adidas",
+  "domain": "adidas.co.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "ADIDAS",
+   "Adidas India Marketing"
+  ],
+  "logo": true
+ },
+ {
+  "key": "puma",
+  "name": "Puma",
+  "domain": "puma.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "PUMA",
+   "Puma Sports India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "skechers",
+  "name": "Skechers",
+  "domain": "skechers.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "SKECHERS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "u_s_polo_assn",
+  "name": "U.S. Polo Assn.",
+  "domain": "uspoloassn.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "Arvind Fashions",
+   "US POLO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "jack_and_jones",
+  "name": "Jack & Jones",
+  "domain": "jackjones.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "Bestseller Fashion India",
+   "JACK AND JONES"
+  ],
+  "logo": false
+ },
+ {
+  "key": "the_body_shop",
+  "name": "The Body Shop",
+  "domain": "thebodyshop.in",
+  "category": "cat_personal",
+  "region": "GLOBAL",
+  "aliases": [
+   "Quest Retail",
+   "THE BODY SHOP"
+  ],
+  "logo": true
+ },
+ {
+  "key": "samsung",
+  "name": "Samsung",
+  "domain": "samsung.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "SAMSUNG",
+   "Samsung India Electronics"
+  ],
+  "logo": true
+ },
+ {
+  "key": "oneplus",
+  "name": "OnePlus",
+  "domain": "oneplus.in",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "ONEPLUS",
+   "OnePlus Technology India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "xiaomi",
+  "name": "Xiaomi",
+  "domain": "mi.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "MI",
+   "XIAOMI",
+   "Xiaomi Technology India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "shell",
+  "name": "Shell",
+  "domain": "shell.in",
+  "category": "cat_transport",
+  "region": "GLOBAL",
+  "aliases": [
+   "SHELL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "hyundai",
+  "name": "Hyundai",
+  "domain": "hyundai.com",
+  "category": "cat_transport",
+  "region": "GLOBAL",
+  "aliases": [
+   "HYUNDAI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "honda_motorcycle",
+  "name": "Honda Motorcycle",
+  "domain": "honda2wheelersindia.com",
+  "category": "cat_transport",
+  "region": "GLOBAL",
+  "aliases": [
+   "HMSI",
+   "HONDA MOTORCYCLE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "marriott",
+  "name": "Marriott",
+  "domain": "marriott.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "MARRIOTT"
+  ],
+  "logo": true
+ },
+ {
+  "key": "youtube_music",
+  "name": "YouTube Music",
+  "domain": "music.youtube.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "GOOGLE YOUTUBE",
+   "YOUTUBE MUSIC"
+  ],
+  "logo": true
+ },
+ {
+  "key": "cin_polis",
+  "name": "Cinépolis",
+  "domain": "cinepolisindia.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "CINEPOLIS",
+   "Cinepolis India"
+  ],
+  "logo": false
+ },
+ {
+  "key": "steam",
+  "name": "Steam",
+  "domain": "steampowered.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "STEAM",
+   "STEAMPOWERED",
+   "Valve"
+  ],
+  "logo": true
+ },
+ {
+  "key": "playstation_store",
+  "name": "PlayStation Store",
+  "domain": "playstation.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "PLAYSTATION NETWORK",
+   "PSN",
+   "SONY PLAYSTATION"
+  ],
+  "logo": true
+ },
+ {
+  "key": "coursera",
+  "name": "Coursera",
+  "domain": "coursera.org",
+  "category": "cat_education",
+  "region": "GLOBAL",
+  "aliases": [
+   "COURSERA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "duolingo",
+  "name": "Duolingo",
+  "domain": "duolingo.com",
+  "category": "cat_education",
+  "region": "GLOBAL",
+  "aliases": [
+   "DUOLINGO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "google_workspace",
+  "name": "Google Workspace",
+  "domain": "workspace.google.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "GOOGLE *GSUITE",
+   "GOOGLE*WORKSPACE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "google_cloud",
+  "name": "Google Cloud",
+  "domain": "cloud.google.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "GOOGLE *CLOUD",
+   "GOOGLE CLOUD"
+  ],
+  "logo": true
+ },
+ {
+  "key": "amazon_web_services",
+  "name": "Amazon Web Services",
+  "domain": "aws.amazon.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "AMAZON WEB SERVICES",
+   "AWS",
+   "AWS EMEA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "perplexity",
+  "name": "Perplexity",
+  "domain": "perplexity.ai",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "PERPLEXITY",
+   "PERPLEXITY.AI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "jetbrains",
+  "name": "JetBrains",
+  "domain": "jetbrains.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "JETBRAINS",
+   "JETBRAINS S.R.O."
+  ],
+  "logo": true
+ },
+ {
+  "key": "cursor",
+  "name": "Cursor",
+  "domain": "cursor.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "CURSOR",
+   "CURSOR, AI POWERED IDE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "notion",
+  "name": "Notion",
+  "domain": "notion.so",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "NOTION LABS",
+   "NOTION.SO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "figma",
+  "name": "Figma",
+  "domain": "figma.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "FIGMA",
+   "FIGMA INC"
+  ],
+  "logo": true
+ },
+ {
+  "key": "dropbox",
+  "name": "Dropbox",
+  "domain": "dropbox.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "DROPBOX",
+   "DROPBOX*"
+  ],
+  "logo": true
+ },
+ {
+  "key": "zoom",
+  "name": "Zoom",
+  "domain": "zoom.us",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "ZOOM VIDEO COMM",
+   "ZOOM.US"
+  ],
+  "logo": true
+ },
+ {
+  "key": "grammarly",
+  "name": "Grammarly",
+  "domain": "grammarly.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "GRAMMARLY",
+   "GRAMMARLY INC"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nordvpn",
+  "name": "NordVPN",
+  "domain": "nordvpn.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "NORDVPN",
+   "NORDVPN.COM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "expressvpn",
+  "name": "ExpressVPN",
+  "domain": "expressvpn.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "EXPRESSVPN"
+  ],
+  "logo": true
+ },
+ {
+  "key": "godaddy",
+  "name": "GoDaddy",
+  "domain": "godaddy.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "DNH*GODADDY.COM",
+   "GODADDY"
+  ],
+  "logo": true
+ },
+ {
+  "key": "namecheap",
+  "name": "Namecheap",
+  "domain": "namecheap.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "NAMECHEAP*",
+   "NAMECHEAP.COM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "hostinger",
+  "name": "Hostinger",
+  "domain": "hostinger.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "HOSTINGER",
+   "HOSTINGER.COM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "truecaller",
+  "name": "Truecaller",
+  "domain": "truecaller.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "TRUECALLER"
+  ],
+  "logo": true
+ },
+ {
+  "key": "airalo",
+  "name": "Airalo",
+  "domain": "airalo.com",
+  "category": "cat_bills",
+  "region": "GLOBAL",
+  "aliases": [
+   "AIRALO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "wise",
+  "name": "Wise",
+  "domain": "wise.com",
+  "category": "cat_fees",
+  "region": "GLOBAL",
+  "aliases": [
+   "TRANSFERWISE",
+   "WISE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "payoneer",
+  "name": "Payoneer",
+  "domain": "payoneer.com",
+  "category": "cat_fees",
+  "region": "GLOBAL",
+  "aliases": [
+   "PAYONEER"
+  ],
+  "logo": true
+ },
+ {
+  "key": "apple_tv",
+  "name": "Apple TV+",
+  "domain": "tv.apple.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "APPLE.COM/BILL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "disney",
+  "name": "Disney+",
+  "domain": "disneyplus.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "DISNEY PLUS",
+   "DISNEYPLUS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "audible",
+  "name": "Audible",
+  "domain": "audible.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "AUDIBLE",
+   "AUDIBLE*"
+  ],
+  "logo": true
+ },
+ {
+  "key": "xbox",
+  "name": "Xbox",
+  "domain": "xbox.com",
+  "category": "cat_entertainment",
+  "region": "GLOBAL",
+  "aliases": [
+   "MICROSOFT*XBOX",
+   "XBOX"
+  ],
+  "logo": true
+ },
+ {
+  "key": "leetcode",
+  "name": "LeetCode",
+  "domain": "leetcode.com",
+  "category": "cat_education",
+  "region": "GLOBAL",
+  "aliases": [
+   "LEETCODE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "etihad_airways",
+  "name": "Etihad Airways",
+  "domain": "etihad.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "ETIHAD",
+   "ETIHAD AIRWAYS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "singapore_airlines",
+  "name": "Singapore Airlines",
+  "domain": "singaporeair.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "SIA",
+   "SINGAPORE AIRLINES"
+  ],
+  "logo": true
+ },
+ {
+  "key": "lufthansa",
+  "name": "Lufthansa",
+  "domain": "lufthansa.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "LUFTHANSA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "british_airways",
+  "name": "British Airways",
+  "domain": "britishairways.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "BA",
+   "BRITISH AIRWAYS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "turkish_airlines",
+  "name": "Turkish Airlines",
+  "domain": "turkishairlines.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "THY",
+   "TURKISH AIRLINES"
+  ],
+  "logo": true
+ },
+ {
+  "key": "airasia",
+  "name": "AirAsia",
+  "domain": "airasia.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "AIRASIA",
+   "AIRASIA.COM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "flydubai",
+  "name": "flydubai",
+  "domain": "flydubai.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "FLYDUBAI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "air_arabia",
+  "name": "Air Arabia",
+  "domain": "airarabia.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "AIR ARABIA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "hilton",
+  "name": "Hilton",
+  "domain": "hilton.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "HILTON"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ihg_hotels_and_resorts",
+  "name": "IHG Hotels & Resorts",
+  "domain": "ihg.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "HOLIDAY INN",
+   "IHG"
+  ],
+  "logo": true
+ },
+ {
+  "key": "klook",
+  "name": "Klook",
+  "domain": "klook.com",
+  "category": "cat_travel",
+  "region": "GLOBAL",
+  "aliases": [
+   "KLOOK"
+  ],
+  "logo": true
+ },
+ {
+  "key": "dubai_duty_free",
+  "name": "Dubai Duty Free",
+  "domain": "dubaidutyfree.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "DDF",
+   "DUBAI DUTY FREE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "grab",
+  "name": "Grab",
+  "domain": "grab.com",
+  "category": "cat_transport",
+  "region": "GLOBAL",
+  "aliases": [
+   "GRAB",
+   "GRAB*"
+  ],
+  "logo": true
+ },
+ {
+  "key": "amazon_com",
+  "name": "Amazon.com",
+  "domain": "amazon.com",
+  "category": "cat_shopping",
+  "region": "GLOBAL",
+  "aliases": [
+   "AMAZON.COM",
+   "AMZN MKTP US"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ratnadeep_supermarket",
+  "name": "Ratnadeep Supermarket",
+  "domain": "ratnadeepretail.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "RATNADEEP",
+   "Ratnadeep Retail"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nilgiris",
+  "name": "Nilgiris",
+  "domain": "nilgiris1905.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "NILGIRIS",
+   "Nilgiris Dairy Farm"
+  ],
+  "logo": true
+ },
+ {
+  "key": "namdharis_fresh",
+  "name": "Namdhari's Fresh",
+  "domain": "namdharifresh.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "NAMDHARIS",
+   "Namdhari Fresh"
+  ],
+  "logo": false
+ },
+ {
+  "key": "dealshare",
+  "name": "DealShare",
+  "domain": "dealshare.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "DEALSHARE",
+   "Sauda Mandi"
+  ],
+  "logo": true
+ },
+ {
+  "key": "tendercuts",
+  "name": "TenderCuts",
+  "domain": "tendercuts.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "TENDER CUTS",
+   "TENDERCUTS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "akshayakalpa",
+  "name": "Akshayakalpa",
+  "domain": "akshayakalpa.org",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "AKSHAYAKALPA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "sids_farm",
+  "name": "Sid's Farm",
+  "domain": "sidsfarm.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "SIDS FARM"
+  ],
+  "logo": false
+ },
+ {
+  "key": "milky_mist",
+  "name": "Milky Mist",
+  "domain": "milkymist.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "MILKY MIST"
+  ],
+  "logo": true
+ },
+ {
+  "key": "milma",
+  "name": "Milma",
+  "domain": "milma.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "KCMMF",
+   "MILMA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "verka",
+  "name": "Verka",
+  "domain": "verka.coop",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "Milkfed Punjab",
+   "VERKA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "heritage_foods",
+  "name": "Heritage Foods",
+  "domain": "heritagefoods.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "HERITAGE DAIRY",
+   "HERITAGE FOODS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "eazydiner",
+  "name": "EazyDiner",
+  "domain": "eazydiner.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "EAZYDINER"
+  ],
+  "logo": true
+ },
+ {
+  "key": "oven_story_pizza",
+  "name": "Oven Story Pizza",
+  "domain": "ovenstory.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "OVENSTORY",
+   "Rebel Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "freshmenu",
+  "name": "FreshMenu",
+  "domain": "freshmenu.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "FRESHMENU",
+   "Gourmet Gateway"
+  ],
+  "logo": true
+ },
+ {
+  "key": "eatfit",
+  "name": "EatFit",
+  "domain": "eatfit.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Curefoods",
+   "EATFIT"
+  ],
+  "logo": false
+ },
+ {
+  "key": "barista",
+  "name": "Barista",
+  "domain": "baristacoffee.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BARISTA",
+   "Barista Coffee Company"
+  ],
+  "logo": true
+ },
+ {
+  "key": "chai_sutta_bar",
+  "name": "Chai Sutta Bar",
+  "domain": "chaisuttabar.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CHAI SUTTA BAR"
+  ],
+  "logo": false
+ },
+ {
+  "key": "sagar_ratna",
+  "name": "Sagar Ratna",
+  "domain": "sagarratna.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Foodlink",
+   "SAGAR RATNA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "sangeetha_veg_restaurant",
+  "name": "Sangeetha Veg Restaurant",
+  "domain": "sangeethavegrestaurant.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "SANGEETHA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "murugan_idli_shop",
+  "name": "Murugan Idli Shop",
+  "domain": "muruganidlishop.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MURUGAN IDLI"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mavalli_tiffin_rooms",
+  "name": "Mavalli Tiffin Rooms",
+  "domain": "mavallitiffinrooms.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MAVALLI TIFFIN ROOMS",
+   "MTR"
+  ],
+  "logo": true
+ },
+ {
+  "key": "dindigul_thalappakatti",
+  "name": "Dindigul Thalappakatti",
+  "domain": "thalappakatti.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "THALAPPAKATTI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "pista_house",
+  "name": "Pista House",
+  "domain": "pistahouse.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "PISTA HOUSE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "meghana_foods",
+  "name": "Meghana Foods",
+  "domain": "meghanafoods.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MEGHANA FOODS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "empire_restaurant",
+  "name": "Empire Restaurant",
+  "domain": "empirerestaurants.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "EMPIRE",
+   "Hotel Empire"
+  ],
+  "logo": false
+ },
+ {
+  "key": "biryani_by_kilo",
+  "name": "Biryani By Kilo",
+  "domain": "biryanibykilo.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BBK",
+   "BIRYANI BY KILO",
+   "Sky Gourmet"
+  ],
+  "logo": true
+ },
+ {
+  "key": "biryani_blues",
+  "name": "Biryani Blues",
+  "domain": "biryaniblues.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BIRYANI BLUES"
+  ],
+  "logo": false
+ },
+ {
+  "key": "burger_singh",
+  "name": "Burger Singh",
+  "domain": "burgersingh.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BURGER SINGH"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mojo_pizza",
+  "name": "MOJO Pizza",
+  "domain": "mojopizza.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MOJO PIZZA",
+   "Rebel Foods"
+  ],
+  "logo": true
+ },
+ {
+  "key": "goli_vada_pav",
+  "name": "Goli Vada Pav",
+  "domain": "golivadapav.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "GOLI VADA PAV",
+   "Goli Vada Pav Pvt Ltd"
+  ],
+  "logo": false
+ },
+ {
+  "key": "jumboking",
+  "name": "Jumboking",
+  "domain": "jumboking.co.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "JUMBOKING",
+   "Jumbo King"
+  ],
+  "logo": true
+ },
+ {
+  "key": "chinese_wok",
+  "name": "Chinese Wok",
+  "domain": "chinesewok.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CHINESE WOK",
+   "Devyani International"
+  ],
+  "logo": true
+ },
+ {
+  "key": "mainland_china",
+  "name": "Mainland China",
+  "domain": "mainlandchinaindia.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MAINLAND CHINA",
+   "Speciality Restaurants"
+  ],
+  "logo": false
+ },
+ {
+  "key": "farzi_cafe",
+  "name": "Farzi Cafe",
+  "domain": "farzicafe.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "FARZI CAFE",
+   "Massive Restaurants"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nirulas",
+  "name": "Nirula's",
+  "domain": "nirulas.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "NIRULAS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "moti_mahal_delux",
+  "name": "Moti Mahal Delux",
+  "domain": "motimahal.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MOTI MAHAL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "rajdhani_thali",
+  "name": "Rajdhani Thali",
+  "domain": "rajdhani.co.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "RAJDHANI",
+   "Rajdhani Thali Restaurant"
+  ],
+  "logo": false
+ },
+ {
+  "key": "cakezone",
+  "name": "CakeZone",
+  "domain": "cakezone.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CAKE ZONE",
+   "CAKEZONE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "winni",
+  "name": "Winni",
+  "domain": "winni.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "WINNI",
+   "Winni Cakes"
+  ],
+  "logo": true
+ },
+ {
+  "key": "karachi_bakery",
+  "name": "Karachi Bakery",
+  "domain": "karachibakery.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "KARACHI BAKERY"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mad_over_donuts",
+  "name": "Mad Over Donuts",
+  "domain": "madoverdonuts.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "MAD OVER DONUTS",
+   "MOD"
+  ],
+  "logo": false
+ },
+ {
+  "key": "the_belgian_waffle_co",
+  "name": "The Belgian Waffle Co.",
+  "domain": "belgianwaffle.co.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "BELGIAN WAFFLE",
+   "TBWC"
+  ],
+  "logo": false
+ },
+ {
+  "key": "frozen_bottle",
+  "name": "Frozen Bottle",
+  "domain": "frozenbottle.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "FROZEN BOTTLE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "keventers",
+  "name": "Keventers",
+  "domain": "keventers.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "KEVENTERS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "mio_amore",
+  "name": "Mio Amore",
+  "domain": "mioamore.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Kolkata Bakers",
+   "MIO AMORE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "kanti_sweets",
+  "name": "Kanti Sweets",
+  "domain": "kantisweets.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "KANTI SWEETS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "anand_sweets",
+  "name": "Anand Sweets",
+  "domain": "anandsweets.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "ANAND SWEETS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "sri_krishna_sweets",
+  "name": "Sri Krishna Sweets",
+  "domain": "srikrishnasweets.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "SKS",
+   "SRI KRISHNA SWEETS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "grand_sweets",
+  "name": "Grand Sweets",
+  "domain": "grandsweets.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "GRAND SWEETS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "chitale_bandhu",
+  "name": "Chitale Bandhu",
+  "domain": "chitalebandhu.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CHITALE",
+   "CHITALE BANDHU"
+  ],
+  "logo": false
+ },
+ {
+  "key": "havmor",
+  "name": "Havmor",
+  "domain": "havmor.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "HAVMOR"
+  ],
+  "logo": false
+ },
+ {
+  "key": "vadilal",
+  "name": "Vadilal",
+  "domain": "vadilalicecreams.com",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "VADILAL"
+  ],
+  "logo": true
+ },
+ {
+  "key": "cream_stone",
+  "name": "Cream Stone",
+  "domain": "creamstone.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "CREAM STONE",
+   "CREAMSTONE"
+  ],
+  "logo": false
+ },
+ {
+  "key": "ibaco",
+  "name": "Ibaco",
+  "domain": "ibaco.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "Hatsun Agro",
+   "IBACO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "hocco",
+  "name": "Hocco",
+  "domain": "hocco.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "HOCCO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "arun_ice_creams",
+  "name": "Arun Ice Creams",
+  "domain": "arunicecreams.in",
+  "category": "cat_food",
+  "region": "IN",
+  "aliases": [
+   "ARUN ICE CREAM",
+   "Hatsun Agro"
+  ],
+  "logo": true
+ },
+ {
+  "key": "living_liquidz",
+  "name": "Living Liquidz",
+  "domain": "livingliquidz.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "LIVING LIQUIDZ"
+  ],
+  "logo": false
+ },
+ {
+  "key": "bevco",
+  "name": "BEVCO",
+  "domain": "ksbc.co.in",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "BEVCO",
+   "KSBC",
+   "Kerala State Beverages"
+  ],
+  "logo": false
+ },
+ {
+  "key": "msil",
+  "name": "MSIL",
+  "domain": "msilonline.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "MSIL",
+   "Mysore Sales International"
+  ],
+  "logo": false
+ },
+ {
+  "key": "hipbar",
+  "name": "HipBar",
+  "domain": "hipbar.com",
+  "category": "cat_groceries",
+  "region": "IN",
+  "aliases": [
+   "HIPBAR"
+  ],
+  "logo": true
+ },
+ {
+  "key": "snapdeal",
+  "name": "Snapdeal",
+  "domain": "snapdeal.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "AceVector",
+   "SNAPDEAL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "pepperfry",
+  "name": "Pepperfry",
+  "domain": "pepperfry.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "PEPPERFRY",
+   "Trendsutra Platform"
+  ],
+  "logo": true
+ },
+ {
+  "key": "urban_ladder",
+  "name": "Urban Ladder",
+  "domain": "urbanladder.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "URBANLADDER",
+   "Urban Ladder Home Decor"
+  ],
+  "logo": false
+ },
+ {
+  "key": "titan_eye",
+  "name": "Titan Eye+",
+  "domain": "titaneyeplus.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "TITAN EYEPLUS",
+   "Titan Company"
+  ],
+  "logo": false
+ },
+ {
+  "key": "john_jacobs",
+  "name": "John Jacobs",
+  "domain": "johnjacobseyewear.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "JOHN JACOBS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "pc_jeweller",
+  "name": "PC Jeweller",
+  "domain": "pcjeweller.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "PC JEWELLER"
+  ],
+  "logo": false
+ },
+ {
+  "key": "senco_gold_and_diamonds",
+  "name": "Senco Gold & Diamonds",
+  "domain": "sencogoldanddiamonds.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SENCO GOLD"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bluestone",
+  "name": "BlueStone",
+  "domain": "bluestone.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "BLUESTONE",
+   "Bluestone Jewellery"
+  ],
+  "logo": true
+ },
+ {
+  "key": "grt_jewellers",
+  "name": "GRT Jewellers",
+  "domain": "grtjewels.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "G R Thanga Maligai",
+   "GRT JEWELLERS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "giva",
+  "name": "GIVA",
+  "domain": "giva.co",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "GIVA",
+   "Giva Jewellery"
+  ],
+  "logo": false
+ },
+ {
+  "key": "kushals",
+  "name": "Kushal's",
+  "domain": "kushals.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "KUSHALS",
+   "Kushals Retail"
+  ],
+  "logo": true
+ },
+ {
+  "key": "ethos_watches",
+  "name": "Ethos Watches",
+  "domain": "ethoswatches.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "ETHOS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "v_mart",
+  "name": "V-Mart",
+  "domain": "vmart.co.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "V-Mart Retail",
+   "VMART"
+  ],
+  "logo": true
+ },
+ {
+  "key": "mochi",
+  "name": "Mochi",
+  "domain": "mochishoes.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "MOCHI",
+   "Metro Brands"
+  ],
+  "logo": true
+ },
+ {
+  "key": "liberty",
+  "name": "Liberty",
+  "domain": "libertyshoesonline.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "LIBERTY SHOES"
+  ],
+  "logo": false
+ },
+ {
+  "key": "khadims",
+  "name": "Khadim's",
+  "domain": "khadims.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "KHADIMS",
+   "Khadim India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "relaxo",
+  "name": "Relaxo",
+  "domain": "relaxofootwear.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "RELAXO",
+   "Relaxo Footwears"
+  ],
+  "logo": false
+ },
+ {
+  "key": "red_tape",
+  "name": "Red Tape",
+  "domain": "redtape.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "REDTAPE",
+   "Redtape Ltd"
+  ],
+  "logo": false
+ },
+ {
+  "key": "neemans",
+  "name": "Neeman's",
+  "domain": "neemans.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "NEEMANS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "blackberrys",
+  "name": "Blackberrys",
+  "domain": "blackberrys.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "BLACKBERRYS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "monte_carlo",
+  "name": "Monte Carlo",
+  "domain": "montecarlo.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "MONTE CARLO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "spykar",
+  "name": "Spykar",
+  "domain": "spykar.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SPYKAR"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mufti",
+  "name": "Mufti",
+  "domain": "muftijeans.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "Credo Brands",
+   "MUFTI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "clovia",
+  "name": "Clovia",
+  "domain": "clovia.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "CLOVIA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "rare_rabbit",
+  "name": "Rare Rabbit",
+  "domain": "thehouseofrare.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "House of Rare",
+   "RARE RABBIT"
+  ],
+  "logo": false
+ },
+ {
+  "key": "aurelia",
+  "name": "Aurelia",
+  "domain": "shopaurelia.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "AURELIA",
+   "TCNS Clothing"
+  ],
+  "logo": true
+ },
+ {
+  "key": "global_desi",
+  "name": "Global Desi",
+  "domain": "globaldesi.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "GLOBAL DESI"
+  ],
+  "logo": true
+ },
+ {
+  "key": "libas",
+  "name": "Libas",
+  "domain": "libas.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "LIBAS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "soch",
+  "name": "Soch",
+  "domain": "soch.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SOCH"
+  ],
+  "logo": true
+ },
+ {
+  "key": "taneira",
+  "name": "Taneira",
+  "domain": "taneira.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "TANEIRA",
+   "Titan Company"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nalli",
+  "name": "Nalli",
+  "domain": "nalli.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "NALLI",
+   "Nalli Silks"
+  ],
+  "logo": false
+ },
+ {
+  "key": "pothys",
+  "name": "Pothys",
+  "domain": "pothys.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "POTHYS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "the_chennai_silks",
+  "name": "The Chennai Silks",
+  "domain": "thechennaisilks.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "CHENNAI SILKS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "wildcraft",
+  "name": "Wildcraft",
+  "domain": "wildcraft.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "WILDCRAFT"
+  ],
+  "logo": true
+ },
+ {
+  "key": "hidesign",
+  "name": "Hidesign",
+  "domain": "hidesign.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "HIDESIGN"
+  ],
+  "logo": false
+ },
+ {
+  "key": "mokobara",
+  "name": "Mokobara",
+  "domain": "mokobara.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "MOKOBARA"
+  ],
+  "logo": false
+ },
+ {
+  "key": "safari",
+  "name": "Safari",
+  "domain": "safaribags.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SAFARI",
+   "Safari Industries"
+  ],
+  "logo": true
+ },
+ {
+  "key": "vip",
+  "name": "VIP",
+  "domain": "vipbags.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "VIP",
+   "VIP Industries"
+  ],
+  "logo": true
+ },
+ {
+  "key": "mcaffeine",
+  "name": "mCaffeine",
+  "domain": "mcaffeine.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "MCAFFEINE",
+   "PEP Technologies"
+  ],
+  "logo": false
+ },
+ {
+  "key": "foxtale",
+  "name": "Foxtale",
+  "domain": "foxtale.in",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "FOXTALE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "pilgrim",
+  "name": "Pilgrim",
+  "domain": "discoverpilgrim.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Heavenly Secrets",
+   "PILGRIM"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bella_vita",
+  "name": "Bella Vita",
+  "domain": "bellavitaorganic.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "BELLA VITA",
+   "IDAM Natural Wellness"
+  ],
+  "logo": false
+ },
+ {
+  "key": "forest_essentials",
+  "name": "Forest Essentials",
+  "domain": "forestessentialsindia.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "FOREST ESSENTIALS",
+   "Mountain Valley Springs"
+  ],
+  "logo": true
+ },
+ {
+  "key": "kama_ayurveda",
+  "name": "Kama Ayurveda",
+  "domain": "kamaayurveda.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "KAMA AYURVEDA"
+  ],
+  "logo": true
+ },
+ {
+  "key": "health_and_glow",
+  "name": "Health & Glow",
+  "domain": "healthandglow.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "HEALTH AND GLOW"
+  ],
+  "logo": false
+ },
+ {
+  "key": "myglamm",
+  "name": "MyGlamm",
+  "domain": "myglamm.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "MYGLAMM",
+   "Sanghvi Beauty"
+  ],
+  "logo": true
+ },
+ {
+  "key": "wow_skin_science",
+  "name": "WOW Skin Science",
+  "domain": "buywow.in",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Fit and Glow Healthcare",
+   "WOW SKIN SCIENCE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bombay_shaving_company",
+  "name": "Bombay Shaving Company",
+  "domain": "bombayshavingcompany.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "BOMBAY SHAVING"
+  ],
+  "logo": false
+ },
+ {
+  "key": "beardo",
+  "name": "Beardo",
+  "domain": "beardo.in",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "BEARDO",
+   "Zed Lifestyle"
+  ],
+  "logo": false
+ },
+ {
+  "key": "the_man_company",
+  "name": "The Man Company",
+  "domain": "themancompany.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Helios Lifestyle",
+   "THE MAN COMPANY"
+  ],
+  "logo": false
+ },
+ {
+  "key": "biotique",
+  "name": "Biotique",
+  "domain": "biotique.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "BIOTIQUE",
+   "Bio Veda Action Research"
+  ],
+  "logo": false
+ },
+ {
+  "key": "lotus_herbals",
+  "name": "Lotus Herbals",
+  "domain": "lotusherbals.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "LOTUS HERBALS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "the_moms_co",
+  "name": "The Moms Co.",
+  "domain": "themomsco.com",
+  "category": "cat_personal",
+  "region": "IN",
+  "aliases": [
+   "Mensa Brands",
+   "THE MOMS CO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "fire_boltt",
+  "name": "Fire-Boltt",
+  "domain": "fireboltt.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "FIRE BOLTT"
+  ],
+  "logo": false
+ },
+ {
+  "key": "havells",
+  "name": "Havells",
+  "domain": "havells.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "HAVELLS",
+   "Havells India"
+  ],
+  "logo": true
+ },
+ {
+  "key": "poorvika",
+  "name": "Poorvika",
+  "domain": "poorvika.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "POORVIKA",
+   "Poorvika Mobiles"
+  ],
+  "logo": true
+ },
+ {
+  "key": "sangeetha_mobiles",
+  "name": "Sangeetha Mobiles",
+  "domain": "sangeethamobiles.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SANGEETHA MOBILES"
+  ],
+  "logo": false
+ },
+ {
+  "key": "bajaj_electronics",
+  "name": "Bajaj Electronics",
+  "domain": "bajajelectronics.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "BAJAJ ELECTRONICS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "hometown",
+  "name": "HomeTown",
+  "domain": "hometown.in",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "HOMETOWN",
+   "Praxis Home Retail"
+  ],
+  "logo": false
+ },
+ {
+  "key": "the_sleep_company",
+  "name": "The Sleep Company",
+  "domain": "thesleepcompany.in",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "Komfort Universe",
+   "THE SLEEP COMPANY"
+  ],
+  "logo": false
+ },
+ {
+  "key": "duroflex",
+  "name": "Duroflex",
+  "domain": "duroflexworld.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "DUROFLEX"
+  ],
+  "logo": false
+ },
+ {
+  "key": "godrej_interio",
+  "name": "Godrej Interio",
+  "domain": "godrejinterio.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "GODREJ INTERIO",
+   "Godrej and Boyce"
+  ],
+  "logo": true
+ },
+ {
+  "key": "nilkamal",
+  "name": "Nilkamal",
+  "domain": "nilkamalfurniture.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "NILKAMAL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "royaloak",
+  "name": "Royaloak",
+  "domain": "royaloakindia.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "ROYALOAK",
+   "Royaloak Furniture"
+  ],
+  "logo": true
+ },
+ {
+  "key": "livspace",
+  "name": "Livspace",
+  "domain": "livspace.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "LIVSPACE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "bombay_dyeing",
+  "name": "Bombay Dyeing",
+  "domain": "bombaydyeing.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "BOMBAY DYEING"
+  ],
+  "logo": false
+ },
+ {
+  "key": "chumbak",
+  "name": "Chumbak",
+  "domain": "chumbak.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "CHUMBAK",
+   "Chumbak Design"
+  ],
+  "logo": true
+ },
+ {
+  "key": "asian_paints",
+  "name": "Asian Paints",
+  "domain": "asianpaints.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "ASIAN PAINTS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "borosil",
+  "name": "Borosil",
+  "domain": "myborosil.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "BOROSIL"
+  ],
+  "logo": false
+ },
+ {
+  "key": "wonderchef",
+  "name": "Wonderchef",
+  "domain": "wonderchef.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "WONDERCHEF"
+  ],
+  "logo": false
+ },
+ {
+  "key": "prestige",
+  "name": "Prestige",
+  "domain": "ttkprestige.com",
+  "category": "cat_home",
+  "region": "IN",
+  "aliases": [
+   "Prestige Xclusive",
+   "TTK PRESTIGE"
+  ],
+  "logo": true
+ },
+ {
+  "key": "crossword",
+  "name": "Crossword",
+  "domain": "crossword.in",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "CROSSWORD",
+   "Crossword Bookstores"
+  ],
+  "logo": false
+ },
+ {
+  "key": "archies",
+  "name": "Archies",
+  "domain": "archiesonline.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "ARCHIES"
+  ],
+  "logo": false
+ },
+ {
+  "key": "igp",
+  "name": "IGP",
+  "domain": "igp.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "IGP",
+   "Indian Gifts Portal"
+  ],
+  "logo": true
+ },
+ {
+  "key": "supertails",
+  "name": "Supertails",
+  "domain": "supertails.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "SUPERTAILS"
+  ],
+  "logo": false
+ },
+ {
+  "key": "heads_up_for_tails",
+  "name": "Heads Up For Tails",
+  "domain": "headsupfortails.com",
+  "category": "cat_shopping",
+  "region": "IN",
+  "aliases": [
+   "HUFT",
+   "Heads Up For Tails"
+  ],
+  "logo": false
+ },
+ {
+  "key": "meru",
+  "name": "Meru",
+  "domain": "meru.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "MERU",
+   "MERU CABS"
+  ],
+  "logo": true
+ },
+ {
+  "key": "yulu",
+  "name": "Yulu",
+  "domain": "yulu.bike",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "YULU"
+  ],
+  "logo": false
+ },
+ {
+  "key": "kochi_metro",
+  "name": "Kochi Metro",
+  "domain": "kochimetro.org",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "KMRL",
+   "KOCHI METRO"
+  ],
+  "logo": false
+ },
+ {
+  "key": "pune_metro",
+  "name": "Pune Metro",
+  "domain": "punemetrorail.org",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "MAHA METRO",
+   "PUNE METRO"
+  ],
+  "logo": true
+ },
+ {
+  "key": "kolkata_metro",
+  "name": "Kolkata Metro",
+  "domain": "mtp.indianrailways.gov.in",
+  "category": "cat_transport",
+  "region": "IN",
+  "aliases": [
+   "METRO RAILWAY KOLKATA"
+  ],
+  "logo": true
+ }
+]

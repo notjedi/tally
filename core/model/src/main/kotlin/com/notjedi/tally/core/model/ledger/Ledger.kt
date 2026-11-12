@@ -127,4 +127,6 @@ data class CounterpartySummary(
     val kind: CounterpartyKind,
     val tone: ToneKey,
     val photoPath: String?,
+    /** Catalog logo for merchants picked from the built-in list. */
+    val logoKey: String? = null,
 )

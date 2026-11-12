@@ -207,7 +207,7 @@ fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        CounterpartyAvatar(p.name, p.kind, p.tone, p.photoPath, size = 40.dp)
+                        CounterpartyAvatar(p, size = 40.dp)
                         Text(p.name, style = t.bodyStrong, color = c.content, modifier = Modifier.weight(1f))
                         Icon(TallyIcons.Plus, null, Modifier.size(18.dp), tint = c.contentTertiary)
                     }
@@ -223,7 +223,7 @@ fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        CounterpartyAvatar(p.name, p.kind, p.tone, p.photoPath, size = 36.dp)
+                        CounterpartyAvatar(p, size = 36.dp)
                         Text(if (p.id == state.selfId) "You" else p.name, style = t.bodyStrong, color = c.content, modifier = Modifier.weight(1f))
                         if (p.id == f.paidBy) Icon(TallyIcons.Check, null, Modifier.size(18.dp), tint = c.content)
                     }
@@ -257,7 +257,7 @@ private fun PersonToggle(p: Counterparty, selected: Boolean, isYou: Boolean, onC
     Column(Modifier.width(58.dp).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.size(52.dp)) {
             Box(Modifier.size(52.dp).clip(CircleShape).border(if (selected) 2.5.dp else 0.dp, c.content, CircleShape)) {
-                CounterpartyAvatar(p.name, p.kind, p.tone, p.photoPath, size = 52.dp)
+                CounterpartyAvatar(p, size = 52.dp)
             }
             if (selected) {
                 Box(
@@ -284,7 +284,7 @@ private fun ShareRow(state: SplitEditorUiState, p: Counterparty, onAction: (Spli
         else -> "Not tracked (between them)"
     }
     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        CounterpartyAvatar(p.name, p.kind, p.tone, p.photoPath, size = 38.dp)
+        CounterpartyAvatar(p, size = 38.dp)
         Column(Modifier.weight(1f)) {
             Text(if (isYou) "You" else p.name, style = t.bodyStrong, color = c.content)
             Text(caption, style = t.caption, color = if (!isYou && state.paidByMe) c.splitStrong else c.contentTertiary)

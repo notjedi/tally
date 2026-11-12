@@ -278,7 +278,7 @@ fun CounterpartyDetailScreen(
         }
         item {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, size = 72.dp)
+                CounterpartyAvatar(cp, size = 72.dp)
                 Text(cp.name, style = t.titleLarge, color = c.content)
                 Text(if (cp.kind == CounterpartyKind.PERSON) "Person" else "Shop", style = t.caption, color = c.contentTertiary)
             }
@@ -363,7 +363,7 @@ fun CounterpartyDetailScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        CounterpartyAvatar(other.name, other.kind, other.tone, other.photoPath, size = 36.dp)
+                        CounterpartyAvatar(other, size = 36.dp)
                         Text(other.name, style = t.bodyStrong, color = c.content)
                     }
                 }

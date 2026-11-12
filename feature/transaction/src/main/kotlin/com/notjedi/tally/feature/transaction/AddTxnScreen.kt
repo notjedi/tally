@@ -262,6 +262,8 @@ fun AddTxnScreen(
             title = if (state.type == TransactionType.INCOME) "Received from" else "Paid to",
             query = state.counterpartyQuery,
             results = state.counterpartyResults,
+            catalog = state.catalogResults,
+            onPickCatalog = { onAction(AddTxnAction.PickCatalogMerchant(it)); sheet = null },
             selected = state.counterparty?.id,
             onQuery = { onAction(AddTxnAction.CounterpartyQuery(it)) },
             onPick = { onAction(AddTxnAction.PickCounterparty(it)); sheet = null },
@@ -360,7 +362,7 @@ private fun CounterpartyField(state: AddTxnUiState, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (cp != null) {
-            CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, size = 34.dp)
+            CounterpartyAvatar(cp, size = 34.dp)
         } else {
             Icon(TallyIcons.Person, null, Modifier.size(20.dp), tint = c.contentTertiary)
         }
