@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Merges merchant drafts into the master list (tools/merchants/merchants-1000.json).
 
-Usage: python3 tools/merchants/merge.py <draft.json>...
+Usage: python3 tools/merchants/merge.py <draft.json>... [pin:<draft.json>...]
+
+Drafts prefixed with "pin:" always ship (banks, investing), whatever their popularity.
 
 - Dedupes by domain, then by name (case-insensitive). The more popular copy wins.
 - Ranks by popularity (5 first), Indian brands before global ones on a tie, then draft order.
-- Gives every merchant a stable key (lowercase, a-z0-9_) and marks the first 500 as "app": true.
+- Gives every merchant a stable key (lowercase, a-z0-9_) and marks the first 1000 as "app": true.
   Only "app" merchants ship in Tally (see fetch_logos.py); the rest are kept for later.
 """
 from __future__ import annotations
@@ -17,9 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "tools/merchants/merchants-1000.json"
-APP_COUNT = 500
+APP_COUNT = 1000
 CATEGORIES = {
-    "cat_food", "cat_groceries", "cat_transport", "cat_shopping", "cat_bills", "cat_home",
+    "cat_investments", "cat_food", "cat_groceries", "cat_transport", "cat_shopping", "cat_bills", "cat_home",
     "cat_entertainment", "cat_health", "cat_travel", "cat_education", "cat_personal",
     "cat_gifts", "cat_fees", "cat_other",
 }
@@ -38,8 +40,10 @@ def key_of(name: str) -> str:
 def main(paths):
     rows = []
     for order, p in enumerate(paths):
-        for i, m in enumerate(json.loads(Path(p).read_text())):
+        pinned = p.startswith("pin:")
+        for i, m in enumerate(json.loads(Path(p.removeprefix("pin:")).read_text())):
             m["_order"] = (order, i)
+            m["_pinned"] = pinned
             rows.append(m)
     rows.sort(key=lambda m: (-int(m.get("popularity", 1)), m["_order"]))
 
@@ -63,17 +67,24 @@ def main(paths):
             "popularity": int(m.get("popularity", 1)),
             "domain_unsure": bool(m.get("domain_unsure", False)),
             "_order": m["_order"],
+            "_pinned": m["_pinned"],
         })
 
     out.sort(key=lambda m: (-m["popularity"], 0 if m["region"] == "IN" else 1, m["_order"]))
+    room = APP_COUNT - sum(m["_pinned"] for m in out)
     keys = set()
     for rank, m in enumerate(out, 1):
         k, n = key_of(m["name"]), 2
         while k in keys:
             k, n = f"{key_of(m['name'])}_{n}", n + 1
         keys.add(k)
-        m["key"], m["rank"], m["app"] = k, rank, rank <= APP_COUNT
-        del m["_order"]
+        m["key"], m["rank"] = k, rank
+        if m["_pinned"]:
+            m["app"] = True
+        else:
+            m["app"] = room > 0
+            room -= 1
+        del m["_order"], m["_pinned"]
     out = [{k: m[k] for k in ("key", "rank", "app", "name", "domain", "category", "region", "aliases", "popularity", "domain_unsure")} for m in out]
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(out)} merchants ({sum(m['app'] for m in out)} in the app) -> {OUT.relative_to(ROOT)}")

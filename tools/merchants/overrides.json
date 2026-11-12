@@ -1,0 +1,13 @@
+{
+  "_why": "Official Play Store app ids for brands whose app name and developer don't match the brand name. Checked by hand.",
+  "play": {
+    "malabar_gold_and_diamonds": "malabargold.qburst.com.malabargold",
+    "bajaj_finserv": "org.altruist.BajajExperia",
+    "muthoot_finance": "com.muthootfinance.imuthoot",
+    "l_and_t_finance": "com.ltfs.d2c",
+    "state_bank_of_india": "com.sbi.lotusintouch",
+    "kotak_mahindra_bank": "com.kotak811mobilebankingapp.instantsavingsupiscanandpayrecharge",
+    "punjab_national_bank": "com.Version1",
+    "south_indian_bank": "com.SIBMobile"
+  }
+}

@@ -99,7 +99,8 @@ val CategoryIcons: List<Pair<String, ImageVector>> = with(TallyIcons) {
         "food" to Food, "groceries" to Groceries, "transport" to Car, "shopping" to Shopping, "bills" to Bills,
         "home" to House, "entertainment" to Tv, "health" to Health, "travel" to Travel, "education" to Education,
         "personal_care" to PersonalCare, "gifts" to Gift, "fees" to Percent, "salary" to Briefcase, "refund" to Undo,
-        "interest" to TrendUp, "music" to Music, "cloud" to Cloud, "card" to Card, "other" to Grid,
+        "interest" to TrendUp, "music" to Music, "cloud" to Cloud, "card" to Card, "investments" to TrendUp,
+        "other" to Grid,
     )
 }
 
