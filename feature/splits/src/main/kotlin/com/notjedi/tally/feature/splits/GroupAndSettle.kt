@@ -254,7 +254,7 @@ fun SettleUpScreen(state: SettleUiState, vm: SettleUpViewModel, onBack: () -> Un
     ) {
         TallyTopBar("Settle up", onBack = onBack)
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            CounterpartyAvatar(p.name, p.kind, p.tone, p.photoPath, size = 64.dp)
+            CounterpartyAvatar(p, size = 64.dp)
             Text(
                 when {
                     bal == null || bal.isZero -> "You and ${p.name} are square"

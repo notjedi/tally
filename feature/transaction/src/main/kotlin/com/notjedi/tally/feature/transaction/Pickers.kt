@@ -49,6 +49,7 @@ import com.notjedi.tally.core.model.ledger.Category
 import com.notjedi.tally.core.model.ledger.CategoryId
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
+import com.notjedi.tally.core.model.counterparty.toneFor
 import com.notjedi.tally.core.ui.accountIcon
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
@@ -138,6 +139,8 @@ internal fun CounterpartyPickerSheet(
     query: String,
     results: List<Counterparty>,
     selected: CounterpartyId?,
+    catalog: List<com.notjedi.tally.core.model.counterparty.CatalogMerchant> = emptyList(),
+    onPickCatalog: (com.notjedi.tally.core.model.counterparty.CatalogMerchant) -> Unit = {},
     onQuery: (String) -> Unit,
     onPick: (Counterparty?) -> Unit,
     onCreate: (String, CounterpartyKind) -> Unit,
@@ -150,7 +153,9 @@ internal fun CounterpartyPickerSheet(
         TallySearchField(query, onQuery, "Search people, shops or UPI ID")
         TallyFilterChip("Pick from contacts", selected = false, onClick = onPickContact, icon = TallyIcons.Users)
         val name = query.trim()
-        if (name.isNotEmpty() && results.none { it.name.equals(name, ignoreCase = true) }) {
+        if (name.isNotEmpty() && results.none { it.name.equals(name, ignoreCase = true) } &&
+            catalog.none { it.name.equals(name, ignoreCase = true) }
+        ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TallyFilterChip("Add “$name” as shop", selected = false, onClick = { onCreate(name, CounterpartyKind.MERCHANT) }, icon = TallyIcons.Store)
                 TallyFilterChip("as person", selected = false, onClick = { onCreate(name, CounterpartyKind.PERSON) }, icon = TallyIcons.Person)
@@ -164,12 +169,32 @@ internal fun CounterpartyPickerSheet(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, size = 40.dp)
+                    CounterpartyAvatar(cp, size = 40.dp)
                     Column(Modifier.weight(1f)) {
                         Text(cp.name, style = t.bodyStrong, color = c.content)
                         Text(if (cp.kind == CounterpartyKind.PERSON) "Person" else "Shop", style = t.caption, color = c.contentTertiary)
                     }
                     if (cp.id == selected) Icon(TallyIcons.Check, null, Modifier.size(18.dp), tint = c.content)
+                }
+            }
+            // Popular merchants you haven't used yet. Picking one adds it, with its logo and category.
+            if (catalog.isNotEmpty()) {
+                item(key = "catalog-header") {
+                    Text("POPULAR", style = t.overline, color = c.contentTertiary, modifier = Modifier.padding(top = 12.dp, bottom = 2.dp).animateItem())
+                }
+            }
+            items(catalog, key = { "catalog-" + it.key }) { m ->
+                Row(
+                    Modifier.fillMaxWidth().animateItem().clickable { onPickCatalog(m) }.padding(vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CounterpartyAvatar(m.name, CounterpartyKind.MERCHANT, toneFor(m.name), null, size = 40.dp, logoKey = m.key)
+                    Column(Modifier.weight(1f)) {
+                        Text(m.name, style = t.bodyStrong, color = c.content)
+                        Text(m.domain, style = t.caption, color = c.contentTertiary)
+                    }
+                    Icon(TallyIcons.Plus, null, Modifier.size(18.dp), tint = c.contentTertiary)
                 }
             }
         }

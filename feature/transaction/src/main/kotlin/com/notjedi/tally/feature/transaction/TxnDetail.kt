@@ -159,9 +159,10 @@ fun TxnDetailScreen(
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when {
                 txn.type == TransactionType.TRANSFER -> IconTile(TallyIcons.Transfer, Tone.Neutral, size = 64.dp, iconSize = 28.dp)
-                cp != null && cp.kind == CounterpartyKind.PERSON -> CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, size = 64.dp)
+                cp != null && (cp.kind == CounterpartyKind.PERSON || com.notjedi.tally.core.ui.MerchantLogos.of(cp.logoKey) != null) ->
+                    CounterpartyAvatar(cp, size = 64.dp)
                 item.category != null -> IconTile(categoryIcon(item.category!!.icon), item.category!!.tone.toTone(), size = 64.dp, iconSize = 28.dp)
-                cp != null -> CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, size = 64.dp)
+                cp != null -> CounterpartyAvatar(cp, size = 64.dp)
             }
             Text(item.title, style = t.bodyStrong.copy(fontSize = t.titleSmall.fontSize), color = c.contentSecondary)
             when (txn.type) {
@@ -260,7 +261,7 @@ private fun SplitSection(split: SplitDetail, onEdit: () -> Unit, onSettle: (Stri
                 Modifier.fillMaxWidth().then(if (isMe) Modifier else Modifier.clickable { onOpenPerson(share.person.id.value) }).padding(vertical = 11.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
             ) {
-                CounterpartyAvatar(share.person.name, share.person.kind, share.person.tone, share.person.photoPath, size = 38.dp)
+                CounterpartyAvatar(share.person, size = 38.dp)
                 Column(Modifier.weight(1f)) {
                     Text("${if (isMe) "You" else share.person.name}  ·  ${fmt.format(share.amount)}", style = t.bodyStrong, color = c.content)
                     Text(

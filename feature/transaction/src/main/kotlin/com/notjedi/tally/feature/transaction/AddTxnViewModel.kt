@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -74,6 +75,8 @@ data class AddTxnUiState(
     val categories: List<Category> = emptyList(),
     val counterpartyQuery: String = "",
     val counterpartyResults: List<Counterparty> = emptyList(),
+    /** Popular merchants matching what you typed that you haven't used yet, with logos. */
+    val catalogResults: List<com.notjedi.tally.core.model.counterparty.CatalogMerchant> = emptyList(),
 ) {
     val canSave get() = result is AmountResult.Valid && !saving
 }
@@ -87,6 +90,7 @@ sealed interface AddTxnAction {
     data class PickCategory(val id: CategoryId) : AddTxnAction
     data class PickCounterparty(val counterparty: Counterparty?) : AddTxnAction
     data class CreateCounterparty(val name: String, val kind: CounterpartyKind) : AddTxnAction
+    data class PickCatalogMerchant(val merchant: com.notjedi.tally.core.model.counterparty.CatalogMerchant) : AddTxnAction
     data class CounterpartyQuery(val query: String) : AddTxnAction
     data class ImportContact(val uri: String) : AddTxnAction
     data class SetNote(val note: String) : AddTxnAction
@@ -130,6 +134,7 @@ class AddTxnViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val importContact: com.notjedi.tally.core.data.contacts.ImportContact,
     private val attribution: com.notjedi.tally.core.data.split.AttributionRepository,
+    private val catalog: com.notjedi.tally.core.data.merchant.MerchantCatalogRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -142,14 +147,15 @@ class AddTxnViewModel @Inject constructor(
     }
 
     private val counterpartyResults = query.flatMapLatest { counterparties.search(it) }
+    private val catalogResults = query.mapLatest { q -> if (q.isBlank()) emptyList() else catalog.suggest(q) }
 
     val state: StateFlow<AddTxnUiState> = combine(
         form,
         accounts.observeAll(),
         categoryList,
-        combine(query, counterpartyResults) { q, r -> q to r },
+        combine(query, counterpartyResults, catalogResults) { q, r, c -> Triple(q, r, c) },
         settings.settings,
-    ) { f, accs, cats, (q, results), s ->
+    ) { f, accs, cats, (q, results, fromCatalog), s ->
         val byId = accs.associateBy { it.account.id }
         AddTxnUiState(
             loading = !f.ready,
@@ -176,6 +182,7 @@ class AddTxnViewModel @Inject constructor(
             categories = cats,
             counterpartyQuery = q,
             counterpartyResults = results,
+            catalogResults = fromCatalog,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AddTxnUiState())
 
@@ -243,6 +250,11 @@ class AddTxnViewModel @Inject constructor(
             is AddTxnAction.CreateCounterparty -> viewModelScope.launch {
                 val id = counterparties.create(action.name, action.kind)
                 form.update { it.copy(counterparty = counterparties.get(id)) }
+                query.value = ""
+            }
+            is AddTxnAction.PickCatalogMerchant -> viewModelScope.launch {
+                val id = catalog.adopt(action.merchant)
+                onAction(AddTxnAction.PickCounterparty(counterparties.get(id)))
                 query.value = ""
             }
             is AddTxnAction.CounterpartyQuery -> query.value = action.query

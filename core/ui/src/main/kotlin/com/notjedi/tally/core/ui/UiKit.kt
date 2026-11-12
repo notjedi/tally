@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -175,8 +177,8 @@ fun RollingText(text: String, style: TextStyle, color: Color, modifier: Modifier
 // ---------------------------------------------------------------- avatars
 
 /**
- * People: photo (if allowed and cached) else initials on their tone. Merchants: monogram tile
- * (a built-in logo slots in here in Phase 7). The only place that reads "Show person photos".
+ * People: photo (if allowed and cached) else initials on their tone. Merchants: their bundled
+ * catalog logo on a white tile, else a monogram tile. The only place that reads "Show person photos".
  */
 @Composable
 fun CounterpartyAvatar(
@@ -186,10 +188,14 @@ fun CounterpartyAvatar(
     photoPath: String?,
     modifier: Modifier = Modifier,
     size: Dp = 44.dp,
+    logoKey: String? = null,
 ) {
     val t = tone.toTone()
     when (kind) {
-        CounterpartyKind.MERCHANT -> MonogramTile(initialsOf(name), t, modifier, size)
+        CounterpartyKind.MERCHANT -> {
+            val logo = MerchantLogos.of(logoKey)
+            if (logo != null) MerchantLogoTile(logo, name, modifier, size) else MonogramTile(initialsOf(name), t, modifier, size)
+        }
         CounterpartyKind.PERSON -> {
             val showPhoto = LocalShowPersonPhotos.current && photoPath != null && File(photoPath).exists()
             if (showPhoto) {
@@ -204,6 +210,28 @@ fun CounterpartyAvatar(
             }
         }
     }
+}
+
+@Composable
+fun CounterpartyAvatar(cp: com.notjedi.tally.core.model.counterparty.Counterparty, modifier: Modifier = Modifier, size: Dp = 44.dp) =
+    CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, modifier, size, cp.logoKey)
+
+@Composable
+fun CounterpartyAvatar(cp: com.notjedi.tally.core.model.ledger.CounterpartySummary, modifier: Modifier = Modifier, size: Dp = 44.dp) =
+    CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath, modifier, size, cp.logoKey)
+
+/** A catalog logo: the site icon on white, same rounded tile as category and monogram tiles. */
+@Composable
+fun MerchantLogoTile(@androidx.annotation.DrawableRes logo: Int, name: String, modifier: Modifier = Modifier, size: Dp = 44.dp) {
+    val c = TallyTheme.colors
+    val shape = com.notjedi.tally.core.designsystem.theme.TallyShapes.Tile
+    androidx.compose.foundation.Image(
+        painter = androidx.compose.ui.res.painterResource(logo),
+        contentDescription = name,
+        contentScale = ContentScale.Crop,
+        modifier = modifier.size(size).clip(shape).background(androidx.compose.ui.graphics.Color.White)
+            .then(if (c.isDark) Modifier else Modifier.border(1.dp, c.border, shape)),
+    )
 }
 
 // ---------------------------------------------------------------- dates
@@ -223,7 +251,7 @@ fun dayLabel(date: LocalDate, today: LocalDate): String = when (date) {
 /**
  * A ledger row with Tally's formatting rules:
  * expense −₹ in ink, income +₹ in mint, transfer unsigned with "HDFC → Cash".
- * People show their avatar; everything else shows the category tile.
+ * People show their avatar, merchants with a catalog logo show it; everything else shows the category tile.
  */
 @Composable
 fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: Modifier = Modifier) {
@@ -268,9 +296,11 @@ fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: 
             when {
                 txn.type == TransactionType.TRANSFER -> IconTile(TallyIcons.Transfer, Tone.Neutral)
                 cp != null && cp.kind == CounterpartyKind.PERSON ->
-                    CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath)
+                    CounterpartyAvatar(cp)
+                // A merchant with a logo shows it; the category is still in the subtitle.
+                cp != null && MerchantLogos.of(cp.logoKey) != null -> CounterpartyAvatar(cp)
                 item.category != null -> IconTile(categoryIcon(item.category!!.icon), item.category!!.tone.toTone())
-                cp != null -> CounterpartyAvatar(cp.name, cp.kind, cp.tone, cp.photoPath)
+                cp != null -> CounterpartyAvatar(cp)
                 else -> IconTile(TallyIcons.Grid, Tone.Neutral)
             }
         },
