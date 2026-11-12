@@ -99,10 +99,20 @@ class DataLayerTest {
     @Test
     fun `seed is idempotent and creates defaults`() = runTest {
         SeedDefaults(db.settingsDao(), db.accountDao(), db.categoryDao(), db.counterpartyDao(), tx, clock)()
-        assertEquals(19, db.categoryDao().count())
+        assertEquals(SeedDefaults.DEFAULT_CATEGORIES.size, db.categoryDao().count())
         assertEquals(2, db.accountDao().count())
         assertEquals("INR", settings.current().baseCurrency.code.value)
         assertTrue(db.counterpartyDao().self()!!.isSelf)
+    }
+
+    @Test
+    fun `a default category added in an update reaches existing installs`() = runTest {
+        // An install from before Investments existed.
+        val old = db.categoryDao().byId("cat_investments")!!
+        db.categoryDao().upsert(old.copy(id = "cat_tmp"))
+        db.query(androidx.sqlite.db.SimpleSQLiteQuery("DELETE FROM category WHERE id = 'cat_investments'")).close()
+        SeedDefaults(db.settingsDao(), db.accountDao(), db.categoryDao(), db.counterpartyDao(), tx, clock)()
+        assertEquals("Investments", db.categoryDao().byId("cat_investments")!!.name)
     }
 
     @Test
