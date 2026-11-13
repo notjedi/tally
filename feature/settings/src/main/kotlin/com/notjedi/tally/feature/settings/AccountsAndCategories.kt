@@ -62,6 +62,7 @@ import com.notjedi.tally.core.model.money.Money
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CategoryIcons
 import com.notjedi.tally.core.ui.accountIcon
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toKey
 import com.notjedi.tally.core.ui.toTone
@@ -287,7 +288,7 @@ private fun CategoryRow(cat: Category, indent: Boolean, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconTile(categoryIcon(cat.icon), cat.tone.toTone(), size = if (indent) 34.dp else 40.dp, iconSize = 18.dp)
+        CategoryTile(cat.icon, cat.tone.toTone(), size = if (indent) 34.dp else 40.dp, iconSize = 18.dp)
         Text(cat.name, style = TallyTheme.typography.bodyStrong, color = if (cat.archived) c.contentTertiary else c.content, modifier = Modifier.weight(1f))
         if (cat.archived) Text("Archived", style = TallyTheme.typography.caption, color = c.contentTertiary)
     }

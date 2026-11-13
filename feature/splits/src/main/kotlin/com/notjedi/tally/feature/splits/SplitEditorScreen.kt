@@ -66,6 +66,7 @@ import com.notjedi.tally.core.model.split.SplitResolution
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
 import com.notjedi.tally.core.ui.LocalMoneyFormatter
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
 
@@ -111,7 +112,7 @@ fun SplitEditorScreen(state: SplitEditorUiState, onAction: (SplitAction) -> Unit
             TallyCard(contentPadding = PaddingValues(14.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     val cat = txn.category
-                    IconTile(categoryIcon(cat?.icon), cat?.tone?.toTone() ?: com.notjedi.tally.core.designsystem.theme.Tone.Neutral, size = 46.dp, shape = TallyShapes.Card)
+                    CategoryTile(cat?.icon, cat?.tone?.toTone() ?: com.notjedi.tally.core.designsystem.theme.Tone.Neutral, size = 46.dp, shape = TallyShapes.Card)
                     Column(Modifier.weight(1f)) {
                         Text(txn.title, style = t.bodyStrong, color = c.content)
                         Text(

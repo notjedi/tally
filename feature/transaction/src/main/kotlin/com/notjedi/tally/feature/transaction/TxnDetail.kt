@@ -64,6 +64,7 @@ import com.notjedi.tally.core.model.split.SplitDetail
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
 import com.notjedi.tally.core.ui.LocalMoneyFormatter
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -161,7 +162,7 @@ fun TxnDetailScreen(
                 txn.type == TransactionType.TRANSFER -> IconTile(TallyIcons.Transfer, Tone.Neutral, size = 64.dp, iconSize = 28.dp)
                 cp != null && (cp.kind == CounterpartyKind.PERSON || com.notjedi.tally.core.ui.MerchantLogos.of(cp.logoKey) != null) ->
                     CounterpartyAvatar(cp, size = 64.dp)
-                item.category != null -> IconTile(categoryIcon(item.category!!.icon), item.category!!.tone.toTone(), size = 64.dp, iconSize = 28.dp)
+                item.category != null -> CategoryTile(item.category!!.icon, item.category!!.tone.toTone(), size = 64.dp, iconSize = 28.dp)
                 cp != null -> CounterpartyAvatar(cp, size = 64.dp)
             }
             Text(item.title, style = t.bodyStrong.copy(fontSize = t.titleSmall.fontSize), color = c.contentSecondary)
@@ -321,7 +322,7 @@ private fun PaidSection(paid: List<com.notjedi.tally.core.model.split.PaidShare>
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconTile(categoryIcon(p.icon), p.tone.toTone(), size = 32.dp, iconSize = 15.dp)
+                CategoryTile(p.icon, p.tone.toTone(), size = 32.dp, iconSize = 15.dp)
                 Column(Modifier.weight(1f)) {
                     Text(p.title, style = t.bodyStrong, color = c.content, maxLines = 1)
                     Text(p.date.format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)), style = t.caption, color = c.contentTertiary)
