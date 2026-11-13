@@ -21,6 +21,14 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimeInput
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -221,7 +229,13 @@ internal fun DatePickerSheet(
     fun picked(): LocalDate = dateState.selectedDateMillis?.let { Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate() } ?: date
     fun timeNow() = LocalTime.of(timeState.hour, timeState.minute)
 
-    TallyBottomSheet(onDismiss, title = "When") {
+    // The time field (and the keyboard) only appear when you tap the time.
+    var editingTime by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val t = TallyTheme.typography
+    TallyBottomSheet(
+        onDismiss, title = "When", scrollable = true,
+        footer = { TallyButton("Done", onClick = { onPick(picked(), timeNow()) }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) },
+    ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TallyFilterChip("Today", date == today, { onPick(today, timeNow()) })
             TallyFilterChip("Yesterday", date == today.minusDays(1), { onPick(today.minusDays(1), timeNow()) })
@@ -239,10 +253,24 @@ internal fun DatePickerSheet(
                 todayContentColor = c.content,
             ),
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TimeInput(timeState)
+        if (editingTime) {
+            val bring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+            // Once the keyboard is up, scroll the field into view above it.
+            LaunchedEffect(Unit) { kotlinx.coroutines.delay(350); bring.bringIntoView() }
+            Box(Modifier.fillMaxWidth().bringIntoViewRequester(bring), contentAlignment = Alignment.Center) { TimeInput(timeState) }
+        } else {
+            Row(
+                Modifier.fillMaxWidth().clip(TallyShapes.Control).background(c.surface).clickable { editingTime = true }.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(TallyIcons.Clock, null, Modifier.size(18.dp), tint = c.contentSecondary)
+                Text("Time", style = t.body, color = c.contentSecondary, modifier = Modifier.weight(1f))
+                Text(timeNow().format(timeFormat), style = t.label, color = c.content)
+                Icon(TallyIcons.Edit, null, Modifier.size(16.dp), tint = c.contentTertiary)
+            }
         }
-        TallyButton("Done", onClick = { onPick(picked(), timeNow()) }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth())
     }
 }
 
+private val timeFormat = java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH)

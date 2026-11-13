@@ -294,39 +294,89 @@ internal fun GroupEditSheet(group: Group, everyone: List<Counterparty>, onSave: 
     var name by remember { mutableStateOf(group.name) }
     var icon by remember { mutableStateOf(group.icon) }
     var toneValue by remember { mutableStateOf(group.tone.toTone()) }
-    var members by remember { mutableStateOf(group.members.toSet()) }
+    var members by remember { mutableStateOf(group.members) }
     var method by remember { mutableStateOf(group.defaultMethod) }
+    var styling by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    var nameError by remember { mutableStateOf(false) }
     val methods = listOf(SplitMethod.EQUAL, SplitMethod.EXACT, SplitMethod.PERCENT, SplitMethod.SHARES)
-    TallyBottomSheet(onDismiss, title = if (group.name.isEmpty()) "New group" else "Edit group", scrollable = true) {
-        TallyTextField(name, { name = it }, "Name", placeholder = "Goa · Dec trip")
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            groupIcons.forEach { key ->
-                Box(Modifier.clip(TallyShapes.Tile).clickable { icon = key }.padding(2.dp)) {
-                    IconTile(CategoryIcons.toMap()[key] ?: TallyIcons.Grid, toneValue, size = 40.dp, iconSize = 18.dp)
-                    if (key == icon) Icon(TallyIcons.Check, null, Modifier.align(Alignment.BottomEnd).size(14.dp).background(c.accent, CircleShape), tint = c.onAccent)
+    val byId = everyone.associateBy { it.id }
+
+    TallyBottomSheet(
+        onDismiss,
+        title = if (group.name.isEmpty()) "New group" else "Edit group",
+        scrollable = true,
+        // Always visible, however many people are listed or the keyboard is up.
+        footer = {
+            TallyButton(
+                if (group.name.isEmpty()) "Create group" else "Save group",
+                {
+                    if (name.isBlank()) nameError = true
+                    else onSave(group.copy(name = name.trim(), icon = icon, tone = toneValue.toKey(), members = members, defaultMethod = method))
+                },
+                icon = TallyIcons.Check,
+                modifier = Modifier.fillMaxWidth(),
+                trailing = members.size.takeIf { it > 0 }?.let { "$it ${if (it == 1) "person" else "people"}" },
+            )
+        },
+    ) {
+        // Name, with the group's tile beside it. Tap the tile to change its icon and colour.
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.clip(TallyShapes.Tile).clickable { styling = !styling }) {
+                IconTile(CategoryIcons.toMap()[icon] ?: TallyIcons.Grid, toneValue, size = 56.dp, iconSize = 24.dp)
+                Icon(
+                    TallyIcons.Edit, "Change icon and colour",
+                    Modifier.align(Alignment.BottomEnd).size(18.dp).background(c.inverseSurface, CircleShape).padding(3.dp),
+                    tint = c.onInverseSurface,
+                )
+            }
+            TallyTextField(
+                name, { name = it; nameError = false }, "Name", placeholder = "Goa · Dec trip",
+                modifier = Modifier.weight(1f), isError = nameError,
+            )
+        }
+        androidx.compose.animation.AnimatedVisibility(
+            styling,
+            enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+            exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(com.notjedi.tally.core.designsystem.motion.TallyMotion.FADE_OUT)),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    groupIcons.forEach { key ->
+                        Box(Modifier.clip(TallyShapes.Tile).clickable { icon = key }.padding(2.dp)) {
+                            IconTile(CategoryIcons.toMap()[key] ?: TallyIcons.Grid, toneValue, size = 40.dp, iconSize = 18.dp)
+                            if (key == icon) Icon(TallyIcons.Check, null, Modifier.align(Alignment.BottomEnd).size(14.dp).background(c.accent, CircleShape), tint = c.onAccent)
+                        }
+                    }
+                }
+                TonePicker(toneValue, { toneValue = it })
+            }
+        }
+
+        Text("SPLIT EXPENSES", style = t.overline, color = c.contentTertiary)
+        SegmentedControl(listOf("Equal", "Exact", "%", "Shares"), methods.indexOf(method), { method = methods[it] }, Modifier.fillMaxWidth())
+
+        Text(if (members.isEmpty()) "MEMBERS" else "MEMBERS · ${members.size}", style = t.overline, color = c.contentTertiary)
+        if (members.isNotEmpty()) {
+            // Who's in: tap to remove.
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                members.mapNotNull { byId[it] }.forEach { p ->
+                    TallyFilterChip(p.name, true, { members = members - p.id }, icon = TallyIcons.Close)
                 }
             }
         }
-        TonePicker(toneValue, { toneValue = it })
-        Text("MEMBERS · ${members.size}", style = t.overline, color = c.contentTertiary)
-        var query by remember { mutableStateOf("") }
-        com.notjedi.tally.core.designsystem.component.TallySearchField(query, { query = it }, "Search people")
-        // Selected members first, then up to 30 matches: contacts can run into the hundreds.
-        val shown = everyone.filter { it.id in members } +
-            everyone.filter { it.id !in members && (query.isBlank() || it.name.contains(query.trim(), ignoreCase = true)) }.take(30)
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            shown.forEach { p ->
-                TallyFilterChip(p.name, p.id in members, { members = if (p.id in members) members - p.id else members + p.id })
-            }
+        com.notjedi.tally.core.designsystem.component.TallySearchField(query, { query = it }, "Add people")
+        // Up to 12 people to add: matches for what you typed, else people you've split with first.
+        val pool = everyone.filter { it.id !in members && !it.isSelf }
+        val shown = (if (query.isBlank()) pool else pool.filter { it.name.contains(query.trim(), ignoreCase = true) }).take(12)
+        if (shown.isEmpty() && query.isNotBlank()) {
+            Text("No one called “${query.trim()}”.", style = t.bodySmall, color = c.contentSecondary)
         }
-        Text("DEFAULT SPLIT", style = t.overline, color = c.contentTertiary)
-        SegmentedControl(listOf("Equal", "Exact", "%", "Shares"), methods.indexOf(method), { method = methods[it] }, Modifier.fillMaxWidth())
-        TallyButton(
-            "Save group",
-            { if (name.isNotBlank()) onSave(group.copy(name = name.trim(), icon = icon, tone = toneValue.toKey(), members = members.toList(), defaultMethod = method)) },
-            icon = TallyIcons.Check,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            shown.forEach { p -> TallyFilterChip(p.name, false, { members = members + p.id; query = "" }, icon = TallyIcons.Plus) }
+        }
     }
 }
 
