@@ -69,6 +69,7 @@ import com.notjedi.tally.core.model.split.ShareLine
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
 import com.notjedi.tally.core.ui.LocalMoneyFormatter
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -332,7 +333,7 @@ private fun ShareSection(label: String?, lines: List<ShareLine>, fmt: MoneyForma
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IconTile(categoryIcon(s.icon), s.tone.toTone(), size = 36.dp, iconSize = 16.dp)
+                    CategoryTile(s.icon, s.tone.toTone(), size = 36.dp, iconSize = 16.dp)
                     Column(Modifier.weight(1f)) {
                         Text(s.title, style = t.bodyStrong, color = c.content, maxLines = 1)
                         Text(listOfNotNull(s.note?.takeIf { it.isNotBlank() && it != s.title }, s.groupName, s.date.format(dayMonth)).joinToString(" · "), style = t.caption, color = c.contentTertiary)

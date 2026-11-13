@@ -76,6 +76,7 @@ import com.notjedi.tally.core.model.split.tickAmount
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
 import com.notjedi.tally.core.ui.LocalMoneyFormatter
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -381,7 +382,7 @@ private fun ShareRow(s: ShareLine, picked: Long?, exact: Boolean, onToggle: () -
                 .then(if (on) Modifier else Modifier.border(1.5.dp, c.border, RoundedCornerShape(7.dp))),
             contentAlignment = Alignment.Center,
         ) { if (on) Icon(TallyIcons.Check, null, Modifier.size(14.dp), tint = c.accentOnInverse) }
-        IconTile(categoryIcon(s.icon), s.tone.toTone(), size = 36.dp, iconSize = 16.dp)
+        CategoryTile(s.icon, s.tone.toTone(), size = 36.dp, iconSize = 16.dp)
         Column(Modifier.weight(1f)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(s.title, style = t.bodyStrong, color = c.content, maxLines = 1)

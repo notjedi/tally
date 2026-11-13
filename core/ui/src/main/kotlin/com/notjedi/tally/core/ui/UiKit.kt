@@ -106,7 +106,33 @@ val CategoryIcons: List<Pair<String, ImageVector>> = with(TallyIcons) {
 
 private val categoryIconMap = CategoryIcons.toMap()
 
-fun categoryIcon(key: String?): ImageVector = categoryIconMap[key] ?: TallyIcons.Grid
+/** An icon key: one of the original keys ("food"), a Lucide glyph ("coffee"), or "emoji:☕" (drawn as text, see [CategoryTile]). */
+fun categoryIcon(key: String?): ImageVector =
+    categoryIconMap[key] ?: com.notjedi.tally.core.designsystem.icon.CategoryGlyphs.of(key) ?: TallyIcons.Grid
+
+const val EMOJI_PREFIX = "emoji:"
+
+fun emojiOf(key: String?): String? = key?.takeIf { it.startsWith(EMOJI_PREFIX) }?.removePrefix(EMOJI_PREFIX)?.takeIf { it.isNotBlank() }
+
+/** A category's (or group's) tile: its icon on its tone, or its emoji. */
+@Composable
+fun CategoryTile(
+    key: String?,
+    tone: com.notjedi.tally.core.designsystem.theme.Tone,
+    modifier: Modifier = Modifier,
+    size: Dp = 44.dp,
+    iconSize: Dp = 20.dp,
+    shape: androidx.compose.ui.graphics.Shape = com.notjedi.tally.core.designsystem.theme.TallyShapes.Tile,
+) {
+    val emoji = emojiOf(key)
+    if (emoji == null) {
+        CategoryTile(key, tone, modifier, size, iconSize, shape)
+    } else {
+        Box(modifier.size(size).clip(shape).background(TallyTheme.colors.tone(tone).container), contentAlignment = Alignment.Center) {
+            Text(emoji, fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { (iconSize * 1.15f).toSp() })
+        }
+    }
+}
 
 fun accountIcon(type: AccountType): ImageVector = when (type) {
     AccountType.BANK -> TallyIcons.Bank
@@ -300,7 +326,7 @@ fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: 
                     CounterpartyAvatar(cp)
                 // A merchant with a logo shows it; the category is still in the subtitle.
                 cp != null && MerchantLogos.of(cp.logoKey) != null -> CounterpartyAvatar(cp)
-                item.category != null -> IconTile(categoryIcon(item.category!!.icon), item.category!!.tone.toTone())
+                item.category != null -> CategoryTile(item.category!!.icon, item.category!!.tone.toTone())
                 cp != null -> CounterpartyAvatar(cp)
                 else -> IconTile(TallyIcons.Grid, Tone.Neutral)
             }

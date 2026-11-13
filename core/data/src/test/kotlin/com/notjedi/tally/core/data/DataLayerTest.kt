@@ -99,7 +99,7 @@ class DataLayerTest {
     @Test
     fun `seed is idempotent and creates defaults`() = runTest {
         SeedDefaults(db.settingsDao(), db.accountDao(), db.categoryDao(), db.counterpartyDao(), tx, clock)()
-        assertEquals(SeedDefaults.DEFAULT_CATEGORIES.size, db.categoryDao().count())
+        assertEquals(SeedDefaults.ALL_DEFAULTS.size, db.categoryDao().count())
         assertEquals(2, db.accountDao().count())
         assertEquals("INR", settings.current().baseCurrency.code.value)
         assertTrue(db.counterpartyDao().self()!!.isSelf)
