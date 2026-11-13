@@ -21,6 +21,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimeInput
+import com.notjedi.tally.core.designsystem.component.TallyIconButton
+import com.notjedi.tally.core.designsystem.component.TallyTextField
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.runtime.setValue
@@ -74,42 +79,90 @@ internal fun CategoryPickerSheet(
     selected: CategoryId?,
     onPick: (CategoryId) -> Unit,
     onDismiss: () -> Unit,
+    onCreateSub: (parent: CategoryId, name: String) -> Unit = { _, _ -> },
 ) {
     val c = TallyTheme.colors
-    // Parents first, each followed by its children.
-    val ordered = categories.filter { it.parentId == null }.flatMap { p -> listOf(p) + categories.filter { it.parentId == p.id } }
-    TallyBottomSheet(onDismiss, title = "Category") {
-        FlowRow(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            maxItemsInEachRow = 4,
-        ) {
-            ordered.forEach { cat ->
+    val t = TallyTheme.typography
+    val mains = categories.filter { it.parentId == null }
+    val subsOf = categories.filter { it.parentId != null }.groupBy { it.parentId!! }
+    val selectedCat = categories.firstOrNull { it.id == selected }
+    // The main category whose subs are showing: the one you picked, or the parent of the sub you picked.
+    var open by remember { mutableStateOf(selectedCat?.parentId ?: selectedCat?.id?.takeIf { subsOf.containsKey(it) }) }
+    var adding by remember { mutableStateOf(false) }
+    var newName by remember { mutableStateOf("") }
+
+    TallyBottomSheet(onDismiss, title = "Category", scrollable = true) {
+        mains.chunked(4).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { cat ->
+                    val subs = subsOf[cat.id].orEmpty()
+                    val isOn = cat.id == selected || cat.id == selectedCat?.parentId || cat.id == open
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .clip(TallyShapes.Tile)
+                            .then(if (isOn) Modifier.border(2.dp, c.content, TallyShapes.Tile) else Modifier)
+                            .clickable {
+                                // No subs: pick it. Subs: show them under this row.
+                                if (subs.isEmpty()) onPick(cat.id) else { open = if (open == cat.id) null else cat.id; adding = false }
+                            }
+                            .padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Box {
+                            CategoryTile(cat.icon, cat.tone.toTone())
+                            if (subs.isNotEmpty()) {
+                                Text(
+                                    subs.size.toString(), style = t.micro, color = c.onInverseSurface,
+                                    modifier = Modifier.align(Alignment.TopEnd).offset(x = 5.dp, y = (-5).dp)
+                                        .background(c.inverseSurface, CircleShape).padding(horizontal = 5.dp, vertical = 1.dp),
+                                )
+                            }
+                        }
+                        Text(cat.name, style = t.caption, color = c.content, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+            // The open main category's subs slide in right under its row.
+            val openCat = row.firstOrNull { it.id == open }
+            androidx.compose.animation.AnimatedVisibility(
+                openCat != null,
+                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                    androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                    androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(com.notjedi.tally.core.designsystem.motion.TallyMotion.FADE_OUT)),
+            ) {
+                var shown by remember { mutableStateOf(openCat) }
+                if (openCat != null) shown = openCat
+                val main = shown ?: return@AnimatedVisibility
                 Column(
-                    Modifier
-                        .weight(1f)
-                        .clip(TallyShapes.Tile)
-                        .then(if (cat.id == selected) Modifier.border(2.dp, c.content, TallyShapes.Tile) else Modifier)
-                        .clickable { onPick(cat.id) }
-                        .padding(vertical = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    Modifier.fillMaxWidth().clip(TallyShapes.Control).background(c.surface).padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    CategoryTile(cat.icon, cat.tone.toTone())
-                    Text(
-                        if (cat.parentId != null) "· ${cat.name}" else cat.name,
-                        style = TallyTheme.typography.caption,
-                        color = c.content,
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TallyFilterChip("All ${main.name}", selected == main.id, { onPick(main.id) })
+                        subsOf[main.id].orEmpty().forEach { sub ->
+                            TallyFilterChip(sub.name, selected == sub.id, { onPick(sub.id) })
+                        }
+                        if (!adding) TallyFilterChip("Add", false, { adding = true; newName = "" }, icon = TallyIcons.Plus)
+                    }
+                    if (adding) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TallyTextField(newName, { newName = it }, "New in ${main.name}", placeholder = "Coffee", modifier = Modifier.weight(1f))
+                            TallyIconButton(TallyIcons.Check, "Add", { if (newName.isNotBlank()) onCreateSub(main.id, newName.trim()) })
+                        }
+                    }
                 }
             }
         }
     }
 }
+
+/** "Food › Coffee" for a sub-category, "Food" for a main one. */
+internal fun categoryLabel(cat: Category?, all: List<Category>): String? =
+    cat?.let { k -> k.parentId?.let { pid -> all.firstOrNull { it.id == pid }?.name }?.let { "$it › ${k.name}" } ?: k.name }
 
 @Composable
 internal fun AccountPickerSheet(

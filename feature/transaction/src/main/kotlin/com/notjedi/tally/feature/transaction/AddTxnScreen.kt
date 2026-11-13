@@ -180,7 +180,7 @@ fun AddTxnScreen(
                 }
                 ChoiceChip(state.toAccount?.account?.name ?: "To", state.toAccount?.let { accountIcon(it.account.type) } ?: TallyIcons.Bank, state.toAccount != null) { sheet = Sheet.ToAccount }
             } else {
-                ChoiceChip(state.category?.name ?: "Category", state.category?.let { categoryIcon(it.icon) } ?: TallyIcons.Tag, state.category != null) { sheet = Sheet.Category }
+                ChoiceChip(categoryLabel(state.category, state.categories) ?: "Category", state.category?.let { categoryIcon(it.icon) } ?: TallyIcons.Tag, state.category != null) { sheet = Sheet.Category }
                 ChoiceChip(state.account?.account?.name ?: "Account", state.account?.let { accountIcon(it.account.type) } ?: TallyIcons.Bank, state.account != null) { sheet = Sheet.Account }
             }
             ChoiceChip(dateLabel(state.date), TallyIcons.Calendar, true) { sheet = Sheet.Date }
@@ -255,7 +255,10 @@ fun AddTxnScreen(
     }
 
     when (sheet) {
-        Sheet.Category -> CategoryPickerSheet(state.categories, state.category?.id, { onAction(AddTxnAction.PickCategory(it)); sheet = null }, { sheet = null })
+        Sheet.Category -> CategoryPickerSheet(
+            state.categories, state.category?.id, { onAction(AddTxnAction.PickCategory(it)); sheet = null }, { sheet = null },
+            onCreateSub = { parent, name -> onAction(AddTxnAction.CreateSubCategory(parent, name)); sheet = null },
+        )
         Sheet.Account -> AccountPickerSheet("From account".takeIf { state.type == TransactionType.TRANSFER } ?: "Account", state.accounts, state.account?.account?.id, { onAction(AddTxnAction.PickAccount(it)); sheet = null }, { sheet = null })
         Sheet.ToAccount -> AccountPickerSheet("To account", state.accounts, state.toAccount?.account?.id, { onAction(AddTxnAction.PickToAccount(it)); sheet = null }, { sheet = null })
         Sheet.Counterparty -> CounterpartyPickerSheet(

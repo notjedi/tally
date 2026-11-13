@@ -99,6 +99,27 @@ interface CategoryDao {
 
     @Query("UPDATE category SET archived_at = :at, updated_at = :now WHERE id = :id")
     suspend fun setArchived(id: String, at: Long?, now: Long)
+
+    @Query("UPDATE category SET sort_order = :order, updated_at = :now WHERE id = :id")
+    suspend fun setSortOrder(id: String, order: Int, now: Long)
+
+    @Query("SELECT COUNT(*) FROM category WHERE parent_id = :id")
+    suspend fun childCount(id: String): Int
+
+    @Query("SELECT COUNT(*) FROM txn WHERE category_id = :id")
+    suspend fun txnCount(id: String): Int
+
+    @Query("UPDATE txn SET category_id = :to, updated_at = :now WHERE category_id = :from")
+    suspend fun moveTransactions(from: String, to: String, now: Long)
+
+    @Query("UPDATE counterparty SET default_category_id = :to, updated_at = :now WHERE default_category_id = :from")
+    suspend fun moveMerchantDefaults(from: String, to: String, now: Long)
+
+    @Query("UPDATE category SET parent_id = :to, updated_at = :now WHERE parent_id = :from")
+    suspend fun moveChildren(from: String, to: String, now: Long)
+
+    @Query("DELETE FROM category WHERE id = :id")
+    suspend fun delete(id: String)
 }
 
 @Dao

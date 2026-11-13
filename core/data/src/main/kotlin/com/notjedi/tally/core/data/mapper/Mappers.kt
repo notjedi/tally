@@ -210,7 +210,7 @@ private fun TxnRow.itemIn(cur: CurrencyUnit) = TransactionItem(
     accountName = accountName,
     otherAccountId = otherAccountId?.let(::AccountId),
     otherAccountName = otherAccountName,
-    category = txn.categoryId?.let { id -> CategorySummary(CategoryId(id), categoryName.orEmpty(), categoryIcon.orEmpty(), tone(categoryTone)) },
+    category = txn.categoryId?.let { id -> CategorySummary(CategoryId(id), categoryName.orEmpty(), categoryIcon.orEmpty(), tone(categoryTone), categoryParentName) },
     counterparty = txn.counterpartyId?.let { id ->
         CounterpartySummary(
             id = CounterpartyId(id),

@@ -175,7 +175,7 @@ fun TxnDetailScreen(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                item.category?.let { MetaPill(it.name, icon = TallyIcons.Tag) }
+                item.category?.let { MetaPill(it.label, icon = TallyIcons.Tag) }
                 item.accountName?.let { MetaPill(it, icon = TallyIcons.Bank) }
                 if (txn.excludeFromReports) MetaPill("Excluded", icon = TallyIcons.EyeOff)
             }

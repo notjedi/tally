@@ -90,6 +90,8 @@ sealed interface AddTxnAction {
     data class PickCategory(val id: CategoryId) : AddTxnAction
     data class PickCounterparty(val counterparty: Counterparty?) : AddTxnAction
     data class CreateCounterparty(val name: String, val kind: CounterpartyKind) : AddTxnAction
+    /** Make a new sub-category under [parent] and pick it. */
+    data class CreateSubCategory(val parent: CategoryId, val name: String) : AddTxnAction
     data class PickCatalogMerchant(val merchant: com.notjedi.tally.core.model.counterparty.CatalogMerchant) : AddTxnAction
     data class CounterpartyQuery(val query: String) : AddTxnAction
     data class ImportContact(val uri: String) : AddTxnAction
@@ -131,11 +133,12 @@ class AddTxnViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val transactions: TransactionRepository,
     private val accounts: AccountRepository,
-    categories: CategoryRepository,
+    private val categories: CategoryRepository,
     private val counterparties: CounterpartyRepository,
     private val settings: SettingsRepository,
     private val importContact: com.notjedi.tally.core.data.contacts.ImportContact,
     private val attribution: com.notjedi.tally.core.data.split.AttributionRepository,
+    private val prompts: com.notjedi.tally.core.data.repository.UndoCenter,
     private val catalog: com.notjedi.tally.core.data.merchant.MerchantCatalogRepository,
     private val clock: Clock,
 ) : ViewModel() {
@@ -253,6 +256,15 @@ class AddTxnViewModel @Inject constructor(
                 onAction(AddTxnAction.PickCounterparty(counterparties.get(id)))
                 query.value = ""
             }
+            is AddTxnAction.CreateSubCategory -> viewModelScope.launch {
+                val parent = categories.get(action.parent) ?: return@launch
+                val id = categories.save(
+                    com.notjedi.tally.core.model.ledger.Category(
+                        CategoryId.new(), action.name, parent.kind, parent.icon, parent.tone, parentId = parent.id, sortOrder = Int.MAX_VALUE / 2,
+                    ),
+                )
+                onAction(AddTxnAction.PickCategory(id))
+            }
             is AddTxnAction.PickCatalogMerchant -> viewModelScope.launch {
                 val id = catalog.adopt(action.merchant)
                 onAction(AddTxnAction.PickCounterparty(counterparties.get(id)))
@@ -296,9 +308,21 @@ class AddTxnViewModel @Inject constructor(
                     // Only for new money: an edit keeps whatever you attributed before.
                     val ask = f.editing == null && !f.split && attribution.shouldAsk(r.id)
                     form.update { it.copy(saving = false, savedId = r.id, attributeAfterSave = ask) }
+                    offerMerchantDefault(f)
                 }
                 is SaveResult.Invalid -> form.update { it.copy(saving = false, errors = r.errors, rejects = it.rejects + 1) }
             }
+        }
+    }
+
+    /** You picked a category for a merchant yourself: offer to make it that merchant's default. */
+    private fun offerMerchantDefault(f: Form) {
+        val cp = f.counterparty ?: return
+        val cat = f.categoryId ?: return
+        if (!shouldOfferDefault(cp, cat, f.categoryFromPayee, f.type)) return
+        val label = categoryLabel(state.value.categories.firstOrNull { it.id == cat }, state.value.categories) ?: return
+        prompts.prompt("Always use $label for ${cp.name}?", "Yes") {
+            counterparties.get(cp.id)?.let { counterparties.update(it.copy(defaultCategoryId = cat)) }
         }
     }
 }
@@ -331,3 +355,7 @@ internal fun categoryAfterPayee(
     val fill = payeeDefault?.takeIf { type == TransactionType.EXPENSE }
     return if (fill != null) fill to true else (if (currentFromPayee) null else current) to false
 }
+
+/** Only for expenses with a merchant, when you chose the category and it isn't already the merchant's default. */
+internal fun shouldOfferDefault(cp: Counterparty, picked: CategoryId, fromPayee: Boolean, type: TransactionType): Boolean =
+    cp.kind == CounterpartyKind.MERCHANT && type == TransactionType.EXPENSE && !fromPayee && picked != cp.defaultCategoryId
