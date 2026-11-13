@@ -119,7 +119,10 @@ data class SplitSummary(
     val open: Money,
 )
 
-data class CategorySummary(val id: CategoryId, val name: String, val icon: String, val tone: ToneKey)
+data class CategorySummary(val id: CategoryId, val name: String, val icon: String, val tone: ToneKey, val parentName: String? = null) {
+    /** "Food › Coffee" for a sub-category, "Food" for a main one. */
+    val label: String get() = parentName?.let { "$it › $name" } ?: name
+}
 
 data class CounterpartySummary(
     val id: CounterpartyId,

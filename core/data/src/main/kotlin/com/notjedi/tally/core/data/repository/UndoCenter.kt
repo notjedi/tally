@@ -19,4 +19,14 @@ class UndoCenter @Inject constructor() {
     fun deleted(message: String, deleted: DeletedTransaction) {
         _events.tryEmit(Event(message, deleted))
     }
+
+    /** A one-tap suggestion in the same snackbar ("Always use Coffee for Starbucks?" · Yes). */
+    class Prompt(val message: String, val action: String, val run: suspend () -> Unit)
+
+    private val _prompts = MutableSharedFlow<Prompt>(extraBufferCapacity = 4)
+    val prompts: SharedFlow<Prompt> = _prompts
+
+    fun prompt(message: String, action: String, run: suspend () -> Unit) {
+        _prompts.tryEmit(Prompt(message, action, run))
+    }
 }

@@ -198,6 +198,7 @@ data class TxnRow(
     @ColumnInfo(name = "category_name") val categoryName: String?,
     @ColumnInfo(name = "category_icon") val categoryIcon: String?,
     @ColumnInfo(name = "category_tone") val categoryTone: String?,
+    @ColumnInfo(name = "category_parent_name") val categoryParentName: String? = null,
     @ColumnInfo(name = "account_name") val accountName: String?,
     @ColumnInfo(name = "account_currency") val accountCurrency: String?,
     @ColumnInfo(name = "cp_name") val counterpartyName: String?,

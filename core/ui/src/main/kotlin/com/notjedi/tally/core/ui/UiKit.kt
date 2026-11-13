@@ -299,7 +299,7 @@ fun TransactionItemRow(item: TransactionItem, onClick: (() -> Unit)?, modifier: 
         TransactionType.SETTLEMENT -> listOfNotNull(if (settlementIn) "Paid you back" else "You paid back", item.accountName).joinToString(" · ")
         else -> listOfNotNull(
             // When the title already is the category, don't repeat it.
-            item.category?.name?.takeIf { cp != null },
+            item.category?.label?.takeIf { cp != null },
             item.accountName ?: "Paid by a friend",
         ).joinToString(" · ")
     }
