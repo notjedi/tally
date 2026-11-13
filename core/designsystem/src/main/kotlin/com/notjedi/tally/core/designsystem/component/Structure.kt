@@ -39,6 +39,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.notjedi.tally.core.designsystem.motion.TallyMotion
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -100,32 +105,46 @@ fun TallyBottomSheet(
     LaunchedEffect(sheetState) {
         snapshotFlow { runCatching { sheetState.requireOffset() }.getOrNull() }.collect { movement.record(it) }
     }
-    // Picks inside the sheet close it with the slide-down first (see closeSheet), not by vanishing.
+    // Picks inside the sheet close it with a slide-down first (see rememberSheetClose), not by vanishing.
+    // Material's own hide is faster than the app's standard motion and its speed can't be set, so the
+    // sheet draws its own surface and slides it down at TallyMotion speed while the scrim fades.
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val closing = remember { androidx.compose.animation.core.Animatable(0f) }
     val closer = remember(sheetState) {
         SheetCloser { after ->
-            scope.launch { sheetState.hide() }.invokeOnCompletion { after() }
+            if (closing.isRunning || closing.value > 0f) return@SheetCloser
+            scope.launch { closing.animateTo(1f, TallyMotion.standard()) }.invokeOnCompletion { after() }
         }
     }
+    var sheetHeight by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = c.background,
+        containerColor = Color.Transparent,
         contentColor = c.content,
-        scrimColor = c.scrim,
+        tonalElevation = 0.dp,
+        scrimColor = c.scrim.copy(alpha = c.scrim.alpha * (1f - closing.value)),
         shape = TallyShapes.Sheet,
-        dragHandle = {
+        dragHandle = null,
+        // The surface is drawn below (so it can slide); let it reach under the navigation bar.
+        contentWindowInsets = { androidx.compose.foundation.layout.WindowInsets(0) },
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalSheetCloser provides closer) {
+        Column(
+            Modifier.fillMaxWidth()
+                .onSizeChanged { sheetHeight = it.height }
+                .graphicsLayer { translationY = sheetHeight * closing.value }
+                .clip(TallyShapes.Sheet).background(c.background)
+                .navigationBarsPadding().then(if (scrollable) Modifier.imePadding() else Modifier),
+        ) {
             Box(
                 Modifier
+                    .align(Alignment.CenterHorizontally)
                     .padding(top = 10.dp, bottom = 6.dp)
                     .size(width = 36.dp, height = 4.dp)
                     .clip(CircleShape)
                     .background(c.contentTertiary.copy(alpha = 0.5f)),
             )
-        },
-    ) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalSheetCloser provides closer) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().then(if (scrollable) Modifier.imePadding() else Modifier)) {
             Column(
                 Modifier.fillMaxWidth().weight(1f, fill = false)
                     .then(if (scrollable) Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier)
@@ -141,7 +160,7 @@ fun TallyBottomSheet(
                 }
             }
         }
-    }
+        }
     }
 }
 
