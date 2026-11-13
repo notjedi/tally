@@ -108,6 +108,8 @@ private data class Form(
     val accountId: AccountId? = null,
     val toAccountId: AccountId? = null,
     val categoryId: CategoryId? = null,
+    /** True when [categoryId] was filled in from the payee's default, not picked by you. */
+    val categoryFromPayee: Boolean = false,
     val counterparty: Counterparty? = null,
     val note: String = "",
     val date: LocalDate = LocalDate.MIN,
@@ -230,7 +232,7 @@ class AddTxnViewModel @Inject constructor(
         when (action) {
             is AddTxnAction.SetType -> form.update {
                 if (it.type == action.type) it
-                else it.copy(type = action.type, categoryId = null, counterparty = if (action.type == TransactionType.TRANSFER) null else it.counterparty, errors = emptyList())
+                else it.copy(type = action.type, categoryId = null, categoryFromPayee = false, counterparty = if (action.type == TransactionType.TRANSFER) null else it.counterparty, errors = emptyList())
             }
             is AddTxnAction.Key -> form.update {
                 val next = it.expression.input(action.key)
@@ -241,15 +243,14 @@ class AddTxnViewModel @Inject constructor(
             is AddTxnAction.PickAccount -> form.update { it.copy(accountId = action.id, errors = emptyList()) }
             is AddTxnAction.PickToAccount -> form.update { it.copy(toAccountId = action.id, errors = emptyList()) }
             AddTxnAction.SwapAccounts -> form.update { it.copy(accountId = it.toAccountId, toAccountId = it.accountId) }
-            is AddTxnAction.PickCategory -> form.update { it.copy(categoryId = action.id, errors = emptyList()) }
+            is AddTxnAction.PickCategory -> form.update { it.copy(categoryId = action.id, categoryFromPayee = false, errors = emptyList()) }
             is AddTxnAction.PickCounterparty -> form.update { f ->
-                // A merchant's default category fills in only if you haven't chosen one.
-                val cat = f.categoryId ?: action.counterparty?.defaultCategoryId?.takeIf { f.type == TransactionType.EXPENSE }
-                f.copy(counterparty = action.counterparty, categoryId = cat)
+                val (cat, fromPayee) = categoryAfterPayee(f.categoryId, f.categoryFromPayee, action.counterparty?.defaultCategoryId, f.type)
+                f.copy(counterparty = action.counterparty, categoryId = cat, categoryFromPayee = fromPayee)
             }
             is AddTxnAction.CreateCounterparty -> viewModelScope.launch {
                 val id = counterparties.create(action.name, action.kind)
-                form.update { it.copy(counterparty = counterparties.get(id)) }
+                onAction(AddTxnAction.PickCounterparty(counterparties.get(id)))
                 query.value = ""
             }
             is AddTxnAction.PickCatalogMerchant -> viewModelScope.launch {
@@ -312,4 +313,21 @@ fun DraftError.message(): String = when (this) {
     DraftError.CategoryMissing -> "Pick a category"
     DraftError.CategoryWrongKind -> "That category doesn't fit this type"
     DraftError.CounterpartyOnTransfer -> "Transfers don't have a payee"
+}
+
+/**
+ * The category after you pick a payee. A merchant's default fills in when you haven't chosen a
+ * category yourself, and replaces one the previous payee filled in (Swiggy → Food, then Zepto →
+ * Groceries). A category you picked is kept. Only expenses take payee defaults.
+ * Returns the category and whether it came from the payee.
+ */
+internal fun categoryAfterPayee(
+    current: CategoryId?,
+    currentFromPayee: Boolean,
+    payeeDefault: CategoryId?,
+    type: TransactionType,
+): Pair<CategoryId?, Boolean> {
+    if (current != null && !currentFromPayee) return current to false
+    val fill = payeeDefault?.takeIf { type == TransactionType.EXPENSE }
+    return if (fill != null) fill to true else (if (currentFromPayee) null else current) to false
 }
