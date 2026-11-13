@@ -126,7 +126,7 @@ fun CategoryTile(
 ) {
     val emoji = emojiOf(key)
     if (emoji == null) {
-        CategoryTile(key, tone, modifier, size, iconSize, shape)
+        IconTile(categoryIcon(key), tone, modifier, size, iconSize, shape)
     } else {
         Box(modifier.size(size).clip(shape).background(TallyTheme.colors.tone(tone).container), contentAlignment = Alignment.Center) {
             Text(emoji, fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { (iconSize * 1.15f).toSp() })
