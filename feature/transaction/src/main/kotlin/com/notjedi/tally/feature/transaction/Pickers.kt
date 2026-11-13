@@ -80,6 +80,8 @@ internal fun CategoryPickerSheet(
     onPick: (CategoryId) -> Unit,
     onDismiss: () -> Unit,
     onCreateSub: (parent: CategoryId, name: String) -> Unit = { _, _ -> },
+    /** Picks without closing: a main category with sub-categories, so you can still add one. */
+    onSelect: (CategoryId) -> Unit = onPick,
 ) {
     val c = TallyTheme.colors
     val t = TallyTheme.typography
@@ -91,7 +93,11 @@ internal fun CategoryPickerSheet(
     var adding by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
 
-    TallyBottomSheet(onDismiss, title = "Category", scrollable = true) {
+    TallyBottomSheet(
+        onDismiss, title = "Category", scrollable = true,
+        // A main category with sub-categories stays open for an optional sub; Done closes it.
+        footer = if (open != null) { { TallyButton("Done", { onDismiss() }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) } } else null,
+    ) {
         mains.chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { cat ->
@@ -103,8 +109,8 @@ internal fun CategoryPickerSheet(
                             .clip(TallyShapes.Tile)
                             .then(if (isOn) Modifier.border(2.dp, c.content, TallyShapes.Tile) else Modifier)
                             .clickable {
-                                // No subs: pick it. Subs: show them under this row.
-                                if (subs.isEmpty()) onPick(cat.id) else { open = if (open == cat.id) null else cat.id; adding = false }
+                                // Tapping picks it. With sub-categories it stays open so you can add one (optional).
+                                if (subs.isEmpty()) onPick(cat.id) else { onSelect(cat.id); open = cat.id; adding = false }
                             }
                             .padding(vertical = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -142,9 +148,9 @@ internal fun CategoryPickerSheet(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TallyFilterChip("All ${main.name}", selected == main.id, { onPick(main.id) })
+                        // Tap a sub to pick it; tap it again to go back to just the main category.
                         subsOf[main.id].orEmpty().forEach { sub ->
-                            TallyFilterChip(sub.name, selected == sub.id, { onPick(sub.id) })
+                            TallyFilterChip(sub.name, selected == sub.id, { if (selected == sub.id) onSelect(main.id) else onPick(sub.id) })
                         }
                         if (!adding) TallyFilterChip("Add", false, { adding = true; newName = "" }, icon = TallyIcons.Plus)
                     }
