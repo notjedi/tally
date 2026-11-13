@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.notjedi.tally.core.designsystem.component.IconTile
 import com.notjedi.tally.core.designsystem.component.TallyBottomSheet
 import com.notjedi.tally.core.designsystem.component.TallyButton
+import com.notjedi.tally.core.designsystem.component.rememberSheetClose
 import com.notjedi.tally.core.designsystem.component.TallyButtonStyle
 import com.notjedi.tally.core.designsystem.component.TallyDivider
 import com.notjedi.tally.core.designsystem.component.TallyFilterChip
@@ -96,8 +97,9 @@ internal fun CategoryPickerSheet(
     TallyBottomSheet(
         onDismiss, title = "Category", scrollable = true,
         // A main category with sub-categories stays open for an optional sub; Done closes it.
-        footer = if (open != null) { { TallyButton("Done", { onDismiss() }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) } } else null,
+        footer = if (open != null) { { val closeSheet = rememberSheetClose(); TallyButton("Done", { closeSheet { onDismiss() } }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) } } else null,
     ) {
+        val closeSheet = rememberSheetClose()
         mains.chunked(4).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { cat ->
@@ -110,7 +112,7 @@ internal fun CategoryPickerSheet(
                             .then(if (isOn) Modifier.border(2.dp, c.content, TallyShapes.Tile) else Modifier)
                             .clickable {
                                 // Tapping picks it. With sub-categories it stays open so you can add one (optional).
-                                if (subs.isEmpty()) onPick(cat.id) else { onSelect(cat.id); open = cat.id; adding = false }
+                                if (subs.isEmpty()) closeSheet { onPick(cat.id) } else { onSelect(cat.id); open = cat.id; adding = false }
                             }
                             .padding(vertical = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -150,7 +152,7 @@ internal fun CategoryPickerSheet(
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         // Tap a sub to pick it; tap it again to go back to just the main category.
                         subsOf[main.id].orEmpty().forEach { sub ->
-                            TallyFilterChip(sub.name, selected == sub.id, { if (selected == sub.id) onSelect(main.id) else onPick(sub.id) })
+                            TallyFilterChip(sub.name, selected == sub.id, { if (selected == sub.id) onSelect(main.id) else closeSheet { onPick(sub.id) } })
                         }
                         if (!adding) TallyFilterChip("Add", false, { adding = true; newName = "" }, icon = TallyIcons.Plus)
                     }
@@ -180,11 +182,12 @@ internal fun AccountPickerSheet(
 ) {
     val c = TallyTheme.colors
     TallyBottomSheet(onDismiss, title = title) {
+        val closeSheet = rememberSheetClose()
         Column {
             accounts.forEachIndexed { i, a ->
                 if (i > 0) TallyDivider()
                 Row(
-                    Modifier.fillMaxWidth().clickable { onPick(a.account.id) }.padding(vertical = 12.dp),
+                    Modifier.fillMaxWidth().clickable { closeSheet { onPick(a.account.id) } }.padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -218,6 +221,7 @@ internal fun CounterpartyPickerSheet(
     val c = TallyTheme.colors
     val t = TallyTheme.typography
     TallyBottomSheet(onDismiss, title = title) {
+        val closeSheet = rememberSheetClose()
         TallySearchField(query, onQuery, "Search people, shops or UPI ID")
         TallyFilterChip("Pick from contacts", selected = false, onClick = onPickContact, icon = TallyIcons.Users)
         val name = query.trim()
@@ -225,15 +229,15 @@ internal fun CounterpartyPickerSheet(
             catalog.none { it.name.equals(name, ignoreCase = true) }
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TallyFilterChip("Add “$name” as shop", selected = false, onClick = { onCreate(name, CounterpartyKind.MERCHANT) }, icon = TallyIcons.Store)
-                TallyFilterChip("as person", selected = false, onClick = { onCreate(name, CounterpartyKind.PERSON) }, icon = TallyIcons.Person)
+                TallyFilterChip("Add “$name” as shop", selected = false, onClick = { closeSheet { onCreate(name, CounterpartyKind.MERCHANT) } }, icon = TallyIcons.Store)
+                TallyFilterChip("as person", selected = false, onClick = { closeSheet { onCreate(name, CounterpartyKind.PERSON) } }, icon = TallyIcons.Person)
             }
         }
         if (query.isEmpty()) Text("RECENT", style = t.overline, color = c.contentTertiary)
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
             items(results, key = { it.id.value }) { cp ->
                 Row(
-                    Modifier.fillMaxWidth().clickable { onPick(cp) }.padding(vertical = 10.dp),
+                    Modifier.fillMaxWidth().clickable { closeSheet { onPick(cp) } }.padding(vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -253,7 +257,7 @@ internal fun CounterpartyPickerSheet(
             }
             items(catalog, key = { "catalog-" + it.key }) { m ->
                 Row(
-                    Modifier.fillMaxWidth().animateItem().clickable { onPickCatalog(m) }.padding(vertical = 10.dp),
+                    Modifier.fillMaxWidth().animateItem().clickable { closeSheet { onPickCatalog(m) } }.padding(vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -267,7 +271,7 @@ internal fun CounterpartyPickerSheet(
             }
         }
         if (selected != null) {
-            TallyButton("Clear", onClick = { onPick(null) }, style = TallyButtonStyle.Secondary, modifier = Modifier.fillMaxWidth())
+            TallyButton("Clear", onClick = { closeSheet { onPick(null) } }, style = TallyButtonStyle.Secondary, modifier = Modifier.fillMaxWidth())
         }
     }
 }
@@ -294,11 +298,12 @@ internal fun DatePickerSheet(
     val t = TallyTheme.typography
     TallyBottomSheet(
         onDismiss, title = "When", scrollable = true,
-        footer = { TallyButton("Done", onClick = { onPick(picked(), timeNow()) }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) },
+        footer = { val closeSheet = rememberSheetClose(); TallyButton("Done", onClick = { closeSheet { onPick(picked(), timeNow()) } }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) },
     ) {
+        val closeSheet = rememberSheetClose()
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TallyFilterChip("Today", date == today, { onPick(today, timeNow()) })
-            TallyFilterChip("Yesterday", date == today.minusDays(1), { onPick(today.minusDays(1), timeNow()) })
+            TallyFilterChip("Today", date == today, { closeSheet { onPick(today, timeNow()) } })
+            TallyFilterChip("Yesterday", date == today.minusDays(1), { closeSheet { onPick(today.minusDays(1), timeNow()) } })
         }
         DatePicker(
             state = dateState,
