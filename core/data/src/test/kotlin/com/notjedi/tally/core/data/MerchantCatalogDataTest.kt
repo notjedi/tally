@@ -115,7 +115,7 @@ class MerchantCatalogDataTest {
         val catalog = parseMerchantCatalog(file.readText())
         assertEquals(1000, catalog.all.size)
         assertEquals(catalog.all.size, catalog.all.map { it.key }.toSet().size)
-        val seeded = SeedDefaults.DEFAULT_CATEGORIES.map { it.id }.toSet()
+        val seeded = SeedDefaults.ALL_DEFAULTS.map { it.id }.toSet()
         assertTrue(catalog.all.filter { it.categoryId.value !in seeded }.toString(), catalog.all.all { it.categoryId.value in seeded })
         assertEquals("swiggy", catalog.search("swiggy").first().key)
     }

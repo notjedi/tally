@@ -35,6 +35,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from subcategories import subcategory_for  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 MASTER = ROOT / "tools/merchants/merchants-1000.json"
 REJECTS = ROOT / "tools/merchants/rejects.json"
@@ -296,7 +299,9 @@ def main(refresh: bool):
             im.resize((OUT_PX, OUT_PX), Image.LANCZOS).save(RES / f"merchant_{m['key']}.webp", "WEBP", quality=90, method=6)
             keys.append(m["key"])
             sheet.append((m["name"], im))
-        catalog.append({k: m[k] for k in ("key", "name", "domain", "category", "region", "aliases", "logo")})
+        entry = {k: m[k] for k in ("key", "name", "domain", "category", "region", "aliases", "logo")}
+        entry["category"] = subcategory_for(m)
+        catalog.append(entry)
 
     CATALOG.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n")
     MASTER.write_text(json.dumps(merchants, indent=1, ensure_ascii=False) + "\n")

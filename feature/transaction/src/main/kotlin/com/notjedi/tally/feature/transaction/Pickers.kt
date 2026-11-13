@@ -59,6 +59,7 @@ import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
 import com.notjedi.tally.core.model.counterparty.toneFor
 import com.notjedi.tally.core.ui.accountIcon
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
 import java.time.Instant
@@ -95,7 +96,7 @@ internal fun CategoryPickerSheet(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    IconTile(categoryIcon(cat.icon), cat.tone.toTone())
+                    CategoryTile(cat.icon, cat.tone.toTone())
                     Text(
                         if (cat.parentId != null) "· ${cat.name}" else cat.name,
                         style = TallyTheme.typography.caption,
