@@ -219,4 +219,61 @@ class DataLayerTest {
         assertEquals("+₹2,400", f.format(Money.of("2400", inr), sign = SignStyle.Always))
         assertEquals("1,24,000", f.formatNumber(Money.of("124000", inr)))
     }
+
+    private fun cats() = com.notjedi.tally.core.data.repository.DefaultCategoryRepository(db.categoryDao(), clock, tx)
+
+    @Test
+    fun `default sub-categories are seeded under their main category`() = runTest {
+        val delivery = db.categoryDao().byId("cat_food_delivery")!!
+        assertEquals("Delivery", delivery.name)
+        assertEquals("cat_food", delivery.parentId)
+        assertEquals("cat_investments", db.categoryDao().byId("cat_investments_stocks")!!.parentId)
+        assertEquals("INCOME", db.categoryDao().byId("cat_cashback")!!.kind)
+    }
+
+    @Test
+    fun `merge moves transactions, merchant defaults and sub-categories, then removes it`() = runTest {
+        val repo = cats()
+        val shop = people.create("Corner cafe", com.notjedi.tally.core.model.counterparty.CounterpartyKind.MERCHANT, CategoryId("cat_food"))
+        txns.save(draft(TransactionType.EXPENSE, "120", cat = "cat_food"))
+        txns.save(draft(TransactionType.EXPENSE, "80", cat = "cat_food_coffee_and_snacks"))
+        repo.merge(CategoryId("cat_food"), CategoryId("cat_groceries"))
+        assertNull(db.categoryDao().byId("cat_food"))
+        assertEquals(1, db.categoryDao().txnCount("cat_groceries"))
+        assertEquals("cat_groceries", db.categoryDao().byId("cat_food_coffee_and_snacks")!!.parentId)
+        assertEquals(CategoryId("cat_groceries"), people.get(shop)!!.defaultCategoryId)
+        // Into a sub-category: subs move under its main category, still one level deep.
+        repo.merge(CategoryId("cat_transport"), CategoryId("cat_groceries_supermarket"))
+        assertEquals("cat_groceries", db.categoryDao().byId("cat_transport_fuel")!!.parentId)
+    }
+
+    @Test
+    fun `delete only removes unused categories and never transactions`() = runTest {
+        val repo = cats()
+        txns.save(draft(TransactionType.EXPENSE, "50", cat = "cat_food_delivery"))
+        assertEquals(false, repo.delete(CategoryId("cat_food_delivery")))
+        assertEquals(false, repo.delete(CategoryId("cat_food"))) // has sub-categories
+        assertEquals(true, repo.delete(CategoryId("cat_food_restaurants")))
+        assertNull(db.categoryDao().byId("cat_food_restaurants"))
+        assertEquals(1, db.categoryDao().txnCount("cat_food_delivery"))
+    }
+
+    @Test
+    fun `one level only - a category with subs can't become a sub`() = runTest {
+        val repo = cats()
+        val food = repo.get(CategoryId("cat_food"))!!
+        val ex = runCatching { repo.save(food.copy(parentId = CategoryId("cat_groceries"))) }.exceptionOrNull()
+        assertTrue(ex is com.notjedi.tally.core.data.repository.CategoryRuleException)
+        val coffee = repo.get(CategoryId("cat_food_coffee_and_snacks"))!!
+        repo.save(coffee.copy(parentId = null)) // make it a main category
+        assertNull(db.categoryDao().byId("cat_food_coffee_and_snacks")!!.parentId)
+    }
+
+    @Test
+    fun `reorder sets the order you see`() = runTest {
+        val repo = cats()
+        repo.reorder(listOf(CategoryId("cat_travel"), CategoryId("cat_food")))
+        assertEquals(0, db.categoryDao().byId("cat_travel")!!.sortOrder)
+        assertEquals(1, db.categoryDao().byId("cat_food")!!.sortOrder)
+    }
 }

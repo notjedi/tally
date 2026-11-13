@@ -131,6 +131,7 @@ class AppViewModel @Inject constructor(
 @HiltViewModel
 class ShellViewModel @Inject constructor(val undo: UndoCenter, private val transactions: TransactionRepository) : ViewModel() {
     fun restore(e: UndoCenter.Event) = viewModelScope.launch { transactions.restore(e.deleted) }
+    fun run(p: UndoCenter.Prompt) = viewModelScope.launch { p.run() }
 }
 
 private val tabs = listOf<Any>(HomeRoute, ActivityRoute, SplitsHubRoute, InsightsRoute)
@@ -144,6 +145,12 @@ fun TallyAppShell(nav: NavHostController = rememberNavController()) {
         shell.undo.events.collect { e ->
             val r = snackbar.showSnackbar(e.message, actionLabel = "Undo", duration = SnackbarDuration.Short)
             if (r == SnackbarResult.ActionPerformed) shell.restore(e)
+        }
+    }
+    LaunchedEffect(Unit) {
+        shell.undo.prompts.collect { p ->
+            val r = snackbar.showSnackbar(p.message, actionLabel = p.action, duration = SnackbarDuration.Long)
+            if (r == SnackbarResult.ActionPerformed) shell.run(p)
         }
     }
 

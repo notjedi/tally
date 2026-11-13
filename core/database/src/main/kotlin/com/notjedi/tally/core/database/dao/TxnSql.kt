@@ -30,7 +30,7 @@ data class TxnQueryFilter(
 object TxnSql {
     const val SELECT_ROW = """
         SELECT t.*,
-               c.name AS category_name, c.icon AS category_icon, c.tone AS category_tone,
+               c.name AS category_name, c.icon AS category_icon, c.tone AS category_tone, pc.name AS category_parent_name,
                a.name AS account_name, a.currency AS account_currency,
                cp.name AS cp_name, cp.kind AS cp_kind, cp.tone AS cp_tone, cp.photo_path AS cp_photo_path, cp.logo_key AS cp_logo_key,
                ol.account_id AS other_account_id, oa.name AS other_account_name,
@@ -41,6 +41,7 @@ object TxnSql {
                (SELECT SUM(d.amount_minor) FROM my_debt d WHERE d.split_id = sp.id) AS split_open_minor
         FROM txn t
         LEFT JOIN category c ON c.id = t.category_id
+        LEFT JOIN category pc ON pc.id = c.parent_id
         LEFT JOIN account a ON a.id = t.account_id
         LEFT JOIN counterparty cp ON cp.id = t.counterparty_id
         LEFT JOIN txn ol ON ol.transfer_id = t.transfer_id AND ol.id <> t.id

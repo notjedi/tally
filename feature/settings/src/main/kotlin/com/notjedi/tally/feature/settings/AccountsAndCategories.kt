@@ -61,6 +61,11 @@ import com.notjedi.tally.core.model.money.CurrencyUnit
 import com.notjedi.tally.core.model.money.Money
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CategoryIcons
+import com.notjedi.tally.core.designsystem.theme.TallyShapes
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.FlowRow
 import com.notjedi.tally.core.ui.accountIcon
 import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
@@ -215,118 +220,266 @@ private fun AccountSheet(account: Account, isNew: Boolean, onSave: (Account) -> 
 
 // ================================================================ Categories
 
-data class CategoriesUiState(val kind: CategoryKind = CategoryKind.EXPENSE, val categories: List<Category> = emptyList(), val error: String? = null)
+data class CategoriesUiState(
+    val kind: CategoryKind = CategoryKind.EXPENSE,
+    val categories: List<Category> = emptyList(),
+    val error: String? = null,
+    /** For the category being edited: what uses it. */
+    val usage: com.notjedi.tally.core.data.repository.CategoryUsage? = null,
+)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class CategoriesViewModel @Inject constructor(private val repo: CategoryRepository) : ViewModel() {
     private val kind = MutableStateFlow(CategoryKind.EXPENSE)
     private val error = MutableStateFlow<String?>(null)
+    private val usage = MutableStateFlow<com.notjedi.tally.core.data.repository.CategoryUsage?>(null)
 
-    val state: StateFlow<CategoriesUiState> = combine(kind, kind.flatMapLatest { repo.observe(it, includeArchived = true) }, error) { k, list, e ->
-        CategoriesUiState(k, list, e)
+    val state: StateFlow<CategoriesUiState> = combine(kind, kind.flatMapLatest { repo.observe(it, includeArchived = true) }, error, usage) { k, list, e, u ->
+        CategoriesUiState(k, list, e, u)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CategoriesUiState())
 
     fun setKind(k: CategoryKind) { kind.value = k }
 
-    fun save(category: Category) = viewModelScope.launch {
+    private fun run(block: suspend () -> Unit) = viewModelScope.launch {
         error.value = try {
-            repo.save(category); null
+            block(); null
         } catch (e: CategoryRuleException) {
             e.message
         }
     }
 
-    fun setArchived(id: CategoryId, archived: Boolean) = viewModelScope.launch { repo.setArchived(id, archived) }
+    fun save(category: Category) = run { repo.save(category) }
+    fun setArchived(id: CategoryId, archived: Boolean) = run { repo.setArchived(id, archived) }
+    fun reorder(ids: List<CategoryId>) = run { repo.reorder(ids) }
+    fun merge(from: CategoryId, into: CategoryId) = run { repo.merge(from, into) }
+    fun delete(id: CategoryId) = run { if (!repo.delete(id)) throw CategoryRuleException("It's still used. Merge it instead") }
+    fun loadUsage(id: CategoryId?) = viewModelScope.launch { usage.value = id?.let { repo.usage(it) } }
+    fun clearError() { error.value = null }
 }
 
 @Composable
 fun CategoriesScreen(state: CategoriesUiState, vm: CategoriesViewModel, onBack: () -> Unit) {
     val c = TallyTheme.colors
+    val t = TallyTheme.typography
     var editing by remember { mutableStateOf<Category?>(null) }
-    val parents = state.categories.filter { it.parentId == null }
+    var reordering by remember { mutableStateOf(false) }
+    val mains = state.categories.filter { it.parentId == null }
+    val subsOf = state.categories.filter { it.parentId != null }.groupBy { it.parentId!! }
+    fun newCategory(parent: Category? = null) = Category(
+        CategoryId.new(), "", state.kind, parent?.icon ?: "grid-3x3", parent?.tone ?: ToneKey.Sky, parentId = parent?.id,
+        sortOrder = Int.MAX_VALUE / 2,
+    )
+
     Column(
         Modifier.fillMaxSize().background(c.background).statusBarsPadding().padding(horizontal = 20.dp).verticalScroll(rememberScrollState()).padding(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         TallyTopBar("Categories", onBack = onBack) {
-            TallyIconButton(TallyIcons.Plus, "Add category", {
-                editing = Category(CategoryId.new(), "", state.kind, "other", ToneKey.Sky)
-            })
+            if (mains.size > 1) {
+                Text(
+                    if (reordering) "Done" else "Reorder", style = t.labelSmall, color = c.content,
+                    modifier = Modifier.clip(TallyShapes.ControlInner).clickable { reordering = !reordering }.padding(horizontal = 12.dp, vertical = 8.dp),
+                )
+            }
+            TallyIconButton(TallyIcons.Plus, "Add category", { editing = newCategory() })
         }
-        SegmentedControl(listOf("Expense", "Income"), CategoryKind.entries.indexOf(state.kind), { vm.setKind(CategoryKind.entries[it]) }, Modifier.fillMaxWidth())
-        state.error?.let { Text(it, style = TallyTheme.typography.captionStrong, color = c.expense) }
-        if (parents.isEmpty()) EmptyState("No categories", "Tap + to add one.", icon = TallyIcons.Tag)
+        SegmentedControl(listOf("Expense", "Income"), CategoryKind.entries.indexOf(state.kind), { vm.setKind(CategoryKind.entries[it]); reordering = false }, Modifier.fillMaxWidth())
+        state.error?.let { Text(it, style = t.captionStrong, color = c.expense) }
+        if (mains.isEmpty()) EmptyState("No categories", "Tap + to add one.", icon = TallyIcons.Tag)
         TallyCard {
-            parents.forEachIndexed { i, p ->
+            mains.forEachIndexed { i, main ->
                 if (i > 0) TallyDivider()
-                CategoryRow(p, indent = false) { editing = p }
-                state.categories.filter { it.parentId == p.id }.forEach { child ->
-                    TallyDivider()
-                    CategoryRow(child, indent = true) { editing = child }
-                }
+                MainCategoryRow(
+                    main, subsOf[main.id].orEmpty(), reordering,
+                    onEdit = { editing = it },
+                    onAddSub = { editing = newCategory(main) },
+                    onMove = { delta ->
+                        val ids = mains.map { it.id }.toMutableList()
+                        val j = (i + delta).coerceIn(0, ids.lastIndex)
+                        if (j != i) { ids.add(j, ids.removeAt(i)); vm.reorder(ids) }
+                    },
+                    canUp = i > 0, canDown = i < mains.lastIndex,
+                )
             }
         }
+        if (!reordering) Text("Tap a sub-category to edit it, or + to add one.", style = t.caption, color = c.contentTertiary)
     }
     editing?.let { cat ->
+        LaunchedEffect(cat.id) { vm.clearError(); vm.loadUsage(cat.id.takeIf { id -> state.categories.any { it.id == id } }) }
         CategorySheet(
             category = cat,
             isNew = state.categories.none { it.id == cat.id },
-            parents = parents.filter { it.id != cat.id && !it.archived },
+            hasSubs = subsOf[cat.id].orEmpty().isNotEmpty(),
+            mains = mains.filter { it.id != cat.id && !it.archived },
+            everything = state.categories.filter { it.id != cat.id && !it.archived && it.parentId != cat.id },
+            usage = state.usage,
             onSave = { vm.save(it); editing = null },
             onArchive = { vm.setArchived(cat.id, !cat.archived); editing = null },
+            onMerge = { into -> vm.merge(cat.id, into); editing = null },
+            onDelete = { vm.delete(cat.id); editing = null },
             onDismiss = { editing = null },
         )
     }
 }
 
 @Composable
-private fun CategoryRow(cat: Category, indent: Boolean, onClick: () -> Unit) {
+private fun MainCategoryRow(
+    main: Category,
+    subs: List<Category>,
+    reordering: Boolean,
+    onEdit: (Category) -> Unit,
+    onAddSub: () -> Unit,
+    onMove: (Int) -> Unit,
+    canUp: Boolean,
+    canDown: Boolean,
+) {
     val c = TallyTheme.colors
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = if (indent) 28.dp else 0.dp, top = 10.dp, bottom = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        CategoryTile(cat.icon, cat.tone.toTone(), size = if (indent) 34.dp else 40.dp, iconSize = 18.dp)
-        Text(cat.name, style = TallyTheme.typography.bodyStrong, color = if (cat.archived) c.contentTertiary else c.content, modifier = Modifier.weight(1f))
-        if (cat.archived) Text("Archived", style = TallyTheme.typography.caption, color = c.contentTertiary)
+    val t = TallyTheme.typography
+    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            Modifier.fillMaxWidth().clip(TallyShapes.ControlInner).clickable(enabled = !reordering) { onEdit(main) },
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CategoryTile(main.icon, main.tone.toTone(), size = 40.dp, iconSize = 18.dp)
+            Column(Modifier.weight(1f)) {
+                Text(main.name, style = t.bodyStrong, color = if (main.archived) c.contentTertiary else c.content)
+                val meta = listOfNotNull(
+                    "Archived".takeIf { main.archived },
+                    subs.size.takeIf { it > 0 }?.let { "$it sub-${if (it == 1) "category" else "categories"}" },
+                )
+                if (meta.isNotEmpty()) Text(meta.joinToString(" · "), style = t.caption, color = c.contentTertiary)
+            }
+            if (reordering) {
+                TallyIconButton(TallyIcons.ChevronDown, "Move up", { if (canUp) onMove(-1) }, modifier = Modifier.graphicsLayer { rotationZ = 180f; alpha = if (canUp) 1f else 0.3f })
+                TallyIconButton(TallyIcons.ChevronDown, "Move down", { if (canDown) onMove(1) }, modifier = Modifier.graphicsLayer { alpha = if (canDown) 1f else 0.3f })
+            }
+        }
+        if (!reordering) {
+            // Sub-categories as chips under their main category; + makes a new one here.
+            FlowRow(Modifier.padding(start = 52.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                subs.forEach { sub -> TallyFilterChip(sub.name + if (sub.archived) " · archived" else "", false, { onEdit(sub) }) }
+                TallyFilterChip(if (subs.isEmpty()) "Add sub-category" else "Add", false, onAddSub, icon = TallyIcons.Plus)
+            }
+        }
     }
 }
+
+private enum class CategoryPane { Main, Merge }
 
 @Composable
 private fun CategorySheet(
     category: Category,
     isNew: Boolean,
-    parents: List<Category>,
+    hasSubs: Boolean,
+    mains: List<Category>,
+    everything: List<Category>,
+    usage: com.notjedi.tally.core.data.repository.CategoryUsage?,
     onSave: (Category) -> Unit,
     onArchive: () -> Unit,
+    onMerge: (CategoryId) -> Unit,
+    onDelete: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val c = TallyTheme.colors
+    val t = TallyTheme.typography
     var name by remember { mutableStateOf(category.name) }
     var icon by remember { mutableStateOf(category.icon) }
     var tone by remember { mutableStateOf(category.tone.toTone()) }
     var parent by remember { mutableStateOf(category.parentId) }
-    TallyBottomSheet(onDismiss, title = if (isNew) "New category" else "Edit category") {
-        TallyTextField(name, { name = it }, "Name", placeholder = "Coffee")
-        TonePicker(tone, { tone = it })
-        IconPickerGrid(CategoryIcons, icon, tone, { icon = it })
-        if (parents.isNotEmpty()) {
-            Text("SUB-CATEGORY OF", style = TallyTheme.typography.overline, color = TallyTheme.colors.contentTertiary)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TallyFilterChip("None", parent == null, { parent = null })
-                parents.forEach { p -> TallyFilterChip(p.name, parent == p.id, { parent = p.id }) }
+    var query by remember { mutableStateOf("") }
+    var emoji by remember { mutableStateOf(com.notjedi.tally.core.ui.emojiOf(category.icon).orEmpty()) }
+    var pane by remember { mutableStateOf(CategoryPane.Main) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    val parentName = mains.firstOrNull { it.id == parent }?.name
+
+    if (pane == CategoryPane.Merge) {
+        TallyBottomSheet(onDismiss, title = "Merge “${category.name}” into…", scrollable = true) {
+            Text(
+                "Its transactions" + (if (hasSubs) " and sub-categories" else "") + " move to the one you pick, then “${category.name}” is removed. No transaction is deleted.",
+                style = t.bodySmall, color = c.contentSecondary,
+            )
+            everything.forEach { target ->
+                val label = target.parentId?.let { pid -> mains.firstOrNull { it.id == pid }?.name }?.let { "$it › ${target.name}" } ?: target.name
+                Row(
+                    Modifier.fillMaxWidth().clip(TallyShapes.ControlInner).clickable { onMerge(target.id) }.padding(vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CategoryTile(target.icon, target.tone.toTone(), size = 34.dp, iconSize = 16.dp)
+                    Text(label, style = t.bodyStrong, color = c.content, modifier = Modifier.weight(1f))
+                }
             }
         }
-        Spacer(Modifier.height(2.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (!isNew) TallyButton(if (category.archived) "Unarchive" else "Archive", onArchive, style = TallyButtonStyle.Secondary)
+        return
+    }
+
+    TallyBottomSheet(
+        onDismiss,
+        title = if (isNew) (if (parentName != null) "New in $parentName" else "New category") else "Edit category",
+        scrollable = true,
+        footer = {
             TallyButton(
-                "Save",
-                { if (name.isNotBlank()) onSave(category.copy(name = name.trim(), icon = icon, tone = tone.toKey(), parentId = parent)) },
+                if (isNew) "Add" else "Save",
+                {
+                    if (name.isNotBlank()) {
+                        val key = emoji.trim().takeIf { it.isNotEmpty() }?.let { com.notjedi.tally.core.ui.EMOJI_PREFIX + it } ?: icon
+                        onSave(category.copy(name = name.trim(), icon = key, tone = tone.toKey(), parentId = parent))
+                    }
+                },
                 icon = TallyIcons.Check,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxWidth(),
             )
+        },
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            CategoryTile(emoji.trim().takeIf { it.isNotEmpty() }?.let { com.notjedi.tally.core.ui.EMOJI_PREFIX + it } ?: icon, tone, size = 56.dp, iconSize = 24.dp)
+            TallyTextField(name, { name = it }, "Name", placeholder = if (parent != null) "Coffee" else "Pets", modifier = Modifier.weight(1f))
+        }
+        TonePicker(tone, { tone = it })
+
+        Text("ICON", style = t.overline, color = c.contentTertiary)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            com.notjedi.tally.core.designsystem.component.TallySearchField(query, { query = it }, "Search icons", modifier = Modifier.weight(1f))
+            TallyTextField(
+                emoji, { v -> emoji = v.trim().let { e -> if (e.isEmpty()) "" else e.substring(0, e.offsetByCodePoints(0, minOf(2, e.codePointCount(0, e.length)))) } },
+                "Emoji", placeholder = "☕", modifier = Modifier.width(96.dp),
+            )
+        }
+        val glyphs = com.notjedi.tally.core.designsystem.icon.CategoryGlyphs.search(query)
+        val shown = (if (query.isBlank()) CategoryIcons.filter { it.first == icon } else emptyList()) + glyphs.map { it.key to it.vector }
+        if (shown.isEmpty()) Text("No icon for “${query.trim()}”.", style = t.bodySmall, color = c.contentSecondary)
+        IconPickerGrid(shown.distinctBy { it.first }, icon.takeIf { emoji.isBlank() }, tone, { icon = it; emoji = "" })
+
+        if (!hasSubs && mains.isNotEmpty()) {
+            Text("WHERE IT SITS", style = t.overline, color = c.contentTertiary)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                TallyFilterChip("Main category", parent == null, { parent = null })
+                mains.forEach { p -> TallyFilterChip("Under ${p.name}", parent == p.id, { parent = p.id }) }
+            }
+        }
+
+        if (!isNew) {
+            TallyDivider()
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TallyButton(if (category.archived) "Unarchive" else "Archive", onArchive, style = TallyButtonStyle.Secondary, modifier = Modifier.weight(1f))
+                TallyButton("Merge into…", { pane = CategoryPane.Merge }, style = TallyButtonStyle.Secondary, modifier = Modifier.weight(1f))
+            }
+            val used = usage?.let { u ->
+                listOfNotNull(
+                    u.transactions.takeIf { it > 0 }?.let { "$it ${if (it == 1) "transaction" else "transactions"}" },
+                    u.subCategories.takeIf { it > 0 }?.let { "$it sub-${if (it == 1) "category" else "categories"}" },
+                ).joinToString(" and ")
+            }.orEmpty()
+            if (used.isNotEmpty()) {
+                Text("Used by $used. To remove it, merge it into another category.", style = t.caption, color = c.contentTertiary)
+            } else if (usage != null) {
+                TallyButton(
+                    if (confirmDelete) "Tap again to delete" else "Delete",
+                    { if (confirmDelete) onDelete() else confirmDelete = true },
+                    style = TallyButtonStyle.Secondary, icon = TallyIcons.Trash, modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }
