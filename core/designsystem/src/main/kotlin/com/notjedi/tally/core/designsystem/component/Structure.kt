@@ -89,6 +89,8 @@ fun TallyBottomSheet(
     skipPartiallyExpanded: Boolean = true,
     /** Scroll the whole sheet when its content can outgrow the screen. Off for sheets with their own lazy list. */
     scrollable: Boolean = false,
+    /** Pinned under the content (e.g. Save): stays visible while the content scrolls and above the keyboard. */
+    footer: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = TallyTheme.colors
@@ -114,14 +116,21 @@ fun TallyBottomSheet(
             )
         },
     ) {
-        Column(
-            Modifier.fillMaxWidth()
-                .then(if (scrollable) Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier)
-                .padding(horizontal = 20.dp).navigationBarsPadding().then(if (scrollable) Modifier.imePadding() else Modifier).padding(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            if (title != null) Text(title, style = TallyTheme.typography.titleMedium, color = c.content)
-            content()
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().then(if (scrollable) Modifier.imePadding() else Modifier)) {
+            Column(
+                Modifier.fillMaxWidth().weight(1f, fill = false)
+                    .then(if (scrollable) Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier)
+                    .padding(horizontal = 20.dp).padding(bottom = if (footer == null) 16.dp else 12.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                if (title != null) Text(title, style = TallyTheme.typography.titleMedium, color = c.content)
+                content()
+            }
+            if (footer != null) {
+                Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    footer()
+                }
+            }
         }
     }
 }
