@@ -258,6 +258,7 @@ fun AddTxnScreen(
         Sheet.Category -> CategoryPickerSheet(
             state.categories, state.category?.id, { onAction(AddTxnAction.PickCategory(it)); sheet = null }, { sheet = null },
             onCreateSub = { parent, name -> onAction(AddTxnAction.CreateSubCategory(parent, name)); sheet = null },
+            onSelect = { onAction(AddTxnAction.PickCategory(it)) },
         )
         Sheet.Account -> AccountPickerSheet("From account".takeIf { state.type == TransactionType.TRANSFER } ?: "Account", state.accounts, state.account?.account?.id, { onAction(AddTxnAction.PickAccount(it)); sheet = null }, { sheet = null })
         Sheet.ToAccount -> AccountPickerSheet("To account", state.accounts, state.toAccount?.account?.id, { onAction(AddTxnAction.PickToAccount(it)); sheet = null }, { sheet = null })
