@@ -61,6 +61,8 @@ import com.notjedi.tally.core.model.money.CurrencyUnit
 import com.notjedi.tally.core.model.money.Money
 import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CategoryIcons
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import com.notjedi.tally.core.designsystem.theme.TallyShapes
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
@@ -451,11 +453,32 @@ private fun CategorySheet(
         if (shown.isEmpty()) Text("No icon for “${query.trim()}”.", style = t.bodySmall, color = c.contentSecondary)
         IconPickerGrid(shown.distinctBy { it.first }, icon.takeIf { emoji.isBlank() }, tone, { icon = it; emoji = "" })
 
-        if (!hasSubs && mains.isNotEmpty()) {
-            Text("WHERE IT SITS", style = t.overline, color = c.contentTertiary)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                TallyFilterChip("Main category", parent == null, { parent = null })
-                mains.forEach { p -> TallyFilterChip("Under ${p.name}", parent == p.id, { parent = p.id }) }
+        // Coming from a category's "+ Add", it's already decided: no placement to show.
+        // Otherwise one row says where it sits; tap it to move it.
+        val fromParent = isNew && category.parentId != null
+        if (!hasSubs && mains.isNotEmpty() && !fromParent) {
+            var choosing by remember { mutableStateOf(false) }
+            Row(
+                Modifier.fillMaxWidth().clip(TallyShapes.Control).background(c.surface).clickable { choosing = !choosing }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Sits under", style = t.body, color = c.contentSecondary, modifier = Modifier.weight(1f))
+                Text(parentName ?: "Nothing · main category", style = t.label, color = c.content)
+                Icon(TallyIcons.ChevronDown, null, Modifier.size(16.dp).graphicsLayer { rotationZ = if (choosing) 180f else 0f }, tint = c.contentTertiary)
+            }
+            androidx.compose.animation.AnimatedVisibility(
+                choosing,
+                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                    androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                    androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(com.notjedi.tally.core.designsystem.motion.TallyMotion.FADE_OUT)),
+            ) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TallyFilterChip("Nothing", parent == null, { parent = null; choosing = false })
+                    mains.forEach { p -> TallyFilterChip(p.name, parent == p.id, { parent = p.id; choosing = false }) }
+                }
             }
         }
 
