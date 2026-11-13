@@ -66,6 +66,7 @@ import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CategoryIcons
 import com.notjedi.tally.core.ui.CounterpartyAvatar
 import com.notjedi.tally.core.ui.LocalMoneyFormatter
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toKey
 import com.notjedi.tally.core.ui.toTone
@@ -238,7 +239,7 @@ private fun GroupCard(g: Group, net: Money?, members: Map<CounterpartyId, Counte
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconTile(categoryIcon(g.icon), g.tone.toTone(), size = 40.dp, iconSize = 18.dp, shape = TallyShapes.Tile)
+            CategoryTile(g.icon, g.tone.toTone(), size = 40.dp, iconSize = 18.dp, shape = TallyShapes.Tile)
             Spacer(Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
                 g.members.mapNotNull { members[it] }.take(3).forEach { CounterpartyAvatar(it, size = 24.dp) }

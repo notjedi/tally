@@ -65,6 +65,7 @@ import com.notjedi.tally.core.ui.AmountText
 import com.notjedi.tally.core.ui.CounterpartyAvatar
 import com.notjedi.tally.core.ui.LocalMoneyFormatter
 import com.notjedi.tally.core.ui.TransactionItemRow
+import com.notjedi.tally.core.ui.CategoryTile
 import com.notjedi.tally.core.ui.categoryIcon
 import com.notjedi.tally.core.ui.toTone
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -136,7 +137,7 @@ fun GroupScreen(
     ) {
         TallyTopBar("", onBack = onBack) { TallyIconButton(TallyIcons.Edit, "Edit group", { editing = true }) }
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconTile(categoryIcon(g.icon), g.tone.toTone(), size = 56.dp, iconSize = 26.dp)
+            CategoryTile(g.icon, g.tone.toTone(), size = 56.dp, iconSize = 26.dp)
             Column(Modifier.weight(1f)) {
                 Text(g.name, style = t.titleLarge, color = c.content)
                 Text("${g.members.size} people" + (state.spent?.let { " · ${LocalMoneyFormatter.current.format(it)} spent" } ?: ""), style = t.caption, color = c.contentTertiary)

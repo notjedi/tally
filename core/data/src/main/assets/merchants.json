@@ -3,7 +3,7 @@
   "key": "swiggy",
   "name": "Swiggy",
   "domain": "swiggy.com",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "Bundl Technologies",
@@ -16,7 +16,7 @@
   "key": "zomato",
   "name": "Zomato",
   "domain": "zomato.com",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "Eternal Ltd",
@@ -29,7 +29,7 @@
   "key": "blinkit",
   "name": "Blinkit",
   "domain": "blinkit.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_quick_commerce",
   "region": "IN",
   "aliases": [
    "BLINKIT",
@@ -42,7 +42,7 @@
   "key": "zepto",
   "name": "Zepto",
   "domain": "zeptonow.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_quick_commerce",
   "region": "IN",
   "aliases": [
    "Kiranakart Technologies",
@@ -55,7 +55,7 @@
   "key": "bigbasket",
   "name": "BigBasket",
   "domain": "bigbasket.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "BB NOW",
@@ -69,7 +69,7 @@
   "key": "dmart",
   "name": "DMart",
   "domain": "dmart.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "Avenue E-Commerce",
@@ -95,7 +95,7 @@
   "key": "myntra",
   "name": "Myntra",
   "domain": "myntra.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "MYNTRA",
@@ -119,7 +119,7 @@
   "key": "ola",
   "name": "Ola",
   "domain": "olacabs.com",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "IN",
   "aliases": [
    "ANI TECHNOLOGIES",
@@ -132,7 +132,7 @@
   "key": "rapido",
   "name": "Rapido",
   "domain": "rapido.bike",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "IN",
   "aliases": [
    "RAPIDO",
@@ -144,7 +144,7 @@
   "key": "indian_oil",
   "name": "Indian Oil",
   "domain": "iocl.com",
-  "category": "cat_transport",
+  "category": "cat_transport_fuel",
   "region": "IN",
   "aliases": [
    "INDIAN OIL",
@@ -157,7 +157,7 @@
   "key": "bharat_petroleum",
   "name": "Bharat Petroleum",
   "domain": "bharatpetroleum.in",
-  "category": "cat_transport",
+  "category": "cat_transport_fuel",
   "region": "IN",
   "aliases": [
    "BHARAT PETROLEUM",
@@ -169,7 +169,7 @@
   "key": "hp_petrol_pump",
   "name": "HP Petrol Pump",
   "domain": "hindustanpetroleum.com",
-  "category": "cat_transport",
+  "category": "cat_transport_fuel",
   "region": "IN",
   "aliases": [
    "HINDUSTAN PETROLEUM",
@@ -181,7 +181,7 @@
   "key": "irctc",
   "name": "IRCTC",
   "domain": "irctc.co.in",
-  "category": "cat_travel",
+  "category": "cat_travel_trains",
   "region": "IN",
   "aliases": [
    "INDIAN RAILWAY",
@@ -193,7 +193,7 @@
   "key": "indigo",
   "name": "IndiGo",
   "domain": "goindigo.in",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "IN",
   "aliases": [
    "INDIGO",
@@ -228,7 +228,7 @@
   "key": "jio",
   "name": "Jio",
   "domain": "jio.com",
-  "category": "cat_bills",
+  "category": "cat_bills_mobile",
   "region": "IN",
   "aliases": [
    "JIO",
@@ -240,7 +240,7 @@
   "key": "airtel",
   "name": "Airtel",
   "domain": "airtel.in",
-  "category": "cat_bills",
+  "category": "cat_bills_mobile",
   "region": "IN",
   "aliases": [
    "AIRTEL",
@@ -264,7 +264,7 @@
   "key": "jiohotstar",
   "name": "JioHotstar",
   "domain": "jiohotstar.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "HOTSTAR",
@@ -278,7 +278,7 @@
   "key": "bookmyshow",
   "name": "BookMyShow",
   "domain": "bookmyshow.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "BOOKMYSHOW",
@@ -290,7 +290,7 @@
   "key": "pvr_inox",
   "name": "PVR INOX",
   "domain": "pvrcinemas.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "INOX",
@@ -303,7 +303,7 @@
   "key": "apollo_pharmacy",
   "name": "Apollo Pharmacy",
   "domain": "apollopharmacy.in",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "APOLLO PHARMACY",
@@ -471,7 +471,7 @@
   "key": "zerodha",
   "name": "Zerodha",
   "domain": "zerodha.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "ZERODHA",
@@ -483,7 +483,7 @@
   "key": "groww",
   "name": "Groww",
   "domain": "groww.in",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "GROWW",
@@ -496,7 +496,7 @@
   "key": "sbi_mutual_fund",
   "name": "SBI Mutual Fund",
   "domain": "sbimf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "SBI FUNDS MANAGEMENT",
@@ -509,7 +509,7 @@
   "key": "dominos_pizza",
   "name": "Domino's Pizza",
   "domain": "dominos.co.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "DOMINOS",
@@ -522,7 +522,7 @@
   "key": "mcdonalds",
   "name": "McDonald's",
   "domain": "mcdonaldsindia.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "Connaught Plaza Restaurants",
@@ -536,7 +536,7 @@
   "key": "kfc",
   "name": "KFC",
   "domain": "kfc.co.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "Devyani International",
@@ -562,7 +562,7 @@
   "key": "uber",
   "name": "Uber",
   "domain": "uber.com",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "GLOBAL",
   "aliases": [
    "UBER",
@@ -574,7 +574,7 @@
   "key": "netflix",
   "name": "Netflix",
   "domain": "netflix.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "NETFLIX",
@@ -587,7 +587,7 @@
   "key": "amazon_prime_video",
   "name": "Amazon Prime Video",
   "domain": "primevideo.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "AMAZON PRIME",
@@ -600,7 +600,7 @@
   "key": "spotify",
   "name": "Spotify",
   "domain": "spotify.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "SPOTIFY",
@@ -612,7 +612,7 @@
   "key": "google_play",
   "name": "Google Play",
   "domain": "play.google.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "GOOGLE PLAY",
@@ -672,7 +672,7 @@
   "key": "youtube_premium",
   "name": "YouTube Premium",
   "domain": "youtube.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "GOOGLE *YouTube",
@@ -697,7 +697,7 @@
   "key": "jiomart",
   "name": "JioMart",
   "domain": "jiomart.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "JIOMART",
@@ -709,7 +709,7 @@
   "key": "reliance_smart_bazaar",
   "name": "Reliance Smart Bazaar",
   "domain": "reliancesmartbazaar.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "RELIANCE SMART",
@@ -722,7 +722,7 @@
   "key": "more_supermarket",
   "name": "More Supermarket",
   "domain": "moreretail.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "MORE",
@@ -735,7 +735,7 @@
   "key": "vishal_mega_mart",
   "name": "Vishal Mega Mart",
   "domain": "vishalmegamart.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "VISHAL MEGA MART",
@@ -747,7 +747,7 @@
   "key": "country_delight",
   "name": "Country Delight",
   "domain": "countrydelight.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "COUNTRY DELIGHT",
@@ -759,7 +759,7 @@
   "key": "licious",
   "name": "Licious",
   "domain": "licious.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "Delightful Gourmet",
@@ -771,7 +771,7 @@
   "key": "amul",
   "name": "Amul",
   "domain": "amul.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "AMUL",
@@ -784,7 +784,7 @@
   "key": "mother_dairy",
   "name": "Mother Dairy",
   "domain": "motherdairy.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "MOTHER DAIRY",
@@ -796,7 +796,7 @@
   "key": "cafe_coffee_day",
   "name": "Cafe Coffee Day",
   "domain": "cafecoffeeday.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "CAFE COFFEE DAY",
@@ -809,7 +809,7 @@
   "key": "haldirams",
   "name": "Haldiram's",
   "domain": "haldirams.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "HALDIRAM",
@@ -822,7 +822,7 @@
   "key": "barbeque_nation",
   "name": "Barbeque Nation",
   "domain": "barbequenation.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BARBEQUE NATION",
@@ -835,7 +835,7 @@
   "key": "adyar_ananda_bhavan",
   "name": "Adyar Ananda Bhavan",
   "domain": "aabsweets.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "A2B",
@@ -860,7 +860,7 @@
   "key": "ajio",
   "name": "AJIO",
   "domain": "ajio.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "AJIO",
@@ -872,7 +872,7 @@
   "key": "croma",
   "name": "Croma",
   "domain": "croma.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "CROMA",
@@ -884,7 +884,7 @@
   "key": "reliance_digital",
   "name": "Reliance Digital",
   "domain": "reliancedigital.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "RELIANCE DIGITAL",
@@ -920,7 +920,7 @@
   "key": "westside",
   "name": "Westside",
   "domain": "westside.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Trent Ltd",
@@ -932,7 +932,7 @@
   "key": "zudio",
   "name": "Zudio",
   "domain": "zudio.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Trent Ltd",
@@ -944,7 +944,7 @@
   "key": "reliance_trends",
   "name": "Reliance Trends",
   "domain": "reliancetrends.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "RELIANCE TRENDS",
@@ -968,7 +968,7 @@
   "key": "boat",
   "name": "boAt",
   "domain": "boat-lifestyle.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "BOAT",
@@ -980,7 +980,7 @@
   "key": "delhi_metro",
   "name": "Delhi Metro",
   "domain": "delhimetrorail.com",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "DELHI METRO",
@@ -992,7 +992,7 @@
   "key": "namma_metro",
   "name": "Namma Metro",
   "domain": "bmrc.co.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "BMRCL",
@@ -1016,7 +1016,7 @@
   "key": "nhai",
   "name": "NHAI",
   "domain": "nhai.gov.in",
-  "category": "cat_transport",
+  "category": "cat_transport_parking_and_tolls",
   "region": "IN",
   "aliases": [
    "FASTAG TOLL",
@@ -1028,7 +1028,7 @@
   "key": "air_india",
   "name": "Air India",
   "domain": "airindia.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "IN",
   "aliases": [
    "AIR INDIA"
@@ -1085,7 +1085,7 @@
   "key": "oyo",
   "name": "OYO",
   "domain": "oyorooms.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "ORAVEL STAYS",
@@ -1097,7 +1097,7 @@
   "key": "vi",
   "name": "Vi",
   "domain": "myvi.in",
-  "category": "cat_bills",
+  "category": "cat_bills_mobile",
   "region": "IN",
   "aliases": [
    "VI",
@@ -1109,7 +1109,7 @@
   "key": "tata_play",
   "name": "Tata Play",
   "domain": "tataplay.com",
-  "category": "cat_bills",
+  "category": "cat_bills_dth",
   "region": "IN",
   "aliases": [
    "TATA PLAY",
@@ -1121,7 +1121,7 @@
   "key": "bescom",
   "name": "BESCOM",
   "domain": "bescom.karnataka.gov.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "BESCOM"
@@ -1132,7 +1132,7 @@
   "key": "tata_power",
   "name": "Tata Power",
   "domain": "tatapower.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "TATA POWER"
@@ -1143,7 +1143,7 @@
   "key": "adani_electricity",
   "name": "Adani Electricity",
   "domain": "adanielectricity.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "ADANI ELECTRICITY",
@@ -1155,7 +1155,7 @@
   "key": "bses",
   "name": "BSES",
   "domain": "bsesdelhi.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "BRPL",
@@ -1169,7 +1169,7 @@
   "key": "msedcl",
   "name": "MSEDCL",
   "domain": "mahadiscom.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "MAHADISCOM",
@@ -1182,7 +1182,7 @@
   "key": "tneb",
   "name": "TNEB",
   "domain": "tnebltd.gov.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "TANGEDCO",
@@ -1195,7 +1195,7 @@
   "key": "indane",
   "name": "Indane",
   "domain": "indane.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_gas",
   "region": "IN",
   "aliases": [
    "INDANE"
@@ -1206,7 +1206,7 @@
   "key": "hp_gas",
   "name": "HP Gas",
   "domain": "myhpgas.in",
-  "category": "cat_bills",
+  "category": "cat_bills_gas",
   "region": "IN",
   "aliases": [
    "HP GAS"
@@ -1217,7 +1217,7 @@
   "key": "bharatgas",
   "name": "Bharatgas",
   "domain": "ebharatgas.com",
-  "category": "cat_bills",
+  "category": "cat_bills_gas",
   "region": "IN",
   "aliases": [
    "BHARAT GAS",
@@ -1330,7 +1330,7 @@
   "key": "sonyliv",
   "name": "SonyLIV",
   "domain": "sonyliv.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "Culver Max Entertainment",
@@ -1343,7 +1343,7 @@
   "key": "zee5",
   "name": "ZEE5",
   "domain": "zee5.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "ZEE5",
@@ -1355,7 +1355,7 @@
   "key": "district_by_zomato",
   "name": "District by Zomato",
   "domain": "district.in",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "DISTRICT",
@@ -1368,7 +1368,7 @@
   "key": "battlegrounds_mobile_india",
   "name": "Battlegrounds Mobile India",
   "domain": "battlegroundsmobileindia.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "IN",
   "aliases": [
    "BGMI",
@@ -1380,7 +1380,7 @@
   "key": "tata_1mg",
   "name": "Tata 1mg",
   "domain": "1mg.com",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "1MG",
@@ -1393,7 +1393,7 @@
   "key": "pharmeasy",
   "name": "PharmEasy",
   "domain": "pharmeasy.in",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "Axelia Solutions",
@@ -1405,7 +1405,7 @@
   "key": "medplus",
   "name": "MedPlus",
   "domain": "medplusmart.com",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "MEDPLUS",
@@ -1417,7 +1417,7 @@
   "key": "dr_lal_pathlabs",
   "name": "Dr Lal PathLabs",
   "domain": "lalpathlabs.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "DR LAL PATHLABS",
@@ -1429,7 +1429,7 @@
   "key": "apollo_hospitals",
   "name": "Apollo Hospitals",
   "domain": "apollohospitals.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "APOLLO HOSPITALS",
@@ -1441,7 +1441,7 @@
   "key": "apollo_24_7",
   "name": "Apollo 24|7",
   "domain": "apollo247.com",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "APOLLO 24 7",
@@ -1454,7 +1454,7 @@
   "key": "fortis_healthcare",
   "name": "Fortis Healthcare",
   "domain": "fortishealthcare.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "FORTIS"
@@ -1465,7 +1465,7 @@
   "key": "max_healthcare",
   "name": "Max Healthcare",
   "domain": "maxhealthcare.in",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "MAX HEALTHCARE",
@@ -1477,7 +1477,7 @@
   "key": "manipal_hospitals",
   "name": "Manipal Hospitals",
   "domain": "manipalhospitals.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "MANIPAL HOSPITALS",
@@ -1489,7 +1489,7 @@
   "key": "practo",
   "name": "Practo",
   "domain": "practo.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "PRACTO",
@@ -1501,7 +1501,7 @@
   "key": "cult_fit",
   "name": "Cult.fit",
   "domain": "cult.fit",
-  "category": "cat_health",
+  "category": "cat_health_fitness",
   "region": "IN",
   "aliases": [
    "CULTFIT",
@@ -1714,7 +1714,7 @@
   "key": "upstox",
   "name": "Upstox",
   "domain": "upstox.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "RKSV SECURITIES",
@@ -1726,7 +1726,7 @@
   "key": "angel_one",
   "name": "Angel One",
   "domain": "angelone.in",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "ANGEL BROKING",
@@ -1738,7 +1738,7 @@
   "key": "icici_direct",
   "name": "ICICI Direct",
   "domain": "icicidirect.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "ICICI SECURITIES",
@@ -1750,7 +1750,7 @@
   "key": "indmoney",
   "name": "INDmoney",
   "domain": "indmoney.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "FINWIZARD TECHNOLOGY",
@@ -1763,7 +1763,7 @@
   "key": "hdfc_mutual_fund",
   "name": "HDFC Mutual Fund",
   "domain": "hdfcfund.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "HDFC AMC",
@@ -1775,7 +1775,7 @@
   "key": "icici_prudential_mutual_fund",
   "name": "ICICI Prudential Mutual Fund",
   "domain": "icicipruamc.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "ICICI PRU AMC",
@@ -1787,7 +1787,7 @@
   "key": "nippon_india_mutual_fund",
   "name": "Nippon India Mutual Fund",
   "domain": "mf.nipponindiaim.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "NIPPON INDIA MF",
@@ -1799,7 +1799,7 @@
   "key": "parag_parikh_mutual_fund",
   "name": "Parag Parikh Mutual Fund",
   "domain": "amc.ppfas.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "PARAG PARIKH",
@@ -1811,7 +1811,7 @@
   "key": "pizza_hut",
   "name": "Pizza Hut",
   "domain": "pizzahut.co.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "Devyani International",
@@ -1824,7 +1824,7 @@
   "key": "burger_king",
   "name": "Burger King",
   "domain": "burgerking.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "BURGER KING",
@@ -1837,7 +1837,7 @@
   "key": "starbucks",
   "name": "Starbucks",
   "domain": "starbucks.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "GLOBAL",
   "aliases": [
    "STARBUCKS",
@@ -1861,7 +1861,7 @@
   "key": "lifestyle",
   "name": "Lifestyle",
   "domain": "lifestylestores.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "LIFESTYLE",
@@ -1873,7 +1873,7 @@
   "key": "max_fashion",
   "name": "Max Fashion",
   "domain": "maxfashion.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "Landmark Group",
@@ -1886,7 +1886,7 @@
   "key": "h_and_m",
   "name": "H&M",
   "domain": "hm.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "H & M Hennes",
@@ -1898,7 +1898,7 @@
   "key": "zara",
   "name": "Zara",
   "domain": "zara.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "Inditex Trent",
@@ -1910,7 +1910,7 @@
   "key": "bata",
   "name": "Bata",
   "domain": "bata.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "BATA",
@@ -1922,7 +1922,7 @@
   "key": "jockey",
   "name": "Jockey",
   "domain": "jockey.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "JOCKEY",
@@ -1934,7 +1934,7 @@
   "key": "booking_com",
   "name": "Booking.com",
   "domain": "booking.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "BOOKING.COM"
@@ -1945,7 +1945,7 @@
   "key": "agoda",
   "name": "Agoda",
   "domain": "agoda.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "AGODA"
@@ -1956,7 +1956,7 @@
   "key": "apple_app_store",
   "name": "Apple App Store",
   "domain": "apps.apple.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "APPLE MEDIA SERVICES",
@@ -2076,7 +2076,7 @@
   "key": "apple_music",
   "name": "Apple Music",
   "domain": "music.apple.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "APPLE.COM/BILL"
@@ -2087,7 +2087,7 @@
   "key": "emirates",
   "name": "Emirates",
   "domain": "emirates.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "EMIRATES",
@@ -2099,7 +2099,7 @@
   "key": "qatar_airways",
   "name": "Qatar Airways",
   "domain": "qatarairways.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "QATAR AIR",
@@ -2111,7 +2111,7 @@
   "key": "airbnb",
   "name": "Airbnb",
   "domain": "airbnb.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "AIRBNB",
@@ -2135,7 +2135,7 @@
   "key": "dominos",
   "name": "Domino's",
   "domain": "dominos.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "DOMINO'S PIZZA",
@@ -2147,7 +2147,7 @@
   "key": "nike",
   "name": "Nike",
   "domain": "nike.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "NIKE"
@@ -2195,7 +2195,7 @@
   "key": "spencers",
   "name": "Spencer's",
   "domain": "spencers.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "SPENCERS",
@@ -2207,7 +2207,7 @@
   "key": "natures_basket",
   "name": "Nature's Basket",
   "domain": "naturesbasket.co.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "NATURES BASKET",
@@ -2219,7 +2219,7 @@
   "key": "star_bazaar",
   "name": "Star Bazaar",
   "domain": "starbazaar.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "STAR BAZAAR",
@@ -2232,7 +2232,7 @@
   "key": "freshtohome",
   "name": "FreshToHome",
   "domain": "freshtohome.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "FRESH TO HOME",
@@ -2244,7 +2244,7 @@
   "key": "nandini",
   "name": "Nandini",
   "domain": "kmfnandini.coop",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "KMF",
@@ -2257,7 +2257,7 @@
   "key": "aavin",
   "name": "Aavin",
   "domain": "aavin.tn.gov.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "AAVIN",
@@ -2269,7 +2269,7 @@
   "key": "magicpin",
   "name": "magicpin",
   "domain": "magicpin.in",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "MAGICPIN",
@@ -2281,7 +2281,7 @@
   "key": "box8",
   "name": "Box8",
   "domain": "box8.in",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "BOX8",
@@ -2293,7 +2293,7 @@
   "key": "eatsure",
   "name": "EatSure",
   "domain": "eatsure.com",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "EATSURE",
@@ -2305,7 +2305,7 @@
   "key": "faasos",
   "name": "Faasos",
   "domain": "faasos.com",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "FAASOS",
@@ -2317,7 +2317,7 @@
   "key": "behrouz_biryani",
   "name": "Behrouz Biryani",
   "domain": "behrouzbiryani.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BEHROUZ",
@@ -2329,7 +2329,7 @@
   "key": "third_wave_coffee",
   "name": "Third Wave Coffee",
   "domain": "thirdwavecoffee.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "Mad Coffee",
@@ -2342,7 +2342,7 @@
   "key": "blue_tokai_coffee",
   "name": "Blue Tokai Coffee",
   "domain": "bluetokaicoffee.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "BLUE TOKAI",
@@ -2354,7 +2354,7 @@
   "key": "chaayos",
   "name": "Chaayos",
   "domain": "chaayos.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "CHAAYOS",
@@ -2366,7 +2366,7 @@
   "key": "chai_point",
   "name": "Chai Point",
   "domain": "chaipoint.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "CHAI POINT",
@@ -2378,7 +2378,7 @@
   "key": "the_rameshwaram_cafe",
   "name": "The Rameshwaram Cafe",
   "domain": "therameshwaramcafe.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "Alter World",
@@ -2390,7 +2390,7 @@
   "key": "wow_momo",
   "name": "Wow! Momo",
   "domain": "wowmomo.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "WOW MOMO",
@@ -2402,7 +2402,7 @@
   "key": "bikanervala",
   "name": "Bikanervala",
   "domain": "bikanervala.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BIKANERVALA",
@@ -2414,7 +2414,7 @@
   "key": "absolute_barbecues",
   "name": "Absolute Barbecues",
   "domain": "absolutebarbecues.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "AB'S",
@@ -2426,7 +2426,7 @@
   "key": "paradise_biryani",
   "name": "Paradise Biryani",
   "domain": "paradisefoodcourt.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "PARADISE",
@@ -2438,7 +2438,7 @@
   "key": "la_pinoz_pizza",
   "name": "La Pino'z Pizza",
   "domain": "lapinozpizza.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "LA PINOZ",
@@ -2450,7 +2450,7 @@
   "key": "social",
   "name": "Social",
   "domain": "socialoffline.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "Impresario Entertainment",
@@ -2462,7 +2462,7 @@
   "key": "theobroma",
   "name": "Theobroma",
   "domain": "theobroma.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "THEOBROMA",
@@ -2474,7 +2474,7 @@
   "key": "monginis",
   "name": "Monginis",
   "domain": "monginis.net",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "MONGINIS",
@@ -2486,7 +2486,7 @@
   "key": "bakingo",
   "name": "Bakingo",
   "domain": "bakingo.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "BAKINGO",
@@ -2510,7 +2510,7 @@
   "key": "naturals_ice_cream",
   "name": "Naturals Ice Cream",
   "domain": "naturalicecreams.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "Kamath Ice Cream",
@@ -2522,7 +2522,7 @@
   "key": "kwality_walls",
   "name": "Kwality Wall's",
   "domain": "kwalitywalls.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "Hindustan Unilever",
@@ -2534,7 +2534,7 @@
   "key": "tasmac",
   "name": "TASMAC",
   "domain": "tasmac.co.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "TASMAC",
@@ -2628,7 +2628,7 @@
   "key": "vijay_sales",
   "name": "Vijay Sales",
   "domain": "vijaysales.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "VIJAY SALES"
@@ -2721,7 +2721,7 @@
   "key": "pantaloons",
   "name": "Pantaloons",
   "domain": "pantaloons.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Aditya Birla Fashion",
@@ -2733,7 +2733,7 @@
   "key": "metro_shoes",
   "name": "Metro Shoes",
   "domain": "metroshoes.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "METRO SHOES",
@@ -2745,7 +2745,7 @@
   "key": "woodland",
   "name": "Woodland",
   "domain": "woodlandworldwide.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Aero Club",
@@ -2757,7 +2757,7 @@
   "key": "campus",
   "name": "Campus",
   "domain": "campusshoes.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "CAMPUS",
@@ -2769,7 +2769,7 @@
   "key": "allen_solly",
   "name": "Allen Solly",
   "domain": "allensolly.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "ALLEN SOLLY",
@@ -2781,7 +2781,7 @@
   "key": "van_heusen",
   "name": "Van Heusen",
   "domain": "vanheusenindia.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Aditya Birla Fashion",
@@ -2793,7 +2793,7 @@
   "key": "louis_philippe",
   "name": "Louis Philippe",
   "domain": "louisphilippe.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Aditya Birla Fashion",
@@ -2805,7 +2805,7 @@
   "key": "peter_england",
   "name": "Peter England",
   "domain": "peterengland.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Aditya Birla Fashion",
@@ -2817,7 +2817,7 @@
   "key": "raymond",
   "name": "Raymond",
   "domain": "raymond.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "RAYMOND",
@@ -2829,7 +2829,7 @@
   "key": "zivame",
   "name": "Zivame",
   "domain": "zivame.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "ZIVAME"
@@ -2840,7 +2840,7 @@
   "key": "bewakoof",
   "name": "Bewakoof",
   "domain": "bewakoof.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "BEWAKOOF",
@@ -2852,7 +2852,7 @@
   "key": "the_souled_store",
   "name": "The Souled Store",
   "domain": "thesouledstore.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "SOULED STORE"
@@ -2863,7 +2863,7 @@
   "key": "snitch",
   "name": "Snitch",
   "domain": "snitch.co.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "SNITCH"
@@ -2874,7 +2874,7 @@
   "key": "manyavar",
   "name": "Manyavar",
   "domain": "manyavar.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "MANYAVAR",
@@ -2886,7 +2886,7 @@
   "key": "fabindia",
   "name": "Fabindia",
   "domain": "fabindia.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "FABINDIA"
@@ -2897,7 +2897,7 @@
   "key": "biba",
   "name": "Biba",
   "domain": "biba.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "BIBA",
@@ -2992,7 +2992,7 @@
   "key": "noise",
   "name": "Noise",
   "domain": "gonoise.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "NOISE",
@@ -3016,7 +3016,7 @@
   "key": "namma_yatri",
   "name": "Namma Yatri",
   "domain": "nammayatri.in",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "IN",
   "aliases": [
    "MOVING TECH",
@@ -3039,7 +3039,7 @@
   "key": "mumbai_metro_one",
   "name": "Mumbai Metro One",
   "domain": "reliancemumbaimetro.com",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "MMOPL",
@@ -3051,7 +3051,7 @@
   "key": "hyderabad_metro",
   "name": "Hyderabad Metro",
   "domain": "ltmetro.com",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "HYDERABAD METRO",
@@ -3063,7 +3063,7 @@
   "key": "chennai_metro",
   "name": "Chennai Metro",
   "domain": "chennaimetrorail.org",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "CHENNAI METRO",
@@ -3075,7 +3075,7 @@
   "key": "best",
   "name": "BEST",
   "domain": "bestundertaking.com",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "BEST"
@@ -3086,7 +3086,7 @@
   "key": "ksrtc",
   "name": "KSRTC",
   "domain": "ksrtc.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "KSRTC"
@@ -3097,7 +3097,7 @@
   "key": "nayara_energy",
   "name": "Nayara Energy",
   "domain": "nayaraenergy.com",
-  "category": "cat_transport",
+  "category": "cat_transport_fuel",
   "region": "IN",
   "aliases": [
    "NAYARA"
@@ -3108,7 +3108,7 @@
   "key": "jio_bp",
   "name": "Jio-bp",
   "domain": "jiobp.com",
-  "category": "cat_transport",
+  "category": "cat_transport_fuel",
   "region": "IN",
   "aliases": [
    "JIO BP",
@@ -3187,7 +3187,7 @@
   "key": "ihmcl_fastag",
   "name": "IHMCL FASTag",
   "domain": "ihmcl.co.in",
-  "category": "cat_transport",
+  "category": "cat_transport_parking_and_tolls",
   "region": "IN",
   "aliases": [
    "FASTAG",
@@ -3199,7 +3199,7 @@
   "key": "park",
   "name": "Park+",
   "domain": "parkplus.io",
-  "category": "cat_transport",
+  "category": "cat_transport_parking_and_tolls",
   "region": "IN",
   "aliases": [
    "PARK+",
@@ -3211,7 +3211,7 @@
   "key": "air_india_express",
   "name": "Air India Express",
   "domain": "airindiaexpress.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "IN",
   "aliases": [
    "AIR INDIA EXPRESS"
@@ -3222,7 +3222,7 @@
   "key": "akasa_air",
   "name": "Akasa Air",
   "domain": "akasaair.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "IN",
   "aliases": [
    "AKASA AIR",
@@ -3234,7 +3234,7 @@
   "key": "spicejet",
   "name": "SpiceJet",
   "domain": "spicejet.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "IN",
   "aliases": [
    "SPICEJET"
@@ -3256,7 +3256,7 @@
   "key": "confirmtkt",
   "name": "ConfirmTkt",
   "domain": "confirmtkt.com",
-  "category": "cat_travel",
+  "category": "cat_travel_trains",
   "region": "IN",
   "aliases": [
    "CONFIRMTKT"
@@ -3278,7 +3278,7 @@
   "key": "taj_hotels",
   "name": "Taj Hotels",
   "domain": "tajhotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "IHCL",
@@ -3290,7 +3290,7 @@
   "key": "treebo",
   "name": "Treebo",
   "domain": "treebo.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "TREEBO"
@@ -3301,7 +3301,7 @@
   "key": "fabhotels",
   "name": "FabHotels",
   "domain": "fabhotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "FABHOTELS"
@@ -3312,7 +3312,7 @@
   "key": "bsnl",
   "name": "BSNL",
   "domain": "bsnl.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_mobile",
   "region": "IN",
   "aliases": [
    "BSNL"
@@ -3323,7 +3323,7 @@
   "key": "act_fibernet",
   "name": "ACT Fibernet",
   "domain": "actcorp.in",
-  "category": "cat_bills",
+  "category": "cat_bills_internet",
   "region": "IN",
   "aliases": [
    "ACT FIBERNET",
@@ -3335,7 +3335,7 @@
   "key": "dish_tv",
   "name": "Dish TV",
   "domain": "dishtv.in",
-  "category": "cat_bills",
+  "category": "cat_bills_dth",
   "region": "IN",
   "aliases": [
    "DISH TV"
@@ -3346,7 +3346,7 @@
   "key": "tata_power_ddl",
   "name": "Tata Power-DDL",
   "domain": "tatapower-ddl.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "TATA POWER DDL",
@@ -3358,7 +3358,7 @@
   "key": "kseb",
   "name": "KSEB",
   "domain": "kseb.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "KSEB"
@@ -3369,7 +3369,7 @@
   "key": "tgspdcl",
   "name": "TGSPDCL",
   "domain": "tgsouthernpower.org",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "TGSPDCL",
@@ -3381,7 +3381,7 @@
   "key": "uppcl",
   "name": "UPPCL",
   "domain": "uppcl.org",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "UPPCL"
@@ -3392,7 +3392,7 @@
   "key": "torrent_power",
   "name": "Torrent Power",
   "domain": "torrentpower.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "TORRENT POWER"
@@ -3403,7 +3403,7 @@
   "key": "wbsedcl",
   "name": "WBSEDCL",
   "domain": "wbsedcl.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "WBSEDCL"
@@ -3414,7 +3414,7 @@
   "key": "cesc",
   "name": "CESC",
   "domain": "cesc.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "CESC"
@@ -3425,7 +3425,7 @@
   "key": "mahanagar_gas",
   "name": "Mahanagar Gas",
   "domain": "mahanagargas.com",
-  "category": "cat_bills",
+  "category": "cat_bills_gas",
   "region": "IN",
   "aliases": [
    "MAHANAGAR GAS",
@@ -3437,7 +3437,7 @@
   "key": "indraprastha_gas",
   "name": "Indraprastha Gas",
   "domain": "iglonline.net",
-  "category": "cat_bills",
+  "category": "cat_bills_gas",
   "region": "IN",
   "aliases": [
    "IGL",
@@ -3563,7 +3563,7 @@
   "key": "aha",
   "name": "Aha",
   "domain": "aha.video",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "AHA",
@@ -3575,7 +3575,7 @@
   "key": "sun_nxt",
   "name": "Sun NXT",
   "domain": "sunnxt.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "SUNNXT",
@@ -3587,7 +3587,7 @@
   "key": "tata_play_binge",
   "name": "Tata Play Binge",
   "domain": "tataplaybinge.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "TATA PLAY BINGE",
@@ -3599,7 +3599,7 @@
   "key": "jiosaavn",
   "name": "JioSaavn",
   "domain": "jiosaavn.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "JIOSAAVN",
@@ -3611,7 +3611,7 @@
   "key": "pocket_fm",
   "name": "Pocket FM",
   "domain": "pocketfm.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "POCKET FM",
@@ -3623,7 +3623,7 @@
   "key": "kuku_fm",
   "name": "Kuku FM",
   "domain": "kukufm.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "KUKU FM",
@@ -3636,7 +3636,7 @@
   "key": "wonderla",
   "name": "Wonderla",
   "domain": "wonderla.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "WONDERLA HOLIDAYS"
@@ -3647,7 +3647,7 @@
   "key": "the_times_of_india",
   "name": "The Times of India",
   "domain": "timesofindia.indiatimes.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "Bennett Coleman",
@@ -3660,7 +3660,7 @@
   "key": "the_economic_times",
   "name": "The Economic Times",
   "domain": "economictimes.indiatimes.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "Bennett Coleman",
@@ -3673,7 +3673,7 @@
   "key": "the_hindu",
   "name": "The Hindu",
   "domain": "thehindu.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "Kasturi and Sons",
@@ -3686,7 +3686,7 @@
   "key": "moneycontrol",
   "name": "Moneycontrol",
   "domain": "moneycontrol.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "MONEYCONTROL PRO",
@@ -3698,7 +3698,7 @@
   "key": "netmeds",
   "name": "Netmeds",
   "domain": "netmeds.com",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "NETMEDS",
@@ -3710,7 +3710,7 @@
   "key": "wellness_forever",
   "name": "Wellness Forever",
   "domain": "wellnessforever.com",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "WELLNESS FOREVER"
@@ -3721,7 +3721,7 @@
   "key": "thyrocare",
   "name": "Thyrocare",
   "domain": "thyrocare.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "THYROCARE"
@@ -3732,7 +3732,7 @@
   "key": "metropolis_healthcare",
   "name": "Metropolis Healthcare",
   "domain": "metropolisindia.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "METROPOLIS"
@@ -3743,7 +3743,7 @@
   "key": "agilus_diagnostics",
   "name": "Agilus Diagnostics",
   "domain": "agilusdiagnostics.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "AGILUS",
@@ -3755,7 +3755,7 @@
   "key": "redcliffe_labs",
   "name": "Redcliffe Labs",
   "domain": "redcliffelabs.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "REDCLIFFE"
@@ -3766,7 +3766,7 @@
   "key": "healthians",
   "name": "Healthians",
   "domain": "healthians.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "Expedient Healthcare",
@@ -3778,7 +3778,7 @@
   "key": "narayana_health",
   "name": "Narayana Health",
   "domain": "narayanahealth.org",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "NARAYANA HEALTH",
@@ -3790,7 +3790,7 @@
   "key": "medanta",
   "name": "Medanta",
   "domain": "medanta.org",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "Global Health Ltd",
@@ -3802,7 +3802,7 @@
   "key": "aster_hospitals",
   "name": "Aster Hospitals",
   "domain": "asterhospitals.in",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "ASTER CMI",
@@ -3815,7 +3815,7 @@
   "key": "medibuddy",
   "name": "MediBuddy",
   "domain": "medibuddy.in",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "MEDIBUDDY",
@@ -3827,7 +3827,7 @@
   "key": "healthifyme",
   "name": "HealthifyMe",
   "domain": "healthifyme.com",
-  "category": "cat_health",
+  "category": "cat_health_fitness",
   "region": "IN",
   "aliases": [
    "HEALTHIFYME"
@@ -4462,7 +4462,7 @@
   "key": "hdfc_securities",
   "name": "HDFC Securities",
   "domain": "hdfcsec.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "HDFC SECURITIES",
@@ -4474,7 +4474,7 @@
   "key": "kotak_securities",
   "name": "Kotak Securities",
   "domain": "kotaksecurities.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "KOTAK NEO",
@@ -4486,7 +4486,7 @@
   "key": "m_5paisa",
   "name": "5paisa",
   "domain": "5paisa.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "5PAISA",
@@ -4498,7 +4498,7 @@
   "key": "dhan",
   "name": "Dhan",
   "domain": "dhan.co",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "DHAN",
@@ -4511,7 +4511,7 @@
   "key": "fyers",
   "name": "Fyers",
   "domain": "fyers.in",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "FYERS",
@@ -4523,7 +4523,7 @@
   "key": "paytm_money",
   "name": "Paytm Money",
   "domain": "paytmmoney.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "PAYTM MONEY"
@@ -4534,7 +4534,7 @@
   "key": "motilal_oswal",
   "name": "Motilal Oswal",
   "domain": "motilaloswal.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "MOFSL",
@@ -4546,7 +4546,7 @@
   "key": "sharekhan",
   "name": "Sharekhan",
   "domain": "sharekhan.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "SHAREKHAN"
@@ -4557,7 +4557,7 @@
   "key": "coin_by_zerodha",
   "name": "Coin by Zerodha",
   "domain": "coin.zerodha.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "COIN",
@@ -4569,7 +4569,7 @@
   "key": "kuvera",
   "name": "Kuvera",
   "domain": "kuvera.in",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "ARTH DESIGN BUILD",
@@ -4581,7 +4581,7 @@
   "key": "et_money",
   "name": "ET Money",
   "domain": "etmoney.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "ET MONEY",
@@ -4593,7 +4593,7 @@
   "key": "smallcase",
   "name": "smallcase",
   "domain": "smallcase.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "SMALLCASE",
@@ -4605,7 +4605,7 @@
   "key": "jar",
   "name": "Jar",
   "domain": "myjar.app",
-  "category": "cat_investments",
+  "category": "cat_investments_gold",
   "region": "IN",
   "aliases": [
    "CHANGEJAR",
@@ -4617,7 +4617,7 @@
   "key": "axis_mutual_fund",
   "name": "Axis Mutual Fund",
   "domain": "axismf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "AXIS AMC",
@@ -4629,7 +4629,7 @@
   "key": "mirae_asset_mutual_fund",
   "name": "Mirae Asset Mutual Fund",
   "domain": "miraeassetmf.co.in",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "MIRAE ASSET",
@@ -4641,7 +4641,7 @@
   "key": "kotak_mutual_fund",
   "name": "Kotak Mutual Fund",
   "domain": "kotakmf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "KOTAK AMC",
@@ -4653,7 +4653,7 @@
   "key": "quant_mutual_fund",
   "name": "Quant Mutual Fund",
   "domain": "quantmutual.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "QUANT MF",
@@ -4665,7 +4665,7 @@
   "key": "uti_mutual_fund",
   "name": "UTI Mutual Fund",
   "domain": "utimf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "UTI AMC",
@@ -4677,7 +4677,7 @@
   "key": "dsp_mutual_fund",
   "name": "DSP Mutual Fund",
   "domain": "dspim.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "DSP AMC",
@@ -4689,7 +4689,7 @@
   "key": "cams",
   "name": "CAMS",
   "domain": "camsonline.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "CAMS",
@@ -4701,7 +4701,7 @@
   "key": "kfintech",
   "name": "KFintech",
   "domain": "kfintech.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "KARVY",
@@ -4714,7 +4714,7 @@
   "key": "nps_trust",
   "name": "NPS Trust",
   "domain": "npstrust.org.in",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "NATIONAL PENSION SYSTEM",
@@ -4727,7 +4727,7 @@
   "key": "protean_egov",
   "name": "Protean eGov",
   "domain": "proteantech.in",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "NSDL CRA",
@@ -4740,7 +4740,7 @@
   "key": "safegold",
   "name": "SafeGold",
   "domain": "safegold.com",
-  "category": "cat_investments",
+  "category": "cat_investments_gold",
   "region": "IN",
   "aliases": [
    "DIGITAL GOLD INDIA",
@@ -4752,7 +4752,7 @@
   "key": "coindcx",
   "name": "CoinDCX",
   "domain": "coindcx.com",
-  "category": "cat_investments",
+  "category": "cat_investments_crypto",
   "region": "IN",
   "aliases": [
    "COINDCX",
@@ -4764,7 +4764,7 @@
   "key": "coinswitch",
   "name": "CoinSwitch",
   "domain": "coinswitch.co",
-  "category": "cat_investments",
+  "category": "cat_investments_crypto",
   "region": "IN",
   "aliases": [
    "BITCIPHER LABS",
@@ -4776,7 +4776,7 @@
   "key": "stable_money",
   "name": "Stable Money",
   "domain": "stablemoney.in",
-  "category": "cat_investments",
+  "category": "cat_investments_fds",
   "region": "IN",
   "aliases": [
    "STABLE MONEY"
@@ -4787,7 +4787,7 @@
   "key": "lulu_hypermarket",
   "name": "Lulu Hypermarket",
   "domain": "luluhypermarket.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "GLOBAL",
   "aliases": [
    "LULU",
@@ -4800,7 +4800,7 @@
   "key": "subway",
   "name": "Subway",
   "domain": "subway.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "Eversub India",
@@ -4812,7 +4812,7 @@
   "key": "taco_bell",
   "name": "Taco Bell",
   "domain": "tacobell.co.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "Burman Hospitality",
@@ -4824,7 +4824,7 @@
   "key": "baskin_robbins",
   "name": "Baskin Robbins",
   "domain": "baskinrobbinsindia.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "GLOBAL",
   "aliases": [
    "BASKIN ROBBINS",
@@ -4836,7 +4836,7 @@
   "key": "saravana_bhavan",
   "name": "Saravana Bhavan",
   "domain": "saravanabhavan.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "HOTEL SARAVANA BHAVAN",
@@ -4885,7 +4885,7 @@
   "key": "uniqlo",
   "name": "Uniqlo",
   "domain": "uniqlo.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "UNIQLO"
@@ -4896,7 +4896,7 @@
   "key": "levis",
   "name": "Levi's",
   "domain": "levi.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "LEVIS",
@@ -4908,7 +4908,7 @@
   "key": "adidas",
   "name": "Adidas",
   "domain": "adidas.co.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "ADIDAS",
@@ -4920,7 +4920,7 @@
   "key": "puma",
   "name": "Puma",
   "domain": "puma.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "PUMA",
@@ -4932,7 +4932,7 @@
   "key": "skechers",
   "name": "Skechers",
   "domain": "skechers.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "SKECHERS"
@@ -4955,7 +4955,7 @@
   "key": "jack_and_jones",
   "name": "Jack & Jones",
   "domain": "jackjones.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "Bestseller Fashion India",
@@ -4979,7 +4979,7 @@
   "key": "samsung",
   "name": "Samsung",
   "domain": "samsung.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "SAMSUNG",
@@ -4991,7 +4991,7 @@
   "key": "oneplus",
   "name": "OnePlus",
   "domain": "oneplus.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "ONEPLUS",
@@ -5003,7 +5003,7 @@
   "key": "xiaomi",
   "name": "Xiaomi",
   "domain": "mi.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "MI",
@@ -5016,7 +5016,7 @@
   "key": "shell",
   "name": "Shell",
   "domain": "shell.in",
-  "category": "cat_transport",
+  "category": "cat_transport_fuel",
   "region": "GLOBAL",
   "aliases": [
    "SHELL"
@@ -5050,7 +5050,7 @@
   "key": "marriott",
   "name": "Marriott",
   "domain": "marriott.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "MARRIOTT"
@@ -5061,7 +5061,7 @@
   "key": "youtube_music",
   "name": "YouTube Music",
   "domain": "music.youtube.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "GOOGLE YOUTUBE",
@@ -5073,7 +5073,7 @@
   "key": "cin_polis",
   "name": "Cinépolis",
   "domain": "cinepolisindia.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "GLOBAL",
   "aliases": [
    "CINEPOLIS",
@@ -5085,7 +5085,7 @@
   "key": "steam",
   "name": "Steam",
   "domain": "steampowered.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "STEAM",
@@ -5098,7 +5098,7 @@
   "key": "playstation_store",
   "name": "PlayStation Store",
   "domain": "playstation.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "PLAYSTATION NETWORK",
@@ -5370,7 +5370,7 @@
   "key": "apple_tv",
   "name": "Apple TV+",
   "domain": "tv.apple.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "APPLE.COM/BILL"
@@ -5381,7 +5381,7 @@
   "key": "disney",
   "name": "Disney+",
   "domain": "disneyplus.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "DISNEY PLUS",
@@ -5393,7 +5393,7 @@
   "key": "audible",
   "name": "Audible",
   "domain": "audible.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "AUDIBLE",
@@ -5405,7 +5405,7 @@
   "key": "xbox",
   "name": "Xbox",
   "domain": "xbox.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "MICROSOFT*XBOX",
@@ -5428,7 +5428,7 @@
   "key": "etihad_airways",
   "name": "Etihad Airways",
   "domain": "etihad.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "ETIHAD",
@@ -5440,7 +5440,7 @@
   "key": "singapore_airlines",
   "name": "Singapore Airlines",
   "domain": "singaporeair.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "SIA",
@@ -5452,7 +5452,7 @@
   "key": "lufthansa",
   "name": "Lufthansa",
   "domain": "lufthansa.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "LUFTHANSA"
@@ -5463,7 +5463,7 @@
   "key": "british_airways",
   "name": "British Airways",
   "domain": "britishairways.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "BA",
@@ -5475,7 +5475,7 @@
   "key": "turkish_airlines",
   "name": "Turkish Airlines",
   "domain": "turkishairlines.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "THY",
@@ -5487,7 +5487,7 @@
   "key": "airasia",
   "name": "AirAsia",
   "domain": "airasia.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "AIRASIA",
@@ -5499,7 +5499,7 @@
   "key": "flydubai",
   "name": "flydubai",
   "domain": "flydubai.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "FLYDUBAI"
@@ -5510,7 +5510,7 @@
   "key": "air_arabia",
   "name": "Air Arabia",
   "domain": "airarabia.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "AIR ARABIA"
@@ -5521,7 +5521,7 @@
   "key": "hilton",
   "name": "Hilton",
   "domain": "hilton.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "HILTON"
@@ -5532,7 +5532,7 @@
   "key": "ihg_hotels_and_resorts",
   "name": "IHG Hotels & Resorts",
   "domain": "ihg.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "HOLIDAY INN",
@@ -5567,7 +5567,7 @@
   "key": "grab",
   "name": "Grab",
   "domain": "grab.com",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "GLOBAL",
   "aliases": [
    "GRAB",
@@ -5616,7 +5616,7 @@
   "key": "ratnadeep_supermarket",
   "name": "Ratnadeep Supermarket",
   "domain": "ratnadeepretail.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "RATNADEEP",
@@ -5628,7 +5628,7 @@
   "key": "nilgiris",
   "name": "Nilgiris",
   "domain": "nilgiris1905.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "NILGIRIS",
@@ -5640,7 +5640,7 @@
   "key": "namdharis_fresh",
   "name": "Namdhari's Fresh",
   "domain": "namdharifresh.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "NAMDHARIS",
@@ -5652,7 +5652,7 @@
   "key": "dealshare",
   "name": "DealShare",
   "domain": "dealshare.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "DEALSHARE",
@@ -5664,7 +5664,7 @@
   "key": "tendercuts",
   "name": "TenderCuts",
   "domain": "tendercuts.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "TENDER CUTS",
@@ -5676,7 +5676,7 @@
   "key": "akshayakalpa",
   "name": "Akshayakalpa",
   "domain": "akshayakalpa.org",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "AKSHAYAKALPA"
@@ -5687,7 +5687,7 @@
   "key": "sids_farm",
   "name": "Sid's Farm",
   "domain": "sidsfarm.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "SIDS FARM"
@@ -5698,7 +5698,7 @@
   "key": "milky_mist",
   "name": "Milky Mist",
   "domain": "milkymist.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "MILKY MIST"
@@ -5709,7 +5709,7 @@
   "key": "milma",
   "name": "Milma",
   "domain": "milma.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "KCMMF",
@@ -5721,7 +5721,7 @@
   "key": "verka",
   "name": "Verka",
   "domain": "verka.coop",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "Milkfed Punjab",
@@ -5733,7 +5733,7 @@
   "key": "heritage_foods",
   "name": "Heritage Foods",
   "domain": "heritagefoods.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "HERITAGE DAIRY",
@@ -5745,7 +5745,7 @@
   "key": "eazydiner",
   "name": "EazyDiner",
   "domain": "eazydiner.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "EAZYDINER"
@@ -5756,7 +5756,7 @@
   "key": "oven_story_pizza",
   "name": "Oven Story Pizza",
   "domain": "ovenstory.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "OVENSTORY",
@@ -5768,7 +5768,7 @@
   "key": "freshmenu",
   "name": "FreshMenu",
   "domain": "freshmenu.com",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "FRESHMENU",
@@ -5780,7 +5780,7 @@
   "key": "eatfit",
   "name": "EatFit",
   "domain": "eatfit.in",
-  "category": "cat_food",
+  "category": "cat_food_delivery",
   "region": "IN",
   "aliases": [
    "Curefoods",
@@ -5792,7 +5792,7 @@
   "key": "barista",
   "name": "Barista",
   "domain": "baristacoffee.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "BARISTA",
@@ -5804,7 +5804,7 @@
   "key": "chai_sutta_bar",
   "name": "Chai Sutta Bar",
   "domain": "chaisuttabar.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "CHAI SUTTA BAR"
@@ -5815,7 +5815,7 @@
   "key": "sagar_ratna",
   "name": "Sagar Ratna",
   "domain": "sagarratna.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "Foodlink",
@@ -5827,7 +5827,7 @@
   "key": "sangeetha_veg_restaurant",
   "name": "Sangeetha Veg Restaurant",
   "domain": "sangeethavegrestaurant.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "SANGEETHA"
@@ -5838,7 +5838,7 @@
   "key": "murugan_idli_shop",
   "name": "Murugan Idli Shop",
   "domain": "muruganidlishop.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "MURUGAN IDLI"
@@ -5849,7 +5849,7 @@
   "key": "mavalli_tiffin_rooms",
   "name": "Mavalli Tiffin Rooms",
   "domain": "mavallitiffinrooms.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "MAVALLI TIFFIN ROOMS",
@@ -5861,7 +5861,7 @@
   "key": "dindigul_thalappakatti",
   "name": "Dindigul Thalappakatti",
   "domain": "thalappakatti.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "THALAPPAKATTI"
@@ -5872,7 +5872,7 @@
   "key": "pista_house",
   "name": "Pista House",
   "domain": "pistahouse.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "PISTA HOUSE"
@@ -5883,7 +5883,7 @@
   "key": "meghana_foods",
   "name": "Meghana Foods",
   "domain": "meghanafoods.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "MEGHANA FOODS"
@@ -5894,7 +5894,7 @@
   "key": "empire_restaurant",
   "name": "Empire Restaurant",
   "domain": "empirerestaurants.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "EMPIRE",
@@ -5906,7 +5906,7 @@
   "key": "biryani_by_kilo",
   "name": "Biryani By Kilo",
   "domain": "biryanibykilo.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BBK",
@@ -5919,7 +5919,7 @@
   "key": "biryani_blues",
   "name": "Biryani Blues",
   "domain": "biryaniblues.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BIRYANI BLUES"
@@ -5930,7 +5930,7 @@
   "key": "burger_singh",
   "name": "Burger Singh",
   "domain": "burgersingh.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BURGER SINGH"
@@ -5941,7 +5941,7 @@
   "key": "mojo_pizza",
   "name": "MOJO Pizza",
   "domain": "mojopizza.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "MOJO PIZZA",
@@ -5953,7 +5953,7 @@
   "key": "goli_vada_pav",
   "name": "Goli Vada Pav",
   "domain": "golivadapav.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "GOLI VADA PAV",
@@ -5965,7 +5965,7 @@
   "key": "jumboking",
   "name": "Jumboking",
   "domain": "jumboking.co.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "JUMBOKING",
@@ -5977,7 +5977,7 @@
   "key": "chinese_wok",
   "name": "Chinese Wok",
   "domain": "chinesewok.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "CHINESE WOK",
@@ -5989,7 +5989,7 @@
   "key": "mainland_china",
   "name": "Mainland China",
   "domain": "mainlandchinaindia.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "MAINLAND CHINA",
@@ -6001,7 +6001,7 @@
   "key": "farzi_cafe",
   "name": "Farzi Cafe",
   "domain": "farzicafe.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "FARZI CAFE",
@@ -6013,7 +6013,7 @@
   "key": "nirulas",
   "name": "Nirula's",
   "domain": "nirulas.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "NIRULAS"
@@ -6024,7 +6024,7 @@
   "key": "moti_mahal_delux",
   "name": "Moti Mahal Delux",
   "domain": "motimahal.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "MOTI MAHAL"
@@ -6035,7 +6035,7 @@
   "key": "rajdhani_thali",
   "name": "Rajdhani Thali",
   "domain": "rajdhani.co.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "RAJDHANI",
@@ -6047,7 +6047,7 @@
   "key": "cakezone",
   "name": "CakeZone",
   "domain": "cakezone.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "CAKE ZONE",
@@ -6059,7 +6059,7 @@
   "key": "winni",
   "name": "Winni",
   "domain": "winni.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "WINNI",
@@ -6071,7 +6071,7 @@
   "key": "karachi_bakery",
   "name": "Karachi Bakery",
   "domain": "karachibakery.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "KARACHI BAKERY"
@@ -6082,7 +6082,7 @@
   "key": "mad_over_donuts",
   "name": "Mad Over Donuts",
   "domain": "madoverdonuts.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "MAD OVER DONUTS",
@@ -6094,7 +6094,7 @@
   "key": "the_belgian_waffle_co",
   "name": "The Belgian Waffle Co.",
   "domain": "belgianwaffle.co.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "BELGIAN WAFFLE",
@@ -6106,7 +6106,7 @@
   "key": "frozen_bottle",
   "name": "Frozen Bottle",
   "domain": "frozenbottle.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "FROZEN BOTTLE"
@@ -6117,7 +6117,7 @@
   "key": "keventers",
   "name": "Keventers",
   "domain": "keventers.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "KEVENTERS"
@@ -6128,7 +6128,7 @@
   "key": "mio_amore",
   "name": "Mio Amore",
   "domain": "mioamore.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "Kolkata Bakers",
@@ -6140,7 +6140,7 @@
   "key": "kanti_sweets",
   "name": "Kanti Sweets",
   "domain": "kantisweets.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "KANTI SWEETS"
@@ -6151,7 +6151,7 @@
   "key": "anand_sweets",
   "name": "Anand Sweets",
   "domain": "anandsweets.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "ANAND SWEETS"
@@ -6162,7 +6162,7 @@
   "key": "sri_krishna_sweets",
   "name": "Sri Krishna Sweets",
   "domain": "srikrishnasweets.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "SKS",
@@ -6174,7 +6174,7 @@
   "key": "grand_sweets",
   "name": "Grand Sweets",
   "domain": "grandsweets.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "GRAND SWEETS"
@@ -6185,7 +6185,7 @@
   "key": "chitale_bandhu",
   "name": "Chitale Bandhu",
   "domain": "chitalebandhu.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "CHITALE",
@@ -6197,7 +6197,7 @@
   "key": "havmor",
   "name": "Havmor",
   "domain": "havmor.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "HAVMOR"
@@ -6208,7 +6208,7 @@
   "key": "vadilal",
   "name": "Vadilal",
   "domain": "vadilalicecreams.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "VADILAL"
@@ -6219,7 +6219,7 @@
   "key": "cream_stone",
   "name": "Cream Stone",
   "domain": "creamstone.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "CREAM STONE",
@@ -6231,7 +6231,7 @@
   "key": "ibaco",
   "name": "Ibaco",
   "domain": "ibaco.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "Hatsun Agro",
@@ -6243,7 +6243,7 @@
   "key": "hocco",
   "name": "Hocco",
   "domain": "hocco.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "HOCCO"
@@ -6254,7 +6254,7 @@
   "key": "arun_ice_creams",
   "name": "Arun Ice Creams",
   "domain": "arunicecreams.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "ARUN ICE CREAM",
@@ -6266,7 +6266,7 @@
   "key": "living_liquidz",
   "name": "Living Liquidz",
   "domain": "livingliquidz.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "LIVING LIQUIDZ"
@@ -6277,7 +6277,7 @@
   "key": "bevco",
   "name": "BEVCO",
   "domain": "ksbc.co.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "BEVCO",
@@ -6290,7 +6290,7 @@
   "key": "msil",
   "name": "MSIL",
   "domain": "msilonline.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "MSIL",
@@ -6302,7 +6302,7 @@
   "key": "hipbar",
   "name": "HipBar",
   "domain": "hipbar.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "HIPBAR"
@@ -6453,7 +6453,7 @@
   "key": "v_mart",
   "name": "V-Mart",
   "domain": "vmart.co.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "V-Mart Retail",
@@ -6465,7 +6465,7 @@
   "key": "mochi",
   "name": "Mochi",
   "domain": "mochishoes.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "MOCHI",
@@ -6477,7 +6477,7 @@
   "key": "liberty",
   "name": "Liberty",
   "domain": "libertyshoesonline.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "LIBERTY SHOES"
@@ -6500,7 +6500,7 @@
   "key": "relaxo",
   "name": "Relaxo",
   "domain": "relaxofootwear.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "RELAXO",
@@ -6512,7 +6512,7 @@
   "key": "red_tape",
   "name": "Red Tape",
   "domain": "redtape.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "REDTAPE",
@@ -6535,7 +6535,7 @@
   "key": "blackberrys",
   "name": "Blackberrys",
   "domain": "blackberrys.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "BLACKBERRYS"
@@ -6546,7 +6546,7 @@
   "key": "monte_carlo",
   "name": "Monte Carlo",
   "domain": "montecarlo.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "MONTE CARLO"
@@ -6557,7 +6557,7 @@
   "key": "spykar",
   "name": "Spykar",
   "domain": "spykar.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "SPYKAR"
@@ -6568,7 +6568,7 @@
   "key": "mufti",
   "name": "Mufti",
   "domain": "muftijeans.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "Credo Brands",
@@ -6580,7 +6580,7 @@
   "key": "clovia",
   "name": "Clovia",
   "domain": "clovia.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "CLOVIA"
@@ -6591,7 +6591,7 @@
   "key": "rare_rabbit",
   "name": "Rare Rabbit",
   "domain": "thehouseofrare.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "House of Rare",
@@ -6603,7 +6603,7 @@
   "key": "aurelia",
   "name": "Aurelia",
   "domain": "shopaurelia.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "AURELIA",
@@ -6615,7 +6615,7 @@
   "key": "global_desi",
   "name": "Global Desi",
   "domain": "globaldesi.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "GLOBAL DESI"
@@ -6626,7 +6626,7 @@
   "key": "libas",
   "name": "Libas",
   "domain": "libas.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "LIBAS"
@@ -6637,7 +6637,7 @@
   "key": "soch",
   "name": "Soch",
   "domain": "soch.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "SOCH"
@@ -6648,7 +6648,7 @@
   "key": "taneira",
   "name": "Taneira",
   "domain": "taneira.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "TANEIRA",
@@ -6660,7 +6660,7 @@
   "key": "nalli",
   "name": "Nalli",
   "domain": "nalli.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "NALLI",
@@ -6672,7 +6672,7 @@
   "key": "pothys",
   "name": "Pothys",
   "domain": "pothys.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "POTHYS"
@@ -6683,7 +6683,7 @@
   "key": "the_chennai_silks",
   "name": "The Chennai Silks",
   "domain": "thechennaisilks.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "CHENNAI SILKS"
@@ -6694,7 +6694,7 @@
   "key": "wildcraft",
   "name": "Wildcraft",
   "domain": "wildcraft.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "WILDCRAFT"
@@ -6926,7 +6926,7 @@
   "key": "fire_boltt",
   "name": "Fire-Boltt",
   "domain": "fireboltt.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "FIRE BOLTT"
@@ -6937,7 +6937,7 @@
   "key": "havells",
   "name": "Havells",
   "domain": "havells.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "HAVELLS",
@@ -6949,7 +6949,7 @@
   "key": "poorvika",
   "name": "Poorvika",
   "domain": "poorvika.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "POORVIKA",
@@ -6961,7 +6961,7 @@
   "key": "sangeetha_mobiles",
   "name": "Sangeetha Mobiles",
   "domain": "sangeethamobiles.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "SANGEETHA MOBILES"
@@ -6972,7 +6972,7 @@
   "key": "bajaj_electronics",
   "name": "Bajaj Electronics",
   "domain": "bajajelectronics.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "BAJAJ ELECTRONICS"
@@ -7190,7 +7190,7 @@
   "key": "meru",
   "name": "Meru",
   "domain": "meru.in",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "IN",
   "aliases": [
    "MERU",
@@ -7213,7 +7213,7 @@
   "key": "kochi_metro",
   "name": "Kochi Metro",
   "domain": "kochimetro.org",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "KMRL",
@@ -7225,7 +7225,7 @@
   "key": "pune_metro",
   "name": "Pune Metro",
   "domain": "punemetrorail.org",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "MAHA METRO",
@@ -7237,7 +7237,7 @@
   "key": "kolkata_metro",
   "name": "Kolkata Metro",
   "domain": "mtp.indianrailways.gov.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "METRO RAILWAY KOLKATA"
@@ -7248,7 +7248,7 @@
   "key": "chalo",
   "name": "Chalo",
   "domain": "chalo.com",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "CHALO"
@@ -7259,7 +7259,7 @@
   "key": "tnstc",
   "name": "TNSTC",
   "domain": "tnstc.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "SETC",
@@ -7271,7 +7271,7 @@
   "key": "msrtc",
   "name": "MSRTC",
   "domain": "msrtc.maharashtra.gov.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "MSRTC"
@@ -7282,7 +7282,7 @@
   "key": "apsrtc",
   "name": "APSRTC",
   "domain": "apsrtconline.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "APSRTC"
@@ -7293,7 +7293,7 @@
   "key": "tgsrtc",
   "name": "TGSRTC",
   "domain": "tgsrtcbus.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "TGSRTC",
@@ -7305,7 +7305,7 @@
   "key": "bmtc",
   "name": "BMTC",
   "domain": "mybmtc.karnataka.gov.in",
-  "category": "cat_transport",
+  "category": "cat_transport_metro_and_bus",
   "region": "IN",
   "aliases": [
    "BMTC"
@@ -7327,7 +7327,7 @@
   "key": "ola_electric",
   "name": "Ola Electric",
   "domain": "olaelectric.com",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "IN",
   "aliases": [
    "OLA ELECTRIC"
@@ -7349,7 +7349,7 @@
   "key": "railyatri",
   "name": "RailYatri",
   "domain": "railyatri.in",
-  "category": "cat_travel",
+  "category": "cat_travel_trains",
   "region": "IN",
   "aliases": [
    "RAILYATRI"
@@ -7415,7 +7415,7 @@
   "key": "itc_hotels",
   "name": "ITC Hotels",
   "domain": "itchotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "ITC HOTELS"
@@ -7426,7 +7426,7 @@
   "key": "the_oberoi",
   "name": "The Oberoi",
   "domain": "oberoihotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "OBEROI"
@@ -7437,7 +7437,7 @@
   "key": "the_leela",
   "name": "The Leela",
   "domain": "theleela.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "LEELA"
@@ -7448,7 +7448,7 @@
   "key": "ginger",
   "name": "Ginger",
   "domain": "gingerhotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "GINGER HOTELS"
@@ -7459,7 +7459,7 @@
   "key": "lemon_tree",
   "name": "Lemon Tree",
   "domain": "lemontreehotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "LEMON TREE"
@@ -7470,7 +7470,7 @@
   "key": "club_mahindra",
   "name": "Club Mahindra",
   "domain": "clubmahindra.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "CLUB MAHINDRA"
@@ -7481,7 +7481,7 @@
   "key": "zostel",
   "name": "Zostel",
   "domain": "zostel.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "IN",
   "aliases": [
    "ZOSTEL"
@@ -7492,7 +7492,7 @@
   "key": "hathway",
   "name": "Hathway",
   "domain": "hathway.com",
-  "category": "cat_bills",
+  "category": "cat_bills_internet",
   "region": "IN",
   "aliases": [
    "HATHWAY"
@@ -7503,7 +7503,7 @@
   "key": "excitel",
   "name": "Excitel",
   "domain": "excitel.com",
-  "category": "cat_bills",
+  "category": "cat_bills_internet",
   "region": "IN",
   "aliases": [
    "EXCITEL"
@@ -7514,7 +7514,7 @@
   "key": "d2h",
   "name": "d2h",
   "domain": "d2h.com",
-  "category": "cat_bills",
+  "category": "cat_bills_dth",
   "region": "IN",
   "aliases": [
    "D2H",
@@ -7526,7 +7526,7 @@
   "key": "sun_direct",
   "name": "Sun Direct",
   "domain": "sundirect.in",
-  "category": "cat_bills",
+  "category": "cat_bills_dth",
   "region": "IN",
   "aliases": [
    "SUN DIRECT"
@@ -7537,7 +7537,7 @@
   "key": "tgnpdcl",
   "name": "TGNPDCL",
   "domain": "tgnpdcl.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "TGNPDCL",
@@ -7549,7 +7549,7 @@
   "key": "apspdcl",
   "name": "APSPDCL",
   "domain": "apspdcl.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "APSPDCL"
@@ -7560,7 +7560,7 @@
   "key": "apepdcl",
   "name": "APEPDCL",
   "domain": "apeasternpower.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "APEPDCL"
@@ -7571,7 +7571,7 @@
   "key": "noida_power",
   "name": "Noida Power",
   "domain": "noidapower.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "NOIDA POWER",
@@ -7583,7 +7583,7 @@
   "key": "pspcl",
   "name": "PSPCL",
   "domain": "pspcl.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "PSPCL"
@@ -7594,7 +7594,7 @@
   "key": "uhbvn",
   "name": "UHBVN",
   "domain": "uhbvn.org.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "UHBVN"
@@ -7605,7 +7605,7 @@
   "key": "dhbvn",
   "name": "DHBVN",
   "domain": "dhbvn.org.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "DHBVN"
@@ -7616,7 +7616,7 @@
   "key": "jvvnl",
   "name": "JVVNL",
   "domain": "energy.rajasthan.gov.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "JAIPUR VIDYUT",
@@ -7628,7 +7628,7 @@
   "key": "dgvcl",
   "name": "DGVCL",
   "domain": "dgvcl.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "DGVCL"
@@ -7639,7 +7639,7 @@
   "key": "mgvcl",
   "name": "MGVCL",
   "domain": "mgvcl.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "MGVCL"
@@ -7650,7 +7650,7 @@
   "key": "ugvcl",
   "name": "UGVCL",
   "domain": "ugvcl.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "UGVCL"
@@ -7661,7 +7661,7 @@
   "key": "pgvcl",
   "name": "PGVCL",
   "domain": "pgvcl.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "PGVCL"
@@ -7672,7 +7672,7 @@
   "key": "mp_madhya_kshetra_vidyut",
   "name": "MP Madhya Kshetra Vidyut",
   "domain": "portal.mpcz.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "MPCZ",
@@ -7684,7 +7684,7 @@
   "key": "cspdcl",
   "name": "CSPDCL",
   "domain": "cspdcl.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "CSPDCL"
@@ -7695,7 +7695,7 @@
   "key": "tpcodl",
   "name": "TPCODL",
   "domain": "tpcentralodisha.com",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "TP CENTRAL ODISHA",
@@ -7707,7 +7707,7 @@
   "key": "sbpdcl",
   "name": "SBPDCL",
   "domain": "sbpdcl.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "SBPDCL"
@@ -7729,7 +7729,7 @@
   "key": "upcl",
   "name": "UPCL",
   "domain": "upcl.org",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "UPCL"
@@ -7740,7 +7740,7 @@
   "key": "apdcl",
   "name": "APDCL",
   "domain": "apdcl.org",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "APDCL"
@@ -7751,7 +7751,7 @@
   "key": "gujarat_gas",
   "name": "Gujarat Gas",
   "domain": "gujaratgas.com",
-  "category": "cat_bills",
+  "category": "cat_bills_gas",
   "region": "IN",
   "aliases": [
    "GUJARAT GAS"
@@ -7762,7 +7762,7 @@
   "key": "adani_total_gas",
   "name": "Adani Total Gas",
   "domain": "adanigas.com",
-  "category": "cat_bills",
+  "category": "cat_bills_gas",
   "region": "IN",
   "aliases": [
    "ADANI TOTAL GAS",
@@ -7774,7 +7774,7 @@
   "key": "bwssb",
   "name": "BWSSB",
   "domain": "bwssb.karnataka.gov.in",
-  "category": "cat_bills",
+  "category": "cat_bills_water",
   "region": "IN",
   "aliases": [
    "BWSSB"
@@ -7785,7 +7785,7 @@
   "key": "delhi_jal_board",
   "name": "Delhi Jal Board",
   "domain": "delhijalboard.delhi.gov.in",
-  "category": "cat_bills",
+  "category": "cat_bills_water",
   "region": "IN",
   "aliases": [
    "DELHI JAL BOARD",
@@ -7797,7 +7797,7 @@
   "key": "hmwssb",
   "name": "HMWSSB",
   "domain": "hyderabadwater.gov.in",
-  "category": "cat_bills",
+  "category": "cat_bills_water",
   "region": "IN",
   "aliases": [
    "HMWSSB"
@@ -7921,7 +7921,7 @@
   "key": "hoichoi",
   "name": "Hoichoi",
   "domain": "hoichoi.tv",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "HOICHOI",
@@ -7933,7 +7933,7 @@
   "key": "shemaroome",
   "name": "ShemarooMe",
   "domain": "shemaroome.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "SHEMAROOME",
@@ -7945,7 +7945,7 @@
   "key": "etv_win",
   "name": "ETV Win",
   "domain": "etvwin.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "ETVWIN",
@@ -7957,7 +7957,7 @@
   "key": "manorama_max",
   "name": "Manorama Max",
   "domain": "manoramamax.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "MANORAMAMAX"
@@ -7968,7 +7968,7 @@
   "key": "airtel_xstream_play",
   "name": "Airtel Xstream Play",
   "domain": "airtelxstream.in",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "AIRTEL XSTREAM",
@@ -7980,7 +7980,7 @@
   "key": "gaana",
   "name": "Gaana",
   "domain": "gaana.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "GAANA",
@@ -7992,7 +7992,7 @@
   "key": "miraj_cinemas",
   "name": "Miraj Cinemas",
   "domain": "mirajcinemas.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "MIRAJ CINEMAS"
@@ -8003,7 +8003,7 @@
   "key": "ags_cinemas",
   "name": "AGS Cinemas",
   "domain": "agscinemas.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "AGS CINEMAS",
@@ -8015,7 +8015,7 @@
   "key": "ticketnew",
   "name": "TicketNew",
   "domain": "ticketnew.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "TICKETNEW"
@@ -8026,7 +8026,7 @@
   "key": "imagicaa",
   "name": "Imagicaa",
   "domain": "imagicaaworld.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "IMAGICAA",
@@ -8038,7 +8038,7 @@
   "key": "esselworld",
   "name": "EsselWorld",
   "domain": "esselworld.in",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "ESSELWORLD",
@@ -8050,7 +8050,7 @@
   "key": "ramoji_film_city",
   "name": "Ramoji Film City",
   "domain": "ramojifilmcity.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_movies_and_events",
   "region": "IN",
   "aliases": [
    "RAMOJI FILM CITY"
@@ -8061,7 +8061,7 @@
   "key": "playo",
   "name": "Playo",
   "domain": "playo.co",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "PLAYO",
@@ -8073,7 +8073,7 @@
   "key": "hindustan_times",
   "name": "Hindustan Times",
   "domain": "hindustantimes.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "HT DIGITAL",
@@ -8085,7 +8085,7 @@
   "key": "the_indian_express",
   "name": "The Indian Express",
   "domain": "indianexpress.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "Express Network",
@@ -8097,7 +8097,7 @@
   "key": "mint",
   "name": "Mint",
   "domain": "livemint.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "HT MEDIA",
@@ -8109,7 +8109,7 @@
   "key": "business_standard",
   "name": "Business Standard",
   "domain": "business-standard.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "BUSINESS STANDARD"
@@ -8120,7 +8120,7 @@
   "key": "dainik_bhaskar",
   "name": "Dainik Bhaskar",
   "domain": "bhaskar.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "DAINIK BHASKAR",
@@ -8132,7 +8132,7 @@
   "key": "malayala_manorama",
   "name": "Malayala Manorama",
   "domain": "manoramaonline.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "MALAYALA MANORAMA"
@@ -8143,7 +8143,7 @@
   "key": "truemeds",
   "name": "Truemeds",
   "domain": "truemeds.in",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "TRUEMEDS"
@@ -8154,7 +8154,7 @@
   "key": "frank_ross_pharmacy",
   "name": "Frank Ross Pharmacy",
   "domain": "frankrosspharmacy.com",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "FRANK ROSS"
@@ -8165,7 +8165,7 @@
   "key": "davaindia",
   "name": "Davaindia",
   "domain": "davaindia.com",
-  "category": "cat_health",
+  "category": "cat_health_pharmacy",
   "region": "IN",
   "aliases": [
    "DAVAINDIA",
@@ -8177,7 +8177,7 @@
   "key": "orange_health",
   "name": "Orange Health",
   "domain": "orangehealth.in",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "ORANGE HEALTH"
@@ -8188,7 +8188,7 @@
   "key": "neuberg_diagnostics",
   "name": "Neuberg Diagnostics",
   "domain": "neubergdiagnostics.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "NEUBERG"
@@ -8199,7 +8199,7 @@
   "key": "vijaya_diagnostic",
   "name": "Vijaya Diagnostic",
   "domain": "vijayadiagnostic.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "VIJAYA DIAGNOSTIC"
@@ -8210,7 +8210,7 @@
   "key": "suburban_diagnostics",
   "name": "Suburban Diagnostics",
   "domain": "suburbandiagnostics.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "SUBURBAN DIAGNOSTICS"
@@ -8221,7 +8221,7 @@
   "key": "pathkind_labs",
   "name": "Pathkind Labs",
   "domain": "pathkindlabs.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "PATHKIND"
@@ -8232,7 +8232,7 @@
   "key": "aarthi_scans",
   "name": "Aarthi Scans",
   "domain": "aarthiscan.com",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "AARTHI SCANS"
@@ -8243,7 +8243,7 @@
   "key": "kims_hospitals",
   "name": "KIMS Hospitals",
   "domain": "kimshospitals.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "KIMS",
@@ -8255,7 +8255,7 @@
   "key": "care_hospitals",
   "name": "CARE Hospitals",
   "domain": "carehospitals.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "CARE HOSPITALS"
@@ -8266,7 +8266,7 @@
   "key": "yashoda_hospitals",
   "name": "Yashoda Hospitals",
   "domain": "yashodahospitals.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "YASHODA HOSPITAL"
@@ -8277,7 +8277,7 @@
   "key": "aig_hospitals",
   "name": "AIG Hospitals",
   "domain": "aighospitals.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "AIG HOSPITALS",
@@ -8289,7 +8289,7 @@
   "key": "kauvery_hospital",
   "name": "Kauvery Hospital",
   "domain": "kauveryhospital.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "KAUVERY"
@@ -8300,7 +8300,7 @@
   "key": "rainbow_childrens_hospital",
   "name": "Rainbow Children's Hospital",
   "domain": "rainbowhospitals.in",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "RAINBOW CHILDRENS",
@@ -8312,7 +8312,7 @@
   "key": "cloudnine_hospital",
   "name": "Cloudnine Hospital",
   "domain": "cloudninecare.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "CLOUDNINE",
@@ -8324,7 +8324,7 @@
   "key": "motherhood_hospitals",
   "name": "Motherhood Hospitals",
   "domain": "motherhoodindia.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "MOTHERHOOD"
@@ -8335,7 +8335,7 @@
   "key": "kokilaben_hospital",
   "name": "Kokilaben Hospital",
   "domain": "kokilabenhospital.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "KOKILABEN DHIRUBHAI AMBANI"
@@ -8346,7 +8346,7 @@
   "key": "lilavati_hospital",
   "name": "Lilavati Hospital",
   "domain": "lilavatihospital.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "LILAVATI HOSPITAL"
@@ -8357,7 +8357,7 @@
   "key": "p_d_hinduja_hospital",
   "name": "P. D. Hinduja Hospital",
   "domain": "hindujahospital.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "HINDUJA HOSPITAL"
@@ -8368,7 +8368,7 @@
   "key": "ruby_hall_clinic",
   "name": "Ruby Hall Clinic",
   "domain": "rubyhall.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "RUBY HALL"
@@ -8379,7 +8379,7 @@
   "key": "sir_ganga_ram_hospital",
   "name": "Sir Ganga Ram Hospital",
   "domain": "sgrh.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "SIR GANGA RAM"
@@ -8390,7 +8390,7 @@
   "key": "sankara_nethralaya",
   "name": "Sankara Nethralaya",
   "domain": "sankaranethralaya.org",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "SANKARA NETHRALAYA"
@@ -8401,7 +8401,7 @@
   "key": "dr_agarwals_eye_hospital",
   "name": "Dr. Agarwal's Eye Hospital",
   "domain": "dragarwal.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "DR AGARWALS",
@@ -8413,7 +8413,7 @@
   "key": "clove_dental",
   "name": "Clove Dental",
   "domain": "clovedental.in",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "CLOVE DENTAL"
@@ -8424,7 +8424,7 @@
   "key": "pristyn_care",
   "name": "Pristyn Care",
   "domain": "pristyncare.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "PRISTYN CARE"
@@ -8435,7 +8435,7 @@
   "key": "dr_batras",
   "name": "Dr Batra's",
   "domain": "drbatras.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "DR BATRAS"
@@ -8446,7 +8446,7 @@
   "key": "fittr",
   "name": "Fittr",
   "domain": "fittr.com",
-  "category": "cat_health",
+  "category": "cat_health_fitness",
   "region": "IN",
   "aliases": [
    "FITTR",
@@ -8458,7 +8458,7 @@
   "key": "ultrahuman",
   "name": "Ultrahuman",
   "domain": "ultrahuman.com",
-  "category": "cat_health",
+  "category": "cat_health_fitness",
   "region": "IN",
   "aliases": [
    "ULTRAHUMAN"
@@ -8469,7 +8469,7 @@
   "key": "habuild",
   "name": "Habuild",
   "domain": "habuild.in",
-  "category": "cat_health",
+  "category": "cat_health_fitness",
   "region": "IN",
   "aliases": [
    "HABUILD"
@@ -8480,7 +8480,7 @@
   "key": "art_of_living",
   "name": "Art of Living",
   "domain": "artofliving.org",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "ART OF LIVING",
@@ -8492,7 +8492,7 @@
   "key": "isha_foundation",
   "name": "Isha Foundation",
   "domain": "isha.sadhguru.org",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "ISHA FOUNDATION",
@@ -8944,7 +8944,7 @@
   "key": "rolls_mania",
   "name": "Rolls Mania",
   "domain": "rollsmania.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "ROLLS MANIA"
@@ -8955,7 +8955,7 @@
   "key": "mamagoto",
   "name": "Mamagoto",
   "domain": "mamagoto.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "Gastro Pub",
@@ -8967,7 +8967,7 @@
   "key": "burma_burma",
   "name": "Burma Burma",
   "domain": "burmaburma.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BURMA BURMA"
@@ -8978,7 +8978,7 @@
   "key": "the_bombay_canteen",
   "name": "The Bombay Canteen",
   "domain": "thebombaycanteen.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BOMBAY CANTEEN",
@@ -8990,7 +8990,7 @@
   "key": "california_burrito",
   "name": "California Burrito",
   "domain": "californiaburrito.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "CALIFORNIA BURRITO"
@@ -9001,7 +9001,7 @@
   "key": "ohris",
   "name": "Ohri's",
   "domain": "ohris.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "OHRIS"
@@ -9012,7 +9012,7 @@
   "key": "cafe_niloufer",
   "name": "Cafe Niloufer",
   "domain": "cafeniloufer.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "CAFE NILOUFER",
@@ -9024,7 +9024,7 @@
   "key": "bhojohori_manna",
   "name": "Bhojohori Manna",
   "domain": "bhojohorimanna.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "BHOJOHORI MANNA"
@@ -9035,7 +9035,7 @@
   "key": "big_chill_cafe",
   "name": "Big Chill Cafe",
   "domain": "bigchillcafe.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "IN",
   "aliases": [
    "BIG CHILL"
@@ -9046,7 +9046,7 @@
   "key": "paragon_restaurant",
   "name": "Paragon Restaurant",
   "domain": "paragonrestaurant.net",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "PARAGON RESTAURANT"
@@ -9057,7 +9057,7 @@
   "key": "pizzaexpress",
   "name": "PizzaExpress",
   "domain": "pizzaexpress.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "PIZZA EXPRESS"
@@ -9068,7 +9068,7 @@
   "key": "vithal_kamats",
   "name": "Vithal Kamats",
   "domain": "vithalkamats.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "IN",
   "aliases": [
    "KAMATS",
@@ -9080,7 +9080,7 @@
   "key": "supplyco",
   "name": "Supplyco",
   "domain": "supplycokerala.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "Kerala State Civil Supplies",
@@ -9092,7 +9092,7 @@
   "key": "kovai_pazhamudir_nilayam",
   "name": "Kovai Pazhamudir Nilayam",
   "domain": "kpnfresh.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "KOVAI PAZHAMUDIR",
@@ -9104,7 +9104,7 @@
   "key": "fipola",
   "name": "Fipola",
   "domain": "fipola.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_meat_and_dairy",
   "region": "IN",
   "aliases": [
    "FIPOLA"
@@ -9115,7 +9115,7 @@
   "key": "saravana_stores",
   "name": "Saravana Stores",
   "domain": "saravanastores.net",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "SARAVANA SELVARATHNAM",
@@ -9127,7 +9127,7 @@
   "key": "the_whole_truth",
   "name": "The Whole Truth",
   "domain": "thewholetruthfoods.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "IN",
   "aliases": [
    "Fitshit Health Solutions",
@@ -9150,7 +9150,7 @@
   "key": "kumaran_silks",
   "name": "Kumaran Silks",
   "domain": "kumaransilks.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "IN",
   "aliases": [
    "KUMARAN SILKS"
@@ -9240,7 +9240,7 @@
   "key": "lot_mobiles",
   "name": "LOT Mobiles",
   "domain": "lotmobiles.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "LOT MOBILES"
@@ -9251,7 +9251,7 @@
   "key": "big_c_mobiles",
   "name": "Big C Mobiles",
   "domain": "bigc.co.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "BIG C",
@@ -9275,7 +9275,7 @@
   "key": "motorola",
   "name": "Motorola",
   "domain": "motorola.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "IN",
   "aliases": [
    "MOTOROLA"
@@ -9322,7 +9322,7 @@
   "key": "healthkart",
   "name": "HealthKart",
   "domain": "healthkart.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "Bright Lifecare",
@@ -9334,7 +9334,7 @@
   "key": "muscleblaze",
   "name": "MuscleBlaze",
   "domain": "muscleblaze.com",
-  "category": "cat_health",
+  "category": "cat_health_doctor",
   "region": "IN",
   "aliases": [
    "MUSCLEBLAZE"
@@ -9345,7 +9345,7 @@
   "key": "apollo_diagnostics",
   "name": "Apollo Diagnostics",
   "domain": "apollodiagnostics.in",
-  "category": "cat_health",
+  "category": "cat_health_lab_tests",
   "region": "IN",
   "aliases": [
    "APOLLO DIAGNOSTICS",
@@ -9357,7 +9357,7 @@
   "key": "fancode",
   "name": "FanCode",
   "domain": "fancode.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "IN",
   "aliases": [
    "Dream Sports",
@@ -9415,7 +9415,7 @@
   "key": "asianet_broadband",
   "name": "Asianet Broadband",
   "domain": "asianet.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_internet",
   "region": "IN",
   "aliases": [
    "ASIANET BROADBAND",
@@ -9427,7 +9427,7 @@
   "key": "nbpdcl",
   "name": "NBPDCL",
   "domain": "nbpdcl.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "NBPDCL",
@@ -9439,7 +9439,7 @@
   "key": "mp_paschim_kshetra_vidyut",
   "name": "MP Paschim Kshetra Vidyut",
   "domain": "mpwz.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "MPPKVVCL",
@@ -9451,7 +9451,7 @@
   "key": "mp_poorv_kshetra_vidyut",
   "name": "MP Poorv Kshetra Vidyut",
   "domain": "mpez.co.in",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "MPEZ",
@@ -9463,7 +9463,7 @@
   "key": "pvvnl",
   "name": "PVVNL",
   "domain": "pvvnl.org",
-  "category": "cat_bills",
+  "category": "cat_bills_electricity",
   "region": "IN",
   "aliases": [
    "PASCHIMANCHAL VIDYUT",
@@ -9475,7 +9475,7 @@
   "key": "chennai_metrowater",
   "name": "Chennai Metrowater",
   "domain": "chennaimetrowater.tn.gov.in",
-  "category": "cat_bills",
+  "category": "cat_bills_water",
   "region": "IN",
   "aliases": [
    "CHENNAI METRO WATER",
@@ -9889,7 +9889,7 @@
   "key": "sbi_securities",
   "name": "SBI Securities",
   "domain": "sbisecurities.in",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "SBI SECURITIES",
@@ -9901,7 +9901,7 @@
   "key": "axis_direct",
   "name": "Axis Direct",
   "domain": "axisdirect.in",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "AXIS SECURITIES",
@@ -9913,7 +9913,7 @@
   "key": "kite_by_zerodha",
   "name": "Kite by Zerodha",
   "domain": "kite.zerodha.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "KITE"
@@ -9924,7 +9924,7 @@
   "key": "scripbox",
   "name": "Scripbox",
   "domain": "scripbox.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "SCRIPBOX"
@@ -9935,7 +9935,7 @@
   "key": "motilal_oswal_mutual_fund",
   "name": "Motilal Oswal Mutual Fund",
   "domain": "motilaloswalmf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "MOTILAL OSWAL MF"
@@ -9946,7 +9946,7 @@
   "key": "tata_mutual_fund",
   "name": "Tata Mutual Fund",
   "domain": "tatamutualfund.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "TATA AMC",
@@ -9958,7 +9958,7 @@
   "key": "franklin_templeton_india",
   "name": "Franklin Templeton India",
   "domain": "franklintempletonindia.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "FRANKLIN TEMPLETON MF"
@@ -9969,7 +9969,7 @@
   "key": "edelweiss_mutual_fund",
   "name": "Edelweiss Mutual Fund",
   "domain": "edelweissmf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "EDELWEISS MF"
@@ -9980,7 +9980,7 @@
   "key": "canara_robeco_mutual_fund",
   "name": "Canara Robeco Mutual Fund",
   "domain": "canararobeco.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "CANARA ROBECO MF"
@@ -9991,7 +9991,7 @@
   "key": "bandhan_mutual_fund",
   "name": "Bandhan Mutual Fund",
   "domain": "bandhanmutual.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "BANDHAN AMC",
@@ -10003,7 +10003,7 @@
   "key": "navi_mutual_fund",
   "name": "Navi Mutual Fund",
   "domain": "navimutualfund.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "NAVI AMC",
@@ -10015,7 +10015,7 @@
   "key": "zerodha_fund_house",
   "name": "Zerodha Fund House",
   "domain": "zerodhafundhouse.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "ZERODHA AMC",
@@ -10027,7 +10027,7 @@
   "key": "mf_central",
   "name": "MF Central",
   "domain": "mfcentral.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "MFCENTRAL"
@@ -10038,7 +10038,7 @@
   "key": "nsdl",
   "name": "NSDL",
   "domain": "nsdl.co.in",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "NSDL"
@@ -10049,7 +10049,7 @@
   "key": "cdsl",
   "name": "CDSL",
   "domain": "cdslindia.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "CDSL"
@@ -10060,7 +10060,7 @@
   "key": "mmtc_pamp",
   "name": "MMTC-PAMP",
   "domain": "mmtcpamp.com",
-  "category": "cat_investments",
+  "category": "cat_investments_gold",
   "region": "IN",
   "aliases": [
    "MMTC PAMP",
@@ -10072,7 +10072,7 @@
   "key": "augmont",
   "name": "Augmont",
   "domain": "augmont.com",
-  "category": "cat_investments",
+  "category": "cat_investments_gold",
   "region": "IN",
   "aliases": [
    "AUGMONT",
@@ -10084,7 +10084,7 @@
   "key": "wazirx",
   "name": "WazirX",
   "domain": "wazirx.com",
-  "category": "cat_investments",
+  "category": "cat_investments_crypto",
   "region": "IN",
   "aliases": [
    "WAZIRX",
@@ -10096,7 +10096,7 @@
   "key": "mudrex",
   "name": "Mudrex",
   "domain": "mudrex.com",
-  "category": "cat_investments",
+  "category": "cat_investments_crypto",
   "region": "IN",
   "aliases": [
    "MUDREX"
@@ -10107,7 +10107,7 @@
   "key": "zebpay",
   "name": "ZebPay",
   "domain": "zebpay.com",
-  "category": "cat_investments",
+  "category": "cat_investments_crypto",
   "region": "IN",
   "aliases": [
    "ZEBPAY"
@@ -10118,7 +10118,7 @@
   "key": "lendenclub",
   "name": "LenDenClub",
   "domain": "lendenclub.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "INNOFIN SOLUTIONS",
@@ -10130,7 +10130,7 @@
   "key": "wint_wealth",
   "name": "Wint Wealth",
   "domain": "wintwealth.com",
-  "category": "cat_investments",
+  "category": "cat_investments_fds",
   "region": "IN",
   "aliases": [
    "WINT CAPITAL",
@@ -10142,7 +10142,7 @@
   "key": "jiraaf",
   "name": "Jiraaf",
   "domain": "jiraaf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_fds",
   "region": "IN",
   "aliases": [
    "JIRAAF"
@@ -10153,7 +10153,7 @@
   "key": "grip_invest",
   "name": "Grip Invest",
   "domain": "gripinvest.in",
-  "category": "cat_investments",
+  "category": "cat_investments_fds",
   "region": "IN",
   "aliases": [
    "GRIP",
@@ -10165,7 +10165,7 @@
   "key": "metro_cash_and_carry",
   "name": "Metro Cash & Carry",
   "domain": "metro.co.in",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "GLOBAL",
   "aliases": [
    "METRO CASH",
@@ -10177,7 +10177,7 @@
   "key": "spar_hypermarket",
   "name": "SPAR Hypermarket",
   "domain": "sparindia.com",
-  "category": "cat_groceries",
+  "category": "cat_groceries_supermarket",
   "region": "GLOBAL",
   "aliases": [
    "Max Hypermarket India",
@@ -10189,7 +10189,7 @@
   "key": "popeyes",
   "name": "Popeyes",
   "domain": "popeyes.in",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "Jubilant FoodWorks",
@@ -10201,7 +10201,7 @@
   "key": "krispy_kreme",
   "name": "Krispy Kreme",
   "domain": "krispykreme.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "GLOBAL",
   "aliases": [
    "Citymax Hotels",
@@ -10213,7 +10213,7 @@
   "key": "dunkin",
   "name": "Dunkin'",
   "domain": "dunkinindia.com",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "GLOBAL",
   "aliases": [
    "DUNKIN",
@@ -10226,7 +10226,7 @@
   "key": "tim_hortons",
   "name": "Tim Hortons",
   "domain": "timhortons.co.in",
-  "category": "cat_food",
+  "category": "cat_food_coffee_and_snacks",
   "region": "GLOBAL",
   "aliases": [
    "Gilly's Restaurants",
@@ -10238,7 +10238,7 @@
   "key": "anjappar",
   "name": "Anjappar",
   "domain": "anjappar.com",
-  "category": "cat_food",
+  "category": "cat_food_restaurants",
   "region": "GLOBAL",
   "aliases": [
    "ANJAPPAR",
@@ -10284,7 +10284,7 @@
   "key": "mango",
   "name": "Mango",
   "domain": "mango.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "MANGO"
@@ -10295,7 +10295,7 @@
   "key": "shein",
   "name": "Shein",
   "domain": "sheinindia.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "SHEIN"
@@ -10317,7 +10317,7 @@
   "key": "reebok",
   "name": "Reebok",
   "domain": "reebok.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "REEBOK"
@@ -10328,7 +10328,7 @@
   "key": "asics",
   "name": "Asics",
   "domain": "asics.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "ASICS"
@@ -10339,7 +10339,7 @@
   "key": "new_balance",
   "name": "New Balance",
   "domain": "newbalance.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "NEW BALANCE"
@@ -10350,7 +10350,7 @@
   "key": "crocs",
   "name": "Crocs",
   "domain": "crocs.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "CROCS"
@@ -10361,7 +10361,7 @@
   "key": "clarks",
   "name": "Clarks",
   "domain": "clarks.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "CLARKS"
@@ -10372,7 +10372,7 @@
   "key": "tommy_hilfiger",
   "name": "Tommy Hilfiger",
   "domain": "tommy.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "PVH Arvind",
@@ -10384,7 +10384,7 @@
   "key": "calvin_klein",
   "name": "Calvin Klein",
   "domain": "calvinklein.co.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "CALVIN KLEIN"
@@ -10395,7 +10395,7 @@
   "key": "vero_moda",
   "name": "Vero Moda",
   "domain": "veromoda.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "Bestseller Fashion India",
@@ -10407,7 +10407,7 @@
   "key": "only",
   "name": "Only",
   "domain": "only.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "Bestseller Fashion India",
@@ -10419,7 +10419,7 @@
   "key": "pepe_jeans",
   "name": "Pepe Jeans",
   "domain": "pepejeans.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_clothes",
   "region": "GLOBAL",
   "aliases": [
    "PEPE JEANS"
@@ -10476,7 +10476,7 @@
   "key": "realme",
   "name": "realme",
   "domain": "realme.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "REALME"
@@ -10487,7 +10487,7 @@
   "key": "nothing",
   "name": "Nothing",
   "domain": "nothing.tech",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "NOTHING TECHNOLOGY"
@@ -10498,7 +10498,7 @@
   "key": "sony",
   "name": "Sony",
   "domain": "sony.co.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "SONY",
@@ -10510,7 +10510,7 @@
   "key": "lg",
   "name": "LG",
   "domain": "lg.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "LG",
@@ -10522,7 +10522,7 @@
   "key": "dell",
   "name": "Dell",
   "domain": "dell.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "DELL",
@@ -10534,7 +10534,7 @@
   "key": "hp",
   "name": "HP",
   "domain": "hp.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "HP",
@@ -10546,7 +10546,7 @@
   "key": "lenovo",
   "name": "Lenovo",
   "domain": "lenovo.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "LENOVO",
@@ -10558,7 +10558,7 @@
   "key": "asus",
   "name": "ASUS",
   "domain": "asus.com",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "ASUS",
@@ -10570,7 +10570,7 @@
   "key": "philips",
   "name": "Philips",
   "domain": "philips.co.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "PHILIPS",
@@ -10582,7 +10582,7 @@
   "key": "dyson",
   "name": "Dyson",
   "domain": "dyson.in",
-  "category": "cat_shopping",
+  "category": "cat_shopping_electronics",
   "region": "GLOBAL",
   "aliases": [
    "DYSON",
@@ -10606,7 +10606,7 @@
   "key": "indrive",
   "name": "inDrive",
   "domain": "indrive.com",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "GLOBAL",
   "aliases": [
    "INDRIVE"
@@ -10672,7 +10672,7 @@
   "key": "vietjet_air",
   "name": "VietJet Air",
   "domain": "vietjetair.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "VIETJET"
@@ -10727,7 +10727,7 @@
   "key": "hyatt",
   "name": "Hyatt",
   "domain": "hyatt.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "HYATT"
@@ -10738,7 +10738,7 @@
   "key": "accor",
   "name": "Accor",
   "domain": "accor.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "ACCOR",
@@ -10751,7 +10751,7 @@
   "key": "radisson",
   "name": "Radisson",
   "domain": "radissonhotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "RADISSON"
@@ -10762,7 +10762,7 @@
   "key": "lionsgate_play",
   "name": "Lionsgate Play",
   "domain": "lionsgateplay.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "LIONSGATEPLAY"
@@ -10773,7 +10773,7 @@
   "key": "crunchyroll",
   "name": "Crunchyroll",
   "domain": "crunchyroll.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "CRUNCHYROLL"
@@ -10784,7 +10784,7 @@
   "key": "amazon_music",
   "name": "Amazon Music",
   "domain": "music.amazon.in",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "AMAZON MUSIC"
@@ -10795,7 +10795,7 @@
   "key": "timezone",
   "name": "Timezone",
   "domain": "timezonegames.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "TIMEZONE ENTERTAINMENT"
@@ -10806,7 +10806,7 @@
   "key": "epic_games",
   "name": "Epic Games",
   "domain": "epicgames.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "EPIC GAMES"
@@ -10817,7 +10817,7 @@
   "key": "call_of_duty_mobile",
   "name": "Call of Duty Mobile",
   "domain": "callofduty.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "ACTIVISION",
@@ -10829,7 +10829,7 @@
   "key": "valorant",
   "name": "Valorant",
   "domain": "playvalorant.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "RIOT GAMES",
@@ -10841,7 +10841,7 @@
   "key": "supercell",
   "name": "Supercell",
   "domain": "supercell.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "Clash of Clans",
@@ -10853,7 +10853,7 @@
   "key": "roblox",
   "name": "Roblox",
   "domain": "roblox.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "ROBLOX"
@@ -10864,7 +10864,7 @@
   "key": "minecraft",
   "name": "Minecraft",
   "domain": "minecraft.net",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "MINECRAFT",
@@ -10876,7 +10876,7 @@
   "key": "golds_gym",
   "name": "Gold's Gym",
   "domain": "goldsgym.in",
-  "category": "cat_health",
+  "category": "cat_health_fitness",
   "region": "GLOBAL",
   "aliases": [
    "GOLDS GYM"
@@ -10887,7 +10887,7 @@
   "key": "anytime_fitness",
   "name": "Anytime Fitness",
   "domain": "anytimefitness.co.in",
-  "category": "cat_health",
+  "category": "cat_health_fitness",
   "region": "GLOBAL",
   "aliases": [
    "ANYTIME FITNESS"
@@ -11132,7 +11132,7 @@
   "key": "nintendo_eshop",
   "name": "Nintendo eShop",
   "domain": "nintendo.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "NINTENDO",
@@ -11144,7 +11144,7 @@
   "key": "riot_games",
   "name": "Riot Games",
   "domain": "riotgames.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "RIOT GAMES",
@@ -11156,7 +11156,7 @@
   "key": "ea",
   "name": "EA",
   "domain": "ea.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_games",
   "region": "GLOBAL",
   "aliases": [
    "EA *",
@@ -11168,7 +11168,7 @@
   "key": "discord",
   "name": "Discord",
   "domain": "discord.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "DISCORD",
@@ -11180,7 +11180,7 @@
   "key": "patreon",
   "name": "Patreon",
   "domain": "patreon.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "PATREON",
@@ -11192,7 +11192,7 @@
   "key": "substack",
   "name": "Substack",
   "domain": "substack.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "SUBSTACK"
@@ -11203,7 +11203,7 @@
   "key": "the_new_york_times",
   "name": "The New York Times",
   "domain": "nytimes.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "NYT DIGITAL",
@@ -11215,7 +11215,7 @@
   "key": "the_economist",
   "name": "The Economist",
   "domain": "economist.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "ECONOMIST",
@@ -11227,7 +11227,7 @@
   "key": "chess_com",
   "name": "Chess.com",
   "domain": "chess.com",
-  "category": "cat_entertainment",
+  "category": "cat_entertainment_subscriptions",
   "region": "GLOBAL",
   "aliases": [
    "CHESS.COM"
@@ -11261,7 +11261,7 @@
   "key": "air_france",
   "name": "Air France",
   "domain": "airfrance.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "AIR FRANCE"
@@ -11272,7 +11272,7 @@
   "key": "klm",
   "name": "KLM",
   "domain": "klm.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "KLM"
@@ -11283,7 +11283,7 @@
   "key": "thai_airways",
   "name": "Thai Airways",
   "domain": "thaiairways.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "THAI AIRWAYS"
@@ -11294,7 +11294,7 @@
   "key": "cathay_pacific",
   "name": "Cathay Pacific",
   "domain": "cathaypacific.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "CATHAY PACIFIC"
@@ -11305,7 +11305,7 @@
   "key": "malaysia_airlines",
   "name": "Malaysia Airlines",
   "domain": "malaysiaairlines.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "MALAYSIA AIRLINES"
@@ -11316,7 +11316,7 @@
   "key": "scoot",
   "name": "Scoot",
   "domain": "flyscoot.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "FLYSCOOT",
@@ -11328,7 +11328,7 @@
   "key": "oman_air",
   "name": "Oman Air",
   "domain": "omanair.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "OMAN AIR"
@@ -11339,7 +11339,7 @@
   "key": "srilankan_airlines",
   "name": "SriLankan Airlines",
   "domain": "srilankan.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "SRILANKAN AIRLINES"
@@ -11350,7 +11350,7 @@
   "key": "united_airlines",
   "name": "United Airlines",
   "domain": "united.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "UNITED",
@@ -11362,7 +11362,7 @@
   "key": "virgin_atlantic",
   "name": "Virgin Atlantic",
   "domain": "virginatlantic.com",
-  "category": "cat_travel",
+  "category": "cat_travel_flights",
   "region": "GLOBAL",
   "aliases": [
    "VIRGIN ATLANTIC"
@@ -11373,7 +11373,7 @@
   "key": "hostelworld",
   "name": "Hostelworld",
   "domain": "hostelworld.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "HOSTELWORLD"
@@ -11384,7 +11384,7 @@
   "key": "hotels_com",
   "name": "Hotels.com",
   "domain": "hotels.com",
-  "category": "cat_travel",
+  "category": "cat_travel_hotels",
   "region": "GLOBAL",
   "aliases": [
    "HOTELS.COM"
@@ -11417,7 +11417,7 @@
   "key": "eurail",
   "name": "Eurail",
   "domain": "eurail.com",
-  "category": "cat_travel",
+  "category": "cat_travel_trains",
   "region": "GLOBAL",
   "aliases": [
    "EURAIL"
@@ -11428,7 +11428,7 @@
   "key": "trainline",
   "name": "Trainline",
   "domain": "thetrainline.com",
-  "category": "cat_travel",
+  "category": "cat_travel_trains",
   "region": "GLOBAL",
   "aliases": [
    "TRAINLINE"
@@ -11473,7 +11473,7 @@
   "key": "careem",
   "name": "Careem",
   "domain": "careem.com",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "GLOBAL",
   "aliases": [
    "CAREEM"
@@ -11484,7 +11484,7 @@
   "key": "bolt",
   "name": "Bolt",
   "domain": "bolt.eu",
-  "category": "cat_transport",
+  "category": "cat_transport_cabs_and_autos",
   "region": "GLOBAL",
   "aliases": [
    "BOLT",
@@ -11530,7 +11530,7 @@
   "key": "vested",
   "name": "Vested",
   "domain": "vestedfinance.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "GLOBAL",
   "aliases": [
    "VESTED",
@@ -11542,7 +11542,7 @@
   "key": "binance",
   "name": "Binance",
   "domain": "binance.com",
-  "category": "cat_investments",
+  "category": "cat_investments_crypto",
   "region": "GLOBAL",
   "aliases": [
    "BINANCE"
@@ -11553,7 +11553,7 @@
   "key": "interactive_brokers",
   "name": "Interactive Brokers",
   "domain": "interactivebrokers.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "GLOBAL",
   "aliases": [
    "IBKR",
@@ -11681,7 +11681,7 @@
   "key": "lic_mutual_fund",
   "name": "LIC Mutual Fund",
   "domain": "licmf.com",
-  "category": "cat_investments",
+  "category": "cat_investments_mutual_funds",
   "region": "IN",
   "aliases": [
    "LIC MUTUAL FUND"
@@ -11692,7 +11692,7 @@
   "key": "giottus",
   "name": "Giottus",
   "domain": "giottus.com",
-  "category": "cat_investments",
+  "category": "cat_investments_stocks",
   "region": "IN",
   "aliases": [
    "GIOTTUS"
@@ -11703,7 +11703,7 @@
   "key": "goldenpi",
   "name": "GoldenPi",
   "domain": "goldenpi.com",
-  "category": "cat_investments",
+  "category": "cat_investments_fds",
   "region": "IN",
   "aliases": [
    "GOLDENPI"
