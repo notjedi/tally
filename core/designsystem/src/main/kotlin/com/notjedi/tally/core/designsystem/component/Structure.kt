@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -99,6 +100,13 @@ fun TallyBottomSheet(
     LaunchedEffect(sheetState) {
         snapshotFlow { runCatching { sheetState.requireOffset() }.getOrNull() }.collect { movement.record(it) }
     }
+    // Picks inside the sheet close it with the slide-down first (see closeSheet), not by vanishing.
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val closer = remember(sheetState) {
+        SheetCloser { after ->
+            scope.launch { sheetState.hide() }.invokeOnCompletion { after() }
+        }
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -116,6 +124,7 @@ fun TallyBottomSheet(
             )
         },
     ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalSheetCloser provides closer) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().then(if (scrollable) Modifier.imePadding() else Modifier)) {
             Column(
                 Modifier.fillMaxWidth().weight(1f, fill = false)
@@ -132,6 +141,7 @@ fun TallyBottomSheet(
                 }
             }
         }
+    }
     }
 }
 
@@ -344,4 +354,19 @@ private fun rememberTallySheetState(skipPartiallyExpanded: Boolean, confirm: (Sh
 @Composable
 fun LoadingScreen() {
     Box(Modifier.fillMaxSize().background(TallyTheme.colors.background))
+}
+
+/** Closes the sheet it's inside with its slide-down animation, then runs [after]. */
+fun interface SheetCloser {
+    fun close(after: () -> Unit)
+}
+
+/** Inside a [TallyBottomSheet]: animate out first. Outside one: just run. */
+val LocalSheetCloser = androidx.compose.runtime.staticCompositionLocalOf { SheetCloser { it() } }
+
+/** Wrap a pick or Done inside a sheet: `closeSheet { onPick(x) }`. */
+@Composable
+fun rememberSheetClose(): (() -> Unit) -> Unit {
+    val closer = LocalSheetCloser.current
+    return remember(closer) { { after -> closer.close(after) } }
 }
