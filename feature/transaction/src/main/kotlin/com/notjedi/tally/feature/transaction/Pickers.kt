@@ -97,10 +97,24 @@ internal fun CategoryPickerSheet(
     TallyBottomSheet(
         onDismiss, title = "Category", scrollable = true,
         // A main category with sub-categories stays open for an optional sub; Done closes it.
-        footer = if (open != null) { { val closeSheet = rememberSheetClose(); TallyButton("Done", { closeSheet { onDismiss() } }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) } } else null,
+        // Done grows in with the sub-categories, so the sheet rises in one smooth motion (not a jump).
+        footer = {
+            val closeSheet = rememberSheetClose()
+            androidx.compose.animation.AnimatedVisibility(
+                open != null,
+                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), expandFrom = Alignment.Top) +
+                    androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), shrinkTowards = Alignment.Top) +
+                    androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(com.notjedi.tally.core.designsystem.motion.TallyMotion.FADE_OUT)),
+            ) {
+                TallyButton("Done", { closeSheet { onDismiss() } }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth())
+            }
+        },
     ) {
         val closeSheet = rememberSheetClose()
         mains.chunked(4).forEach { row ->
+          // A row and its sub-category panel share one slot, so the panel's gap animates with it.
+          Column {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { cat ->
                     val subs = subsOf[cat.id].orEmpty()
@@ -137,16 +151,17 @@ internal fun CategoryPickerSheet(
             val openCat = row.firstOrNull { it.id == open }
             androidx.compose.animation.AnimatedVisibility(
                 openCat != null,
-                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                // Reveal top-down, so the chips read in order as they appear.
+                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), expandFrom = Alignment.Top) +
                     androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
-                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), shrinkTowards = Alignment.Top) +
                     androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(com.notjedi.tally.core.designsystem.motion.TallyMotion.FADE_OUT)),
             ) {
                 var shown by remember { mutableStateOf(openCat) }
                 if (openCat != null) shown = openCat
                 val main = shown ?: return@AnimatedVisibility
                 Column(
-                    Modifier.fillMaxWidth().clip(TallyShapes.Control).background(c.surface).padding(12.dp),
+                    Modifier.padding(top = 14.dp).fillMaxWidth().clip(TallyShapes.Control).background(c.surface).padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -164,6 +179,7 @@ internal fun CategoryPickerSheet(
                     }
                 }
             }
+          }
         }
     }
 }
