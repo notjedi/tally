@@ -438,23 +438,9 @@ private fun CategorySheet(
             CategoryTile(emoji.trim().takeIf { it.isNotEmpty() }?.let { com.notjedi.tally.core.ui.EMOJI_PREFIX + it } ?: icon, tone, size = 56.dp, iconSize = 24.dp)
             TallyTextField(name, { name = it }, "Name", placeholder = if (parent != null) "Coffee" else "Pets", modifier = Modifier.weight(1f))
         }
-        TonePicker(tone, { tone = it })
-
-        Text("ICON", style = t.overline, color = c.contentTertiary)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            com.notjedi.tally.core.designsystem.component.TallySearchField(query, { query = it }, "Search icons", modifier = Modifier.weight(1f))
-            TallyTextField(
-                emoji, { v -> emoji = v.trim().let { e -> if (e.isEmpty()) "" else e.substring(0, e.offsetByCodePoints(0, minOf(2, e.codePointCount(0, e.length)))) } },
-                "Emoji", placeholder = "☕", modifier = Modifier.width(96.dp),
-            )
-        }
-        val glyphs = com.notjedi.tally.core.designsystem.icon.CategoryGlyphs.search(query)
-        val shown = (if (query.isBlank()) CategoryIcons.filter { it.first == icon } else emptyList()) + glyphs.map { it.key to it.vector }
-        if (shown.isEmpty()) Text("No icon for “${query.trim()}”.", style = t.bodySmall, color = c.contentSecondary)
-        IconPickerGrid(shown.distinctBy { it.first }, icon.takeIf { emoji.isBlank() }, tone, { icon = it; emoji = "" })
-
         // Coming from a category's "+ Add", it's already decided: no placement to show.
-        // Otherwise one row says where it sits; tap it to move it.
+        // Otherwise one row says where it sits; tap it to move it. It sits right under the name so
+        // its options open in view, not below the icon grid.
         val fromParent = isNew && category.parentId != null
         if (!hasSubs && mains.isNotEmpty() && !fromParent) {
             var choosing by remember { mutableStateOf(false) }
@@ -481,6 +467,21 @@ private fun CategorySheet(
                 }
             }
         }
+
+        TonePicker(tone, { tone = it })
+
+        Text("ICON", style = t.overline, color = c.contentTertiary)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            com.notjedi.tally.core.designsystem.component.TallySearchField(query, { query = it }, "Search icons", modifier = Modifier.weight(1f))
+            TallyTextField(
+                emoji, { v -> emoji = v.trim().let { e -> if (e.isEmpty()) "" else e.substring(0, e.offsetByCodePoints(0, minOf(2, e.codePointCount(0, e.length)))) } },
+                "Emoji", placeholder = "☕", modifier = Modifier.width(96.dp),
+            )
+        }
+        val glyphs = com.notjedi.tally.core.designsystem.icon.CategoryGlyphs.search(query)
+        val shown = (if (query.isBlank()) CategoryIcons.filter { it.first == icon } else emptyList()) + glyphs.map { it.key to it.vector }
+        if (shown.isEmpty()) Text("No icon for “${query.trim()}”.", style = t.bodySmall, color = c.contentSecondary)
+        IconPickerGrid(shown.distinctBy { it.first }, icon.takeIf { emoji.isBlank() }, tone, { icon = it; emoji = "" })
 
         if (!isNew) {
             TallyDivider()

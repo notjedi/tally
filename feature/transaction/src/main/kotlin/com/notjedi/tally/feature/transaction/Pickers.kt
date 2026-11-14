@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,6 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimeInput
+import com.notjedi.tally.core.designsystem.theme.tone
 import com.notjedi.tally.core.designsystem.component.TallyIconButton
 import com.notjedi.tally.core.designsystem.component.TallyTextField
 import androidx.compose.foundation.shape.CircleShape
@@ -97,10 +99,24 @@ internal fun CategoryPickerSheet(
     TallyBottomSheet(
         onDismiss, title = "Category", scrollable = true,
         // A main category with sub-categories stays open for an optional sub; Done closes it.
-        footer = if (open != null) { { val closeSheet = rememberSheetClose(); TallyButton("Done", { closeSheet { onDismiss() } }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth()) } } else null,
+        // Done grows in with the sub-categories, so the sheet rises in one smooth motion (not a jump).
+        footer = {
+            val closeSheet = rememberSheetClose()
+            androidx.compose.animation.AnimatedVisibility(
+                open != null,
+                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), expandFrom = Alignment.Top) +
+                    androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
+                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), shrinkTowards = Alignment.Top) +
+                    androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(com.notjedi.tally.core.designsystem.motion.TallyMotion.FADE_OUT)),
+            ) {
+                TallyButton("Done", { closeSheet { onDismiss() } }, icon = TallyIcons.Check, modifier = Modifier.fillMaxWidth())
+            }
+        },
     ) {
         val closeSheet = rememberSheetClose()
         mains.chunked(4).forEach { row ->
+          // A row and its sub-category panel share one slot, so the panel's gap animates with it.
+          Column {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { cat ->
                     val subs = subsOf[cat.id].orEmpty()
@@ -109,7 +125,6 @@ internal fun CategoryPickerSheet(
                         Modifier
                             .weight(1f)
                             .clip(TallyShapes.Tile)
-                            .then(if (isOn) Modifier.border(2.dp, c.content, TallyShapes.Tile) else Modifier)
                             .clickable {
                                 // Tapping picks it. With sub-categories it stays open so you can add one (optional).
                                 if (subs.isEmpty()) closeSheet { onPick(cat.id) } else { onSelect(cat.id); open = cat.id; adding = false }
@@ -119,7 +134,13 @@ internal fun CategoryPickerSheet(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Box {
-                            CategoryTile(cat.icon, cat.tone.toTone())
+                            // Picked: the tile fills with its own colour (design A), no outline box.
+                            val tc = c.tone(cat.tone.toTone())
+                            val fill by androidx.compose.animation.animateColorAsState(if (isOn) tc.content else tc.container, com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), label = "tile")
+                            val ink by androidx.compose.animation.animateColorAsState(if (isOn) c.background else tc.content, com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), label = "ink")
+                            val emoji = com.notjedi.tally.core.ui.emojiOf(cat.icon)
+                            if (emoji == null) com.notjedi.tally.core.designsystem.component.IconTile(com.notjedi.tally.core.ui.categoryIcon(cat.icon), fill, ink)
+                            else CategoryTile(cat.icon, cat.tone.toTone())
                             if (subs.isNotEmpty()) {
                                 Text(
                                     subs.size.toString(), style = t.micro, color = c.onInverseSurface,
@@ -128,7 +149,10 @@ internal fun CategoryPickerSheet(
                                 )
                             }
                         }
-                        Text(cat.name, style = t.caption, color = c.content, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            cat.name, style = if (isOn) t.captionStrong else t.caption, color = c.content,
+                            textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
                 repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -137,24 +161,41 @@ internal fun CategoryPickerSheet(
             val openCat = row.firstOrNull { it.id == open }
             androidx.compose.animation.AnimatedVisibility(
                 openCat != null,
-                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                // Reveal top-down, so the chips read in order as they appear.
+                enter = androidx.compose.animation.expandVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), expandFrom = Alignment.Top) +
                     androidx.compose.animation.fadeIn(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()),
-                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard()) +
+                exit = androidx.compose.animation.shrinkVertically(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), shrinkTowards = Alignment.Top) +
                     androidx.compose.animation.fadeOut(com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(com.notjedi.tally.core.designsystem.motion.TallyMotion.FADE_OUT)),
             ) {
                 var shown by remember { mutableStateOf(openCat) }
                 if (openCat != null) shown = openCat
                 val main = shown ?: return@AnimatedVisibility
+                val tc = c.tone(main.tone.toTone())
+                val col = row.indexOf(main).coerceAtLeast(0)
+                Column(Modifier.padding(top = 6.dp).fillMaxWidth()) {
+                    // A small notch under the picked tile ties the strip to it.
+                    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().height(8.dp)) {
+                        val cell = (maxWidth - 8.dp * 3) / 4
+                        val centre = (cell + 8.dp) * col + cell / 2
+                        androidx.compose.foundation.Canvas(Modifier.offset(x = centre - 8.dp).size(16.dp, 8.dp)) {
+                            drawPath(
+                                androidx.compose.ui.graphics.Path().apply { moveTo(size.width / 2, 0f); lineTo(size.width, size.height); lineTo(0f, size.height); close() },
+                                tc.container,
+                            )
+                        }
+                    }
                 Column(
-                    Modifier.fillMaxWidth().clip(TallyShapes.Control).background(c.surface).padding(12.dp),
+                    Modifier.fillMaxWidth().clip(TallyShapes.Control).background(tc.container).padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         // Tap a sub to pick it; tap it again to go back to just the main category.
                         subsOf[main.id].orEmpty().forEach { sub ->
-                            TallyFilterChip(sub.name, selected == sub.id, { if (selected == sub.id) onSelect(main.id) else closeSheet { onPick(sub.id) } })
+                            SubChip(sub.name, selected == sub.id, tc.content) {
+                                if (selected == sub.id) onSelect(main.id) else closeSheet { onPick(sub.id) }
+                            }
                         }
-                        if (!adding) TallyFilterChip("Add", false, { adding = true; newName = "" }, icon = TallyIcons.Plus)
+                        if (!adding) SubChip("+ Add", false, tc.content, plain = true) { adding = true; newName = "" }
                     }
                     if (adding) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -163,7 +204,9 @@ internal fun CategoryPickerSheet(
                         }
                     }
                 }
+                }
             }
+          }
         }
     }
 }
@@ -339,3 +382,19 @@ internal fun DatePickerSheet(
 }
 
 private val timeFormat = java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH)
+
+/** A sub-category chip on its category's tinted strip: white, or filled with the category colour when picked. */
+@Composable
+private fun SubChip(text: String, selected: Boolean, accent: androidx.compose.ui.graphics.Color, plain: Boolean = false, onClick: () -> Unit) {
+    val c = TallyTheme.colors
+    val bg by androidx.compose.animation.animateColorAsState(
+        when { selected -> accent; plain -> androidx.compose.ui.graphics.Color.Transparent; else -> c.surface },
+        com.notjedi.tally.core.designsystem.motion.TallyMotion.standard(), label = "chip",
+    )
+    Text(
+        text,
+        style = TallyTheme.typography.labelSmall,
+        color = when { selected -> c.background; plain -> accent; else -> c.content },
+        modifier = Modifier.clip(CircleShape).background(bg).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 9.dp),
+    )
+}
